@@ -1,6 +1,8 @@
 #include "display.h"
 
 #include "esp_log.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "nvs.h"
 
 static const char *TAG = "display";
@@ -23,11 +25,29 @@ static void save_cal(const uint16_t cal[8]) {
     nvs_close(h);
 }
 
+// Backlight soft start. The charger's 5 V boost can stall if it is switched on into more than about
+// 200 mA (docs/SAFETY.md), and the backlight is the biggest load at that moment (tools/power_sim.py).
+// With GPIO backlight control the light stays off through boot and comes up over ~200 ms, after the
+// boost has finished its own soft start. Without GPIO control the light is wired on at power-up and
+// this does nothing: measure the switch-on current as the build guide says.
+static void backlight_ramp_on() {
+#if CONFIG_ARC_BACKLIGHT_GPIO_ENABLED
+    for (int b = 0; b <= 255; b += 15) {
+        lcd.setBrightness(b);
+        vTaskDelay(pdMS_TO_TICKS(12));
+    }
+    lcd.setBrightness(255);
+#endif
+}
+
 void display_begin(bool force_calibration) {
     lcd.init();
+#if CONFIG_ARC_BACKLIGHT_GPIO_ENABLED
+    lcd.setBrightness(0);
+#endif
     lcd.setRotation(CONFIG_ARC_LCD_ROTATION);
-    lcd.setBrightness(255);
     lcd.fillScreen(TFT_BLACK);
+    backlight_ramp_on();
     uint16_t cal[8];
     if (!force_calibration && load_cal(cal)) {
         lcd.setTouchCalibrate(cal);

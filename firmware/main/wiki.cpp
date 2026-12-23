@@ -127,7 +127,7 @@ WikiResult wiki_lookup(int i) {
     cfg.buffer_size = 2048;
     esp_http_client_handle_t c = esp_http_client_init(&cfg);
     // Wikimedia asks every client for a descriptive User-Agent.
-    esp_http_client_set_header(c, "User-Agent", "ARC22-Scanner/1.0 (open-source handheld; esp_http_client)");
+    esp_http_client_set_header(c, "User-Agent", "ARCFieldScanner/1.0 (open-source handheld; esp_http_client)");
     esp_http_client_set_header(c, "Accept", "application/json");
     esp_err_t err = esp_http_client_perform(c);
     int status = esp_http_client_get_status_code(c);

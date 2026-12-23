@@ -1,4 +1,4 @@
-menu "ARC-22 scanner"
+menu "ARC Field Scanner"
 
     config ARC_COMMISSION_CAPTURE_ONLY
         bool "Commissioning mode: display, touch and camera only (no inference)"
@@ -14,6 +14,16 @@ menu "ARC-22 scanner"
         help
             Enable ONLY after you have verified that the display's LED/BL pin goes to a
             transistor driver, not straight to the LEDs. Enables the DIM control.
+
+    config ARC_BACKLIGHT_INVERT
+        bool "Backlight switched by the external PNP transistor (GPIO6 LOW = light on)"
+        depends on ARC_BACKLIGHT_GPIO_ENABLED
+        default n
+        help
+            Only for a display whose LED pin goes straight to its LEDs (Stage 0 backlight
+            test reads more than 30 mA). Then the light is switched by the BC327 PNP
+            fallback in docs/WIRING.md, whose 10 kOhm base pull-up keeps it dark while
+            GPIO6 floats during boot. Leave this off with the display's own driver.
 
     config ARC_LCD_ROTATION
         int "LCD rotation (0-7, LovyanGFX setRotation)"
@@ -42,5 +52,20 @@ menu "ARC-22 scanner"
     config ARC_WIKI_LANG
         string "Wikipedia language code"
         default "en"
+
+    config ARC_AUDIO_ENABLED
+        bool "Sound: I2S amp (MAX98357A) + speaker for beeps and the scan sound"
+        default y
+        help
+            Off = silent build (for a unit without the amp fitted). The SOUND/MUTE touch button
+            mutes at run time and the choice is stored in NVS.
+
+    config ARC_AUDIO_VOLUME_PCT
+        int "Sound volume (percent of the speaker-safe cap)"
+        range 0 100
+        default 70
+        help
+            100 % is the hard cap in audio.cpp (-12 dBFS, about 0.1 W into the 0.25 W speaker at
+            the amp's default 9 dB gain on 5 V). It cannot be raised from menuconfig.
 
 endmenu

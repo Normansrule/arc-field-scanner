@@ -2,7 +2,7 @@
 """
 build_web_data.py — step 6 of the rebuild order (after render_arc22.py).
 
-Feeds ARC-22 Studio (the web app in docs/app/, also packaged as the desktop app)
+Feeds ARC Field Scanner Studio (the web app in docs/app/, also packaged as the desktop app)
 from the same sources as everything else, so the app can never drift from the CAD
 or the firmware:
 
@@ -42,12 +42,19 @@ GROUPS = {  # key in manifest -> (label, layer)
     "display": ("Display + touch (ST7796S / XPT2046)", "modules"),
     "camera": ("Camera (Arducam Mini OV2640)", "modules"),
     "esp32": ("ESP32-S3-N16R8", "modules"),
-    "battery": ("Battery 1S 4400 mAh", "modules"),
+    "breadboard": ("Mini breadboard hub (SYB-170)", "modules"),
+    "battery": ("Battery 1S 4400 mAh (2 × 18650 pack)", "modules"),
     "charger": ("Charger + 5 V boost (#6106)", "modules"),
     "button": ("Latching power button", "modules"),
+    "scan_button": ("Hold-to-scan button (momentary)", "modules"),
+    "speaker": ("Speaker 28 mm, 8 ohm", "modules"),
+    "amp": ("I2S amp (MAX98357A)", "modules"),
 }
-MOD_COLOURS = {"display": "#20262e", "camera": "#2c7a4b", "esp32": "#244f8c", "battery": "#6b6f7a",
-               "charger": "#86357a", "button": "#b8bec6"}
+MOD_COLOURS = {"display": "#20262e", "camera": "#2c7a4b", "esp32": "#244f8c", "breadboard": "#efeee8",
+               "battery": "#2c6f8f", "charger": "#86357a", "button": "#b8bec6",
+               "scan_button": "#3fd0ff", "speaker": "#5a5f66", "amp": "#6b2e8c"}
+REGIONS = (("WHITE", "#f2f4f5", "white body"), ("BLUE", "#0b3d91", "ocean-blue panels, handle, lines and details"),
+           ("CYAN", "#3fd0ff", "cyan glow"), ("GRAPHITE", "#2b2f33", "graphite details"))
 
 
 def load(name):
@@ -65,7 +72,7 @@ def write_stl(path, shape, tol=TOL, ang=ANG):
     rec = np.zeros(len(F), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
     rec["n"], rec["v"] = n, tri
     with open(path, "wb") as fh:
-        fh.write(b"ARC22 web mesh, assembly coordinates, mm".ljust(80, b" "))
+        fh.write(b"ARC Field Scanner web mesh, assembly coordinates, mm".ljust(80, b" "))
         fh.write(np.uint32(len(F)).tobytes())
         fh.write(rec.tobytes())
     return len(F)
@@ -77,11 +84,11 @@ def meshes(man) -> list[dict]:
         old.unlink()
     out = []
     for side in ("LEFT", "RIGHT"):
-        for mat, col in (("WHITE", "#eef2f4"), ("BLUE", "#1a9fdb")):
+        for mat, col, what in [r for r in REGIONS if r[0] in man["regions"]]:
             fn = f"{side}_{mat}.stl"
             tris = write_stl(MODELS / fn, load(f"{side}_{mat}"))
-            out.append(dict(file=fn, layer="shells", side=side, label=f"{side.title()} shell, {mat.lower()}",
-                            colour=col, triangles=tris))
+            out.append(dict(file=fn, layer="shells", side=side, region=mat, label=f"{side.title()} shell, {what}",
+                            colour=col, emissive=(mat == "CYAN"), triangles=tris))
     for mod, info in man["modules"].items():
         hard = G.fuse([load(f"mod_{mod}__hard__{k}") for k in info["hard"]])
         fn = f"mod_{mod}.stl"
@@ -124,18 +131,22 @@ LABELS = {
     "DUPONT_HOUSING_L": "Dupont housing length on the pin", "DUPONT_HOUSING_W": "Dupont housing width",
     "WIRE_STRAIGHT_EXIT": "Straight wire before it can bend", "WIRE_BEND_R": "First relaxed bend radius",
     "WIRE_STRAIN": "Strain-relief allowance",
-    "BAT_L": "Battery length", "BAT_W": "Battery width", "BAT_T": "Battery thickness",
+    "BAT_L": "Battery pack length", "BAT_W": "Pack width (two cells side by side)", "BAT_T": "Pack thickness",
+    "BAT_CELL_D": "18650 cell diameter",
     "CHG_L": "Charger length (USB-C axis)", "CHG_W": "Charger width", "CHG_H": "Charger height incl. parts",
-    "CHG_USB_OFF_Y": "USB-C offset from charger centre", "CHG_BARE_CORNER": "Bare square at the front corners",
+    "CHG_USB_OFF_Y": "USB-C offset from charger centre", "CHG_BARE_CORNER": "Bare square at the corners opposite the USB-C",
     "BTN_HOLE_D": "Panel hole diameter", "BTN_BODY_D": "Widest body or nut", "BTN_DEPTH": "Depth incl. terminals",
     "M2_HEAD_D": "M2 screw head diameter", "FOAM_T": "Foam pad thickness",
+    "BB_L": "Breadboard length", "BB_W": "Breadboard width", "BB_T": "Breadboard thickness incl. tape",
+    "JUMPER_MALE_L": "Male jumper housing above the breadboard",
 }
 
 
 def params() -> dict:
     p = P.load()
     groups = [("DISP_", "Display"), ("CAM_", "Camera"), ("ESP_", "ESP32-S3 board"), ("DUPONT_", "Wiring"),
-              ("WIRE_", "Wiring"), ("USB_PLUG", "Wiring"), ("BAT_", "Battery"), ("CHG_", "Charger"),
+              ("WIRE_", "Wiring"), ("USB_PLUG", "Wiring"), ("BB_", "Breadboard"), ("JUMPER_", "Breadboard"),
+              ("BAT_", "Battery"), ("CHG_", "Charger"),
               ("BTN_", "Button"), ("M2_", "Hardware"), ("FOAM_", "Hardware")]
     rows = []
     for k, (nominal, src) in P.MEASURED.items():
@@ -172,6 +183,10 @@ def main() -> int:
     (DATA / "build.json").write_text(json.dumps(dict(
         bounds=man["bounds"], screws=man["screws"], volumes_cm3=man["volumes_cm3"],
         topology=man["topology"], cadquery=man["cadquery"], firmware=pinned), indent=1))
+    glb = ROOT / "cad" / "out" / "gltf" / "ARC22.glb"
+    if glb.exists():  # the interactive glTF viewer on the Pages site
+        (ROOT / "docs" / "viewer").mkdir(exist_ok=True)
+        (ROOT / "docs" / "viewer" / "arc22.glb").write_bytes(glb.read_bytes())
     size = sum(f.stat().st_size for f in MODELS.glob("*.stl")) / 1e6
     print(f"web data: {len(ms)} meshes ({size:.1f} MB), {len(pins())} pins → {APP.relative_to(ROOT)}")
     return 0

@@ -1,128 +1,191 @@
 {
  "bounds": {
   "LEFT": [
-   -0.0,
-   218.0,
-   -59.0,
-   1.6,
-   -0.0,
-   218.0
+   -10.0,
+   228.0,
+   -51.0,
+   0.0,
+   4.0,
+   241.6
   ],
   "RIGHT": [
-   -0.0,
-   218.0,
-   -0.0,
-   59.0,
-   -0.0,
-   218.0
+   -10.0,
+   228.0,
+   -1.6,
+   51.0,
+   4.0,
+   241.6
   ]
  },
  "screws": [
   {
-   "name": "S1_rear_top",
-   "x": 16.0,
-   "z": 203.0,
+   "name": "S1_arc_top",
+   "x": 40.0,
+   "z": 172.0,
    "length": 12.0,
-   "seat_to_seam": 5.0,
-   "engagement": 7.0,
-   "pilot_depth": 9.0,
-   "left_skin": 45.42,
-   "well_depth": 49.42
+   "seat_to_seam": 4.0,
+   "engagement": 6.2,
+   "pilot_depth": 10.0,
+   "left_skin": 39.49,
+   "well_depth": 45.49
   },
   {
-   "name": "S2_top_mid",
-   "x": 100.0,
-   "z": 202.0,
+   "name": "S2_arc_back",
+   "x": 0.0,
+   "z": 118.0,
    "length": 12.0,
-   "seat_to_seam": 5.0,
-   "engagement": 7.0,
-   "pilot_depth": 9.0,
-   "left_skin": 48.83,
-   "well_depth": 52.83
+   "seat_to_seam": 4.0,
+   "engagement": 6.2,
+   "pilot_depth": 10.0,
+   "left_skin": 27.4,
+   "well_depth": 33.4
   },
   {
-   "name": "S3_bow",
-   "x": 196.0,
-   "z": 126.0,
+   "name": "S3_arc_low",
+   "x": 40.0,
+   "z": 36.0,
    "length": 12.0,
-   "seat_to_seam": 5.0,
-   "engagement": 7.0,
-   "pilot_depth": 9.0,
-   "left_skin": 49.84,
-   "well_depth": 53.84
+   "seat_to_seam": 4.0,
+   "engagement": 6.2,
+   "pilot_depth": 10.0,
+   "left_skin": 27.4,
+   "well_depth": 33.4
   },
   {
-   "name": "S4_front_low",
-   "x": 172.0,
-   "z": 29.0,
+   "name": "S4_nose_top",
+   "x": 206.0,
+   "z": 226.0,
    "length": 12.0,
-   "seat_to_seam": 5.0,
-   "engagement": 7.0,
-   "pilot_depth": 9.0,
-   "left_skin": 49.5,
-   "well_depth": 53.5
+   "seat_to_seam": 4.0,
+   "engagement": 6.2,
+   "pilot_depth": 10.0,
+   "left_skin": 41.0,
+   "well_depth": 47.0
   },
   {
-   "name": "S5_rear_low",
-   "x": 17.0,
-   "z": 18.0,
+   "name": "S5_nose_low",
+   "x": 206.0,
+   "z": 160.0,
    "length": 12.0,
-   "seat_to_seam": 5.0,
-   "engagement": 7.0,
-   "pilot_depth": 9.0,
-   "left_skin": 47.05,
-   "well_depth": 51.05
+   "seat_to_seam": 4.0,
+   "engagement": 6.2,
+   "pilot_depth": 10.0,
+   "left_skin": 38.53,
+   "well_depth": 44.53
   },
   {
-   "name": "S6_grip",
-   "x": 100.0,
-   "z": 14.0,
+   "name": "S6_floor_rear",
+   "x": 86.0,
+   "z": 152.0,
    "length": 12.0,
-   "seat_to_seam": 5.0,
-   "engagement": 7.0,
-   "pilot_depth": 9.0,
-   "left_skin": 10.0,
-   "well_depth": 14.0
+   "seat_to_seam": 4.0,
+   "engagement": 6.2,
+   "pilot_depth": 10.0,
+   "left_skin": 38.26,
+   "well_depth": 44.26
+  },
+  {
+   "name": "S7_loop_foot",
+   "x": 122.0,
+   "z": 17.0,
+   "length": 12.0,
+   "seat_to_seam": 4.0,
+   "engagement": 6.2,
+   "pilot_depth": 10.0,
+   "left_skin": 26.3,
+   "well_depth": 32.3
+  },
+  {
+   "name": "S8_floor_front",
+   "x": 176.0,
+   "z": 151.0,
+   "length": 12.0,
+   "seat_to_seam": 4.0,
+   "engagement": 6.2,
+   "pilot_depth": 10.0,
+   "left_skin": 37.72,
+   "well_depth": 43.72
+  },
+  {
+   "name": "S9_handle_foot",
+   "x": 178.0,
+   "z": 22.0,
+   "length": 12.0,
+   "seat_to_seam": 4.0,
+   "engagement": 6.2,
+   "pilot_depth": 10.0,
+   "left_skin": 26.3,
+   "well_depth": 32.3
   }
  ],
  "volumes_cm3": {
-  "LEFT": 274.97,
-  "RIGHT": 267.42,
-  "LEFT_WHITE": 243.77,
-  "LEFT_BLUE": 30.97,
-  "RIGHT_WHITE": 236.89,
-  "RIGHT_BLUE": 30.53
+  "LEFT": 189.8,
+  "RIGHT": 184.77,
+  "LEFT_BLUE": 64.5,
+  "LEFT_WHITE": 125.3,
+  "RIGHT_BLUE": 62.51,
+  "RIGHT_WHITE": 122.27
  },
  "topology": [
   [
    "camera",
-   "esp32",
+   "breadboard",
    "SPI (CS, MOSI, MISO, SCLK) + I2C (SDA, SCL) + VCC + GND"
   ],
   [
    "esp32",
+   "breadboard",
+   "3V3, MOSI, SCK, three chip selects"
+  ],
+  [
    "display",
-   "SPI (CS, DC, RESET, MOSI, SCK) + touch (T_CS, T_DIN, T_CLK, T_DO, T_IRQ) + BL + VCC + GND"
+   "breadboard",
+   "MOSI/SCK shared with touch, CS + T_CS"
+  ],
+  [
+   "esp32",
+   "display",
+   "DC, RESET, T_DO, T_IRQ, BL"
+  ],
+  [
+   "esp32",
+   "camera",
+   "MISO, MOSI, SCK, SDA, SCL"
   ],
   [
    "battery",
    "charger",
-   "BATT (JST, factory leads)"
+   "BATT (JST-PH, factory lead + 300 mm extension)"
   ],
   [
    "charger",
-   "run_pigtail",
-   "5V output"
-  ],
-  [
-   "run_pigtail",
    "esp32",
-   "system 5V + GND"
+   "5 V via RUN pigtail + 5 V/GND splices"
   ],
   [
    "button",
    "charger",
    "EN to GND (closed = output off)"
+  ],
+  [
+   "scan_button",
+   "esp32",
+   "GPIO1 to GND while held (internal pull-up)"
+  ],
+  [
+   "esp32",
+   "amp",
+   "I2S BCLK, LRC, DIN (3.3 V logic)"
+  ],
+  [
+   "charger",
+   "amp",
+   "5 V + GND from the B5V / BGND splices"
+  ],
+  [
+   "amp",
+   "speaker",
+   "OUT+ / OUT- (screw terminal)"
   ]
  ],
  "cadquery": "2.8.0",

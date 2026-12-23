@@ -1,24 +1,24 @@
 {
-  "note": "4x4 row-major; applied identically to WHITE and BLUE of the same shell. Assembly \u2192 print: exterior down, open seam up, centred on a 256 mm P1S bed.",
+  "note": "4x4 row-major; applied identically to all 2 colour regions of the same shell. Assembly \u2192 print: seam face down, outside up, centred on a 256 mm P1S bed.",
   "transforms": {
     "LEFT": [
       [
         1.0,
         0.0,
         0.0,
-        19.01542335898081
+        18.990773045428227
       ],
       [
         0.0,
-        0.0,
-        -1.0,
-        237.0
-      ],
-      [
         0.0,
         1.0,
+        5.199999999999989
+      ],
+      [
         0.0,
-        59.00000000000004
+        -1.0,
+        0.0,
+        1.89976073067255e-14
       ],
       [
         0.0,
@@ -32,19 +32,19 @@
         1.0,
         0.0,
         0.0,
-        19.015423358980797
+        18.990773045428227
       ],
       [
         0.0,
-        0.0,
-        1.0,
-        19.0
-      ],
-      [
         0.0,
         -1.0,
+        250.8
+      ],
+      [
         0.0,
-        59.00000000000019
+        1.0,
+        0.0,
+        1.6
       ],
       [
         0.0,

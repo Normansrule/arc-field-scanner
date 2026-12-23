@@ -1,0 +1,830 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594.0 420.0" width="594.0mm" height="420.0mm" font-family="'DejaVu Sans Mono','Consolas','Menlo',monospace">
+<title>ARC Field Scanner — Electrical schematic</title>
+<rect width="594.0" height="420.0" fill="#FFFFFF"/>
+<line x1="10.0" y1="10.0" x2="10.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="15.0" y1="10.0" x2="15.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="20.0" y1="10.0" x2="20.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="25.0" y1="10.0" x2="25.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="30.0" y1="10.0" x2="30.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="35.0" y1="10.0" x2="35.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="40.0" y1="10.0" x2="40.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="45.0" y1="10.0" x2="45.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="50.0" y1="10.0" x2="50.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="55.0" y1="10.0" x2="55.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="60.0" y1="10.0" x2="60.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="65.0" y1="10.0" x2="65.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="70.0" y1="10.0" x2="70.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="75.0" y1="10.0" x2="75.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="80.0" y1="10.0" x2="80.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="85.0" y1="10.0" x2="85.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="90.0" y1="10.0" x2="90.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="95.0" y1="10.0" x2="95.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="100.0" y1="10.0" x2="100.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="105.0" y1="10.0" x2="105.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="110.0" y1="10.0" x2="110.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="115.0" y1="10.0" x2="115.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="120.0" y1="10.0" x2="120.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="125.0" y1="10.0" x2="125.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="130.0" y1="10.0" x2="130.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="135.0" y1="10.0" x2="135.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="140.0" y1="10.0" x2="140.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="145.0" y1="10.0" x2="145.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="150.0" y1="10.0" x2="150.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="155.0" y1="10.0" x2="155.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="160.0" y1="10.0" x2="160.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="165.0" y1="10.0" x2="165.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="170.0" y1="10.0" x2="170.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="175.0" y1="10.0" x2="175.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="180.0" y1="10.0" x2="180.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="185.0" y1="10.0" x2="185.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="190.0" y1="10.0" x2="190.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="195.0" y1="10.0" x2="195.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="200.0" y1="10.0" x2="200.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="205.0" y1="10.0" x2="205.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="210.0" y1="10.0" x2="210.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="215.0" y1="10.0" x2="215.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="220.0" y1="10.0" x2="220.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="225.0" y1="10.0" x2="225.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="230.0" y1="10.0" x2="230.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="235.0" y1="10.0" x2="235.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="240.0" y1="10.0" x2="240.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="245.0" y1="10.0" x2="245.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="250.0" y1="10.0" x2="250.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="255.0" y1="10.0" x2="255.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="260.0" y1="10.0" x2="260.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="265.0" y1="10.0" x2="265.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="270.0" y1="10.0" x2="270.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="275.0" y1="10.0" x2="275.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="280.0" y1="10.0" x2="280.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="285.0" y1="10.0" x2="285.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="290.0" y1="10.0" x2="290.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="295.0" y1="10.0" x2="295.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="300.0" y1="10.0" x2="300.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="305.0" y1="10.0" x2="305.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="310.0" y1="10.0" x2="310.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="315.0" y1="10.0" x2="315.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="320.0" y1="10.0" x2="320.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="325.0" y1="10.0" x2="325.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="330.0" y1="10.0" x2="330.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="335.0" y1="10.0" x2="335.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="340.0" y1="10.0" x2="340.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="345.0" y1="10.0" x2="345.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="350.0" y1="10.0" x2="350.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="355.0" y1="10.0" x2="355.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="360.0" y1="10.0" x2="360.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="365.0" y1="10.0" x2="365.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="370.0" y1="10.0" x2="370.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="375.0" y1="10.0" x2="375.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="380.0" y1="10.0" x2="380.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="385.0" y1="10.0" x2="385.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="390.0" y1="10.0" x2="390.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="395.0" y1="10.0" x2="395.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="400.0" y1="10.0" x2="400.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="405.0" y1="10.0" x2="405.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="410.0" y1="10.0" x2="410.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="415.0" y1="10.0" x2="415.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="420.0" y1="10.0" x2="420.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="425.0" y1="10.0" x2="425.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="430.0" y1="10.0" x2="430.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="435.0" y1="10.0" x2="435.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="440.0" y1="10.0" x2="440.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="445.0" y1="10.0" x2="445.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="450.0" y1="10.0" x2="450.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="455.0" y1="10.0" x2="455.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="460.0" y1="10.0" x2="460.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="465.0" y1="10.0" x2="465.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="470.0" y1="10.0" x2="470.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="475.0" y1="10.0" x2="475.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="480.0" y1="10.0" x2="480.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="485.0" y1="10.0" x2="485.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="490.0" y1="10.0" x2="490.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="495.0" y1="10.0" x2="495.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="500.0" y1="10.0" x2="500.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="505.0" y1="10.0" x2="505.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="510.0" y1="10.0" x2="510.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="515.0" y1="10.0" x2="515.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="520.0" y1="10.0" x2="520.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="525.0" y1="10.0" x2="525.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="530.0" y1="10.0" x2="530.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="535.0" y1="10.0" x2="535.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="540.0" y1="10.0" x2="540.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="545.0" y1="10.0" x2="545.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="550.0" y1="10.0" x2="550.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="555.0" y1="10.0" x2="555.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="560.0" y1="10.0" x2="560.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="565.0" y1="10.0" x2="565.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="570.0" y1="10.0" x2="570.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="575.0" y1="10.0" x2="575.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="580.0" y1="10.0" x2="580.0" y2="410.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="10.0" x2="584.0" y2="10.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="15.0" x2="584.0" y2="15.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="20.0" x2="584.0" y2="20.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="25.0" x2="584.0" y2="25.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="30.0" x2="584.0" y2="30.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="35.0" x2="584.0" y2="35.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="40.0" x2="584.0" y2="40.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="45.0" x2="584.0" y2="45.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="50.0" x2="584.0" y2="50.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="55.0" x2="584.0" y2="55.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="60.0" x2="584.0" y2="60.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="65.0" x2="584.0" y2="65.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="70.0" x2="584.0" y2="70.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="75.0" x2="584.0" y2="75.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="80.0" x2="584.0" y2="80.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="85.0" x2="584.0" y2="85.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="90.0" x2="584.0" y2="90.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="95.0" x2="584.0" y2="95.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="100.0" x2="584.0" y2="100.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="105.0" x2="584.0" y2="105.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="110.0" x2="584.0" y2="110.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="115.0" x2="584.0" y2="115.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="120.0" x2="584.0" y2="120.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="125.0" x2="584.0" y2="125.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="130.0" x2="584.0" y2="130.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="135.0" x2="584.0" y2="135.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="140.0" x2="584.0" y2="140.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="145.0" x2="584.0" y2="145.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="150.0" x2="584.0" y2="150.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="155.0" x2="584.0" y2="155.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="160.0" x2="584.0" y2="160.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="165.0" x2="584.0" y2="165.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="170.0" x2="584.0" y2="170.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="175.0" x2="584.0" y2="175.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="180.0" x2="584.0" y2="180.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="185.0" x2="584.0" y2="185.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="190.0" x2="584.0" y2="190.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="195.0" x2="584.0" y2="195.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="200.0" x2="584.0" y2="200.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="205.0" x2="584.0" y2="205.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="210.0" x2="584.0" y2="210.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="215.0" x2="584.0" y2="215.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="220.0" x2="584.0" y2="220.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="225.0" x2="584.0" y2="225.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="230.0" x2="584.0" y2="230.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="235.0" x2="584.0" y2="235.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="240.0" x2="584.0" y2="240.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="245.0" x2="584.0" y2="245.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="250.0" x2="584.0" y2="250.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="255.0" x2="584.0" y2="255.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="260.0" x2="584.0" y2="260.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="265.0" x2="584.0" y2="265.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="270.0" x2="584.0" y2="270.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="275.0" x2="584.0" y2="275.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="280.0" x2="584.0" y2="280.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="285.0" x2="584.0" y2="285.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="290.0" x2="584.0" y2="290.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="295.0" x2="584.0" y2="295.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="300.0" x2="584.0" y2="300.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="305.0" x2="584.0" y2="305.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="310.0" x2="584.0" y2="310.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="315.0" x2="584.0" y2="315.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="320.0" x2="584.0" y2="320.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="325.0" x2="584.0" y2="325.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="330.0" x2="584.0" y2="330.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="335.0" x2="584.0" y2="335.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="340.0" x2="584.0" y2="340.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="345.0" x2="584.0" y2="345.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="350.0" x2="584.0" y2="350.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="355.0" x2="584.0" y2="355.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="360.0" x2="584.0" y2="360.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="365.0" x2="584.0" y2="365.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="370.0" x2="584.0" y2="370.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="375.0" x2="584.0" y2="375.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="380.0" x2="584.0" y2="380.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="385.0" x2="584.0" y2="385.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<line x1="10.0" y1="390.0" x2="584.0" y2="390.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="395.0" x2="584.0" y2="395.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="400.0" x2="584.0" y2="400.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="405.0" x2="584.0" y2="405.0" stroke="#16191D" stroke-opacity="0.035" stroke-width="0.15"/>
+<line x1="10.0" y1="410.0" x2="584.0" y2="410.0" stroke="#16191D" stroke-opacity="0.09" stroke-width="0.15"/>
+<rect x="26.00" y="60.00" width="28.00" height="22.00" rx="0" fill="#FFFFFF" stroke="#0A58CA" stroke-width="0.45"/>
+<text x="40.00" y="55.60" font-size="2.7" fill="#0A58CA" text-anchor="middle" font-weight="bold" letter-spacing="0.3">BATTERY</text>
+<text x="40.00" y="58.60" font-size="1.94" fill="#0A58CA" text-anchor="middle" font-weight="normal" fill-opacity="0.8">1S 3.7 V 4400 mAh, protected</text>
+<line x1="54.00" y1="66.00" x2="58.00" y2="66.00" stroke="#0A58CA" stroke-width="0.3" stroke-linecap="round"/>
+<text x="52.60" y="66.80" font-size="2.0" fill="#0A58CA" text-anchor="end" font-weight="normal">+</text>
+<line x1="54.00" y1="73.00" x2="58.00" y2="73.00" stroke="#0A58CA" stroke-width="0.3" stroke-linecap="round"/>
+<text x="52.60" y="73.80" font-size="2.0" fill="#0A58CA" text-anchor="end" font-weight="normal">-</text>
+<rect x="78.00" y="56.00" width="34.00" height="36.00" rx="0" fill="#FFFFFF" stroke="#0A58CA" stroke-width="0.45"/>
+<text x="95.00" y="51.60" font-size="2.7" fill="#0A58CA" text-anchor="middle" font-weight="bold" letter-spacing="0.3">CHARGER + BOOST</text>
+<text x="95.00" y="54.60" font-size="1.94" fill="#0A58CA" text-anchor="middle" font-weight="normal" fill-opacity="0.8">Adafruit #6106 (size UNCONFIRMED)</text>
+<line x1="78.00" y1="62.00" x2="74.00" y2="62.00" stroke="#0A58CA" stroke-width="0.3" stroke-linecap="round"/>
+<text x="79.40" y="62.80" font-size="2.0" fill="#0A58CA" text-anchor="start" font-weight="normal">BAT+</text>
+<line x1="78.00" y1="69.00" x2="74.00" y2="69.00" stroke="#0A58CA" stroke-width="0.3" stroke-linecap="round"/>
+<text x="79.40" y="69.80" font-size="2.0" fill="#0A58CA" text-anchor="start" font-weight="normal">BAT-</text>
+<line x1="112.00" y1="62.00" x2="116.00" y2="62.00" stroke="#0A58CA" stroke-width="0.3" stroke-linecap="round"/>
+<text x="110.60" y="62.80" font-size="2.0" fill="#0A58CA" text-anchor="end" font-weight="normal">5V+</text>
+<line x1="112.00" y1="69.00" x2="116.00" y2="69.00" stroke="#0A58CA" stroke-width="0.3" stroke-linecap="round"/>
+<text x="110.60" y="69.80" font-size="2.0" fill="#0A58CA" text-anchor="end" font-weight="normal">5V-</text>
+<line x1="112.00" y1="76.00" x2="116.00" y2="76.00" stroke="#0A58CA" stroke-width="0.3" stroke-linecap="round"/>
+<text x="110.60" y="76.80" font-size="2.0" fill="#0A58CA" text-anchor="end" font-weight="normal">EN</text>
+<line x1="112.00" y1="83.00" x2="116.00" y2="83.00" stroke="#0A58CA" stroke-width="0.3" stroke-linecap="round"/>
+<text x="110.60" y="83.80" font-size="2.0" fill="#0A58CA" text-anchor="end" font-weight="normal">GND</text>
+<text x="95.00" y="96.00" font-size="1.94" fill="#0A58CA" text-anchor="middle" font-weight="normal">charge via THIS USB-C</text>
+<polyline points="58.00,66.00 66.00,66.00 66.00,62.00 74.00,62.00" fill="none" stroke="#0A58CA" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="58.00,73.00 66.00,73.00 66.00,69.00 74.00,69.00" fill="none" stroke="#0A58CA" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="66.00" y="54.00" font-size="1.84" fill="#0A58CA" text-anchor="middle" font-weight="normal">JST-PH + 300 mm ext.</text>
+<rect x="138.00" y="60.40" width="4.00" height="3.20" rx="0" fill="#FFFFFF" stroke="#0A58CA" stroke-width="0.3"/>
+<text x="140.00" y="62.70" font-size="1.73" fill="#0A58CA" text-anchor="middle" font-weight="normal">5</text>
+<rect x="138.00" y="67.40" width="4.00" height="3.20" rx="0" fill="#FFFFFF" stroke="#0A58CA" stroke-width="0.3"/>
+<text x="140.00" y="69.70" font-size="1.73" fill="#0A58CA" text-anchor="middle" font-weight="normal">G</text>
+<text x="140.00" y="55.80" font-size="2.6" fill="#0A58CA" text-anchor="middle" font-weight="bold">RUN</text>
+<text x="140.00" y="58.60" font-size="1.73" fill="#0A58CA" text-anchor="middle" font-weight="normal">pigtail · unplug to program</text>
+<polyline points="116.00,62.00 134.00,62.00 134.00,62.00 138.00,62.00" fill="none" stroke="#0A58CA" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118.00" y="61.00" font-size="1.73" fill="#0A58CA" text-anchor="start" font-weight="normal">#46 RD 22 AWG</text>
+<polyline points="116.00,69.00 134.00,69.00 134.00,69.00 138.00,69.00" fill="none" stroke="#0A58CA" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118.00" y="68.00" font-size="1.73" fill="#0A58CA" text-anchor="start" font-weight="normal">#47 BK 22 AWG</text>
+<rect x="166.80" y="40.00" width="2.40" height="24.00" rx="0" fill="#0A58CA" stroke="#0A58CA" stroke-width="0.4"/>
+<rect x="178.80" y="62.00" width="2.40" height="250.00" rx="0" fill="#0A58CA" stroke="#0A58CA" stroke-width="0.4"/>
+<text x="168.00" y="37.00" font-size="2.4" fill="#0A58CA" text-anchor="middle" font-weight="bold">B5V</text>
+<text x="183.00" y="60.00" font-size="2.4" fill="#0A58CA" text-anchor="start" font-weight="bold">BGND</text>
+<text x="165.00" y="96.00" font-size="1.84" fill="#0A58CA" text-anchor="end" font-weight="normal">soldered + heat-shrunk splices</text>
+<text x="165.00" y="99.00" font-size="1.84" fill="#0A58CA" text-anchor="end" font-weight="normal">22 AWG · never on the breadboard</text>
+<line x1="142.00" y1="62.00" x2="166.80" y2="62.00" stroke="#0A58CA" stroke-width="0.6" stroke-linecap="round"/>
+<line x1="142.00" y1="69.00" x2="178.80" y2="69.00" stroke="#0A58CA" stroke-width="0.6" stroke-linecap="round"/>
+<text x="143.00" y="61.00" font-size="1.62" fill="#0A58CA" text-anchor="start" font-weight="normal">#48 RD 22 AWG</text>
+<text x="143.00" y="71.60" font-size="1.62" fill="#0A58CA" text-anchor="start" font-weight="normal">#49 BK 22 AWG</text>
+<polyline points="116.00,76.00 124.00,76.00 124.00,150.00 104.00,150.00" fill="none" stroke="#0A58CA" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="116.00,83.00 128.00,83.00 128.00,158.00 104.00,158.00" fill="none" stroke="#0A58CA" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="104.00" y1="150.00" x2="100.00" y2="150.00" stroke="#0A58CA" stroke-width="0.4" stroke-linecap="round"/>
+<line x1="104.00" y1="158.00" x2="100.00" y2="158.00" stroke="#0A58CA" stroke-width="0.4" stroke-linecap="round"/>
+<circle cx="100.00" cy="150.00" r="0.70" fill="#FFFFFF" stroke="#0A58CA" stroke-width="0.3"/>
+<circle cx="100.00" cy="158.00" r="0.70" fill="#FFFFFF" stroke="#0A58CA" stroke-width="0.3"/>
+<line x1="100.00" y1="157.30" x2="95.50" y2="151.20" stroke="#0A58CA" stroke-width="0.4" stroke-linecap="round"/>
+<text x="94.00" y="153.00" font-size="2.05" fill="#0A58CA" text-anchor="end" font-weight="bold">BTN 12 mm latching</text>
+<text x="94.00" y="156.00" font-size="1.84" fill="#0A58CA" text-anchor="end" font-weight="normal">C + NC: IN = 5 V ON · OUT = OFF</text>
+<text x="94.00" y="159.00" font-size="1.62" fill="#0A58CA" text-anchor="end" font-weight="normal">#50 WH 24 AWG / #51 BK 24 AWG</text>
+<text x="125.00" y="79.50" font-size="1.73" fill="#A34A00" text-anchor="start" font-weight="normal">charger EN, NOT ESP32 EN</text>
+<rect x="40.00" y="192.00" width="30.00" height="29.00" rx="0" fill="#FFFFFF" stroke="#16191D" stroke-width="0.45"/>
+<text x="55.00" y="187.60" font-size="2.7" fill="#16191D" text-anchor="middle" font-weight="bold" letter-spacing="0.3">ESP32 HEADER J3</text>
+<text x="55.00" y="190.60" font-size="1.94" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.8">same board · 3.3 V GPIO</text>
+<line x1="40.00" y1="198.00" x2="36.00" y2="198.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="41.40" y="198.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">GPIO1</text>
+<text x="35.50" y="197.20" font-size="1.62" fill="#16191D" text-anchor="end" font-weight="normal" fill-opacity="0.78">4</text>
+<line x1="40.00" y1="205.00" x2="36.00" y2="205.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="41.40" y="205.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">GND</text>
+<text x="35.50" y="204.20" font-size="1.62" fill="#16191D" text-anchor="end" font-weight="normal" fill-opacity="0.78">1</text>
+<line x1="70.00" y1="198.00" x2="74.00" y2="198.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="68.60" y="198.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO40</text>
+<text x="74.50" y="197.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">8</text>
+<line x1="70.00" y1="205.00" x2="74.00" y2="205.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="68.60" y="205.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO41</text>
+<text x="74.50" y="204.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">7</text>
+<line x1="70.00" y1="212.00" x2="74.00" y2="212.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="68.60" y="212.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO42</text>
+<text x="74.50" y="211.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">6</text>
+<rect x="106.00" y="192.00" width="34.00" height="36.00" rx="0" fill="#FFFFFF" stroke="#16191D" stroke-width="0.45"/>
+<text x="123.00" y="187.60" font-size="2.7" fill="#16191D" text-anchor="middle" font-weight="bold" letter-spacing="0.3">I2S AMP</text>
+<text x="123.00" y="190.60" font-size="1.94" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.8">MAX98357A #3006 · 9 dB</text>
+<line x1="106.00" y1="198.00" x2="102.00" y2="198.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="107.40" y="198.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">BCLK</text>
+<line x1="106.00" y1="205.00" x2="102.00" y2="205.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="107.40" y="205.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">LRC</text>
+<line x1="106.00" y1="212.00" x2="102.00" y2="212.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="107.40" y="212.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">DIN</text>
+<line x1="140.00" y1="198.00" x2="144.00" y2="198.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="138.60" y="198.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">Vin</text>
+<line x1="140.00" y1="205.00" x2="144.00" y2="205.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="138.60" y="205.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GND</text>
+<line x1="140.00" y1="212.00" x2="144.00" y2="212.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="138.60" y="212.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">OUT+</text>
+<line x1="140.00" y1="219.00" x2="144.00" y2="219.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="138.60" y="219.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">OUT-</text>
+<line x1="74.00" y1="198.00" x2="102.00" y2="198.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="76.00" y="197.10" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">I2S BCLK #52 YE 26 AWG</text>
+<line x1="74.00" y1="205.00" x2="102.00" y2="205.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="76.00" y="204.10" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">I2S LRC #53 GN 26 AWG</text>
+<line x1="74.00" y1="212.00" x2="102.00" y2="212.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="76.00" y="211.10" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">I2S DIN #54 BU 26 AWG</text>
+<polygon points="144.00,198.00 146.00,196.00 154.10,196.00 154.10,200.00 146.00,200.00" fill="#FFFFFF" stroke="#0A58CA" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="150.05" y="198.75" font-size="2.05" fill="#0A58CA" text-anchor="middle" font-weight="normal">5V B5V</text>
+<line x1="144.00" y1="205.00" x2="178.80" y2="205.00" stroke="#0A58CA" stroke-width="0.4" stroke-linecap="round"/>
+<text x="146.00" y="207.60" font-size="1.51" fill="#0A58CA" text-anchor="start" font-weight="normal">#55 RD 24 AWG / #56 BK 24 AWG</text>
+<line x1="144.00" y1="212.00" x2="152.00" y2="212.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="144.00" y1="219.00" x2="152.00" y2="219.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<rect x="152.00" y="211.00" width="2.40" height="9.00" rx="0" fill="#FFFFFF" stroke="#16191D" stroke-width="0.3"/>
+<polygon points="154.40,211.00 158.40,208.00 158.40,223.00 154.40,220.00" fill="#FFFFFF" stroke="#16191D" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="155.00" y="227.00" font-size="1.84" fill="#16191D" text-anchor="middle" font-weight="normal">SPEAKER 28 mm 8 Ω</text>
+<text x="155.00" y="229.60" font-size="1.73" fill="#A34A00" text-anchor="middle" font-weight="normal">≤ −12 dBFS in firmware</text>
+<line x1="36.00" y1="198.00" x2="27.00" y2="198.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="36.00" y1="205.00" x2="27.00" y2="205.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<circle cx="27.00" cy="199.40" r="0.60" fill="#FFFFFF" stroke="#16191D" stroke-width="0.3"/>
+<circle cx="27.00" cy="203.60" r="0.60" fill="#FFFFFF" stroke="#16191D" stroke-width="0.3"/>
+<line x1="24.80" y1="199.40" x2="24.80" y2="203.60" stroke="#16191D" stroke-width="0.4" stroke-linecap="round"/>
+<line x1="24.80" y1="201.50" x2="23.20" y2="201.50" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="23.00" y="227.00" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="bold">SCAN BUTTON 12 mm MOMENTARY</text>
+<text x="23.00" y="230.00" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal">held = GPIO1 LOW = scanning · released = no scan</text>
+<text x="23.00" y="232.80" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">internal pull-up · #59 WH 26 AWG</text>
+<text x="123.00" y="249.00" font-size="1.62" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.85">amp SD + GAIN unconnected · idles when the I2S clock stops</text>
+<rect x="205.00" y="48.00" width="36.00" height="148.00" rx="0" fill="#FFFFFF" stroke="#16191D" stroke-width="0.45"/>
+<text x="223.00" y="43.60" font-size="2.7" fill="#16191D" text-anchor="middle" font-weight="bold" letter-spacing="0.3">ESP32-S3-N16R8</text>
+<text x="223.00" y="46.60" font-size="1.94" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.8">dev board · header J1 · all GPIO 3.3 V</text>
+<line x1="205.00" y1="54.00" x2="201.00" y2="54.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="206.40" y="54.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">5V</text>
+<text x="200.50" y="53.20" font-size="1.62" fill="#16191D" text-anchor="end" font-weight="normal" fill-opacity="0.78">21</text>
+<line x1="205.00" y1="61.00" x2="201.00" y2="61.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="206.40" y="61.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">GND</text>
+<text x="200.50" y="60.20" font-size="1.62" fill="#16191D" text-anchor="end" font-weight="normal" fill-opacity="0.78">22</text>
+<line x1="241.00" y1="54.00" x2="245.00" y2="54.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="54.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">3V3</text>
+<text x="245.50" y="53.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">1</text>
+<line x1="241.00" y1="61.00" x2="245.00" y2="61.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="61.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">3V3</text>
+<text x="245.50" y="60.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">1</text>
+<line x1="241.00" y1="68.00" x2="245.00" y2="68.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="68.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">RST</text>
+<text x="245.50" y="67.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">3</text>
+<line x1="241.00" y1="75.00" x2="245.00" y2="75.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="75.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO4</text>
+<text x="245.50" y="74.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">4</text>
+<line x1="241.00" y1="82.00" x2="245.00" y2="82.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="82.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO5</text>
+<text x="245.50" y="81.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">5</text>
+<line x1="241.00" y1="89.00" x2="245.00" y2="89.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="89.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO6</text>
+<text x="245.50" y="88.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">6</text>
+<line x1="241.00" y1="96.00" x2="245.00" y2="96.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="96.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO7</text>
+<text x="245.50" y="95.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">7</text>
+<line x1="241.00" y1="103.00" x2="245.00" y2="103.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="103.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO15</text>
+<text x="245.50" y="102.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">8</text>
+<line x1="241.00" y1="110.00" x2="245.00" y2="110.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="110.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO16</text>
+<text x="245.50" y="109.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">9</text>
+<line x1="241.00" y1="117.00" x2="245.00" y2="117.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="117.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO17</text>
+<text x="245.50" y="116.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">10</text>
+<line x1="241.00" y1="124.00" x2="245.00" y2="124.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="124.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO18</text>
+<text x="245.50" y="123.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">11</text>
+<line x1="241.00" y1="131.00" x2="245.00" y2="131.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="131.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO8</text>
+<text x="245.50" y="130.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">12</text>
+<line x1="241.00" y1="138.00" x2="245.00" y2="138.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="138.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO3</text>
+<text x="245.50" y="137.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">13</text>
+<line x1="241.00" y1="145.00" x2="245.00" y2="145.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="145.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO46</text>
+<text x="245.50" y="144.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">14</text>
+<line x1="241.00" y1="152.00" x2="245.00" y2="152.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="152.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO9</text>
+<text x="245.50" y="151.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">15</text>
+<line x1="241.00" y1="159.00" x2="245.00" y2="159.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="159.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO10</text>
+<text x="245.50" y="158.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">16</text>
+<line x1="241.00" y1="166.00" x2="245.00" y2="166.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="166.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO11</text>
+<text x="245.50" y="165.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">17</text>
+<line x1="241.00" y1="173.00" x2="245.00" y2="173.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="173.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO12</text>
+<text x="245.50" y="172.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">18</text>
+<line x1="241.00" y1="180.00" x2="245.00" y2="180.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="180.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO13</text>
+<text x="245.50" y="179.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">19</text>
+<line x1="241.00" y1="187.00" x2="245.00" y2="187.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="239.60" y="187.80" font-size="2.0" fill="#16191D" text-anchor="end" font-weight="normal">GPIO14</text>
+<text x="245.50" y="186.20" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">20</text>
+<polyline points="169.20,44.00 192.00,44.00 192.00,54.00 201.00,54.00" fill="none" stroke="#0A58CA" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="181.20" y1="61.00" x2="201.00" y2="61.00" stroke="#0A58CA" stroke-width="0.6" stroke-linecap="round"/>
+<text x="186.00" y="53.00" font-size="1.62" fill="#0A58CA" text-anchor="start" font-weight="normal">#42 RD 22 AWG</text>
+<text x="186.00" y="64.00" font-size="1.62" fill="#0A58CA" text-anchor="start" font-weight="normal">#43 BK 22 AWG</text>
+<text x="223.00" y="200.00" font-size="1.94" fill="#16191D" text-anchor="middle" font-weight="normal">3V3 pin = only 3V3 source</text>
+<text x="223.00" y="203.00" font-size="1.94" fill="#A34A00" text-anchor="middle" font-weight="normal">never feed it from the cell</text>
+<rect x="432.00" y="48.00" width="40.00" height="106.00" rx="0" fill="#FFFFFF" stroke="#16191D" stroke-width="0.45"/>
+<text x="452.00" y="43.60" font-size="2.7" fill="#16191D" text-anchor="middle" font-weight="bold" letter-spacing="0.3">DISPLAY 4.0&quot;</text>
+<text x="452.00" y="46.60" font-size="1.94" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.8">ST7796S + XPT2046 touch</text>
+<line x1="432.00" y1="54.00" x2="428.00" y2="54.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="54.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">VCC</text>
+<line x1="432.00" y1="61.00" x2="428.00" y2="61.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="61.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">GND</text>
+<line x1="432.00" y1="68.00" x2="428.00" y2="68.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="68.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">CS</text>
+<line x1="432.00" y1="75.00" x2="428.00" y2="75.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="75.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">RESET</text>
+<line x1="432.00" y1="82.00" x2="428.00" y2="82.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="82.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">DC/RS</text>
+<line x1="432.00" y1="89.00" x2="428.00" y2="89.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="89.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">SDI(MOSI)</text>
+<line x1="432.00" y1="96.00" x2="428.00" y2="96.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="96.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">SCK</text>
+<line x1="432.00" y1="103.00" x2="428.00" y2="103.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="103.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">LED</text>
+<line x1="432.00" y1="110.00" x2="428.00" y2="110.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="110.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">SDO(MISO)</text>
+<line x1="432.00" y1="117.00" x2="428.00" y2="117.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="117.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">T_CLK</text>
+<line x1="432.00" y1="124.00" x2="428.00" y2="124.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="124.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">T_CS</text>
+<line x1="432.00" y1="131.00" x2="428.00" y2="131.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="131.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">T_DIN</text>
+<line x1="432.00" y1="138.00" x2="428.00" y2="138.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="138.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">T_DO</text>
+<line x1="432.00" y1="145.00" x2="428.00" y2="145.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="145.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">T_IRQ</text>
+<rect x="432.00" y="176.00" width="40.00" height="64.00" rx="0" fill="#FFFFFF" stroke="#16191D" stroke-width="0.45"/>
+<text x="452.00" y="171.60" font-size="2.7" fill="#16191D" text-anchor="middle" font-weight="bold" letter-spacing="0.3">CAMERA</text>
+<text x="452.00" y="174.60" font-size="1.94" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.8">Arducam Mini OV2640 · SPI + I2C</text>
+<line x1="432.00" y1="182.00" x2="428.00" y2="182.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="182.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">CS</text>
+<line x1="432.00" y1="189.00" x2="428.00" y2="189.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="189.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">MOSI</text>
+<line x1="432.00" y1="196.00" x2="428.00" y2="196.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="196.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">MISO</text>
+<line x1="432.00" y1="203.00" x2="428.00" y2="203.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="203.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">SCK</text>
+<line x1="432.00" y1="210.00" x2="428.00" y2="210.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="210.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">GND</text>
+<line x1="432.00" y1="217.00" x2="428.00" y2="217.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="217.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">VCC</text>
+<line x1="432.00" y1="224.00" x2="428.00" y2="224.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="224.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">SDA</text>
+<line x1="432.00" y1="231.00" x2="428.00" y2="231.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="433.40" y="231.80" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">SCL</text>
+<line x1="245.00" y1="61.00" x2="300.00" y2="61.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="300.00" y1="61.00" x2="300.00" y2="217.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="300.00" y1="217.00" x2="428.00" y2="217.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="301.00" y="60.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">3V3</text>
+<rect x="258.00" y="59.20" width="10.80" height="3.60" rx="0.6" fill="#FFFFFF" stroke="#16191D" stroke-width="0.25"/>
+<text x="263.40" y="61.70" font-size="1.73" fill="#16191D" text-anchor="middle" font-weight="normal">BB 1B/1T</text>
+<line x1="245.00" y1="75.00" x2="307.00" y2="75.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="307.00" y1="75.00" x2="307.00" y2="224.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="307.00" y1="224.00" x2="428.00" y2="224.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="308.00" y="74.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">CAM_SDA</text>
+<rect x="258.00" y="73.20" width="7.50" height="3.60" rx="0.6" fill="#FFFFFF" stroke="#16191D" stroke-width="0.25"/>
+<text x="261.75" y="75.70" font-size="1.73" fill="#16191D" text-anchor="middle" font-weight="normal">BB 3B</text>
+<circle cx="285.00" cy="75.00" r="0.60" fill="#16191D" stroke="#16191D" stroke-width="0"/>
+<polyline points="285.00,75.00 285.00,73.50 286.00,73.25 284.00,72.75 286.00,72.25 284.00,71.75 286.00,71.25 284.00,70.75 285.00,70.50 285.00,69.00" fill="none" stroke="#16191D" stroke-width="0.25" stroke-dasharray="1.2 0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="286.60" y="71.40" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.9">R4 4k7</text>
+<text x="285.00" y="68.20" font-size="1.62" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.9">3V3</text>
+<line x1="245.00" y1="82.00" x2="314.00" y2="82.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="314.00" y1="82.00" x2="314.00" y2="231.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="314.00" y1="231.00" x2="428.00" y2="231.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="315.00" y="81.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">CAM_SCL</text>
+<rect x="258.00" y="80.20" width="7.50" height="3.60" rx="0.6" fill="#FFFFFF" stroke="#16191D" stroke-width="0.25"/>
+<text x="261.75" y="82.70" font-size="1.73" fill="#16191D" text-anchor="middle" font-weight="normal">BB 5B</text>
+<circle cx="285.00" cy="82.00" r="0.60" fill="#16191D" stroke="#16191D" stroke-width="0"/>
+<polyline points="285.00,82.00 285.00,80.50 286.00,80.25 284.00,79.75 286.00,79.25 284.00,78.75 286.00,78.25 284.00,77.75 285.00,77.50 285.00,76.00" fill="none" stroke="#16191D" stroke-width="0.25" stroke-dasharray="1.2 0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="286.60" y="78.40" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.9">R5 4k7</text>
+<text x="285.00" y="75.20" font-size="1.62" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.9">3V3</text>
+<line x1="245.00" y1="89.00" x2="321.00" y2="89.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="321.00" y1="89.00" x2="321.00" y2="103.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="321.00" y1="103.00" x2="428.00" y2="103.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="322.00" y="88.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">TFT_BL</text>
+<line x1="245.00" y1="96.00" x2="328.00" y2="96.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="328.00" y1="75.00" x2="328.00" y2="96.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="328.00" y1="75.00" x2="428.00" y2="75.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="329.00" y="95.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">TFT_RST</text>
+<line x1="245.00" y1="103.00" x2="335.00" y2="103.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="335.00" y1="103.00" x2="335.00" y2="182.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="335.00" y1="182.00" x2="428.00" y2="182.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="336.00" y="102.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">CAM_CS</text>
+<rect x="258.00" y="101.20" width="7.50" height="3.60" rx="0.6" fill="#FFFFFF" stroke="#16191D" stroke-width="0.25"/>
+<text x="261.75" y="103.70" font-size="1.73" fill="#16191D" text-anchor="middle" font-weight="normal">BB 7T</text>
+<circle cx="285.00" cy="103.00" r="0.60" fill="#16191D" stroke="#16191D" stroke-width="0"/>
+<polyline points="285.00,103.00 285.00,101.50 286.00,101.25 284.00,100.75 286.00,100.25 284.00,99.75 286.00,99.25 284.00,98.75 285.00,98.50 285.00,97.00" fill="none" stroke="#16191D" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="286.60" y="99.40" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.9">R3 10k</text>
+<text x="285.00" y="96.20" font-size="1.62" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.9">3V3</text>
+<line x1="245.00" y1="110.00" x2="342.00" y2="110.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="342.00" y1="110.00" x2="342.00" y2="196.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="342.00" y1="196.00" x2="428.00" y2="196.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="343.00" y="109.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">CAM_MISO</text>
+<line x1="245.00" y1="117.00" x2="349.00" y2="117.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="349.00" y1="117.00" x2="349.00" y2="189.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="349.00" y1="189.00" x2="428.00" y2="189.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="350.00" y="116.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">CAM_MOSI</text>
+<line x1="245.00" y1="124.00" x2="356.00" y2="124.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="356.00" y1="124.00" x2="356.00" y2="203.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="356.00" y1="203.00" x2="428.00" y2="203.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="357.00" y="123.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">CAM_SCLK</text>
+<line x1="245.00" y1="131.00" x2="363.00" y2="131.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="363.00" y1="82.00" x2="363.00" y2="131.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="363.00" y1="82.00" x2="428.00" y2="82.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="364.00" y="130.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">TFT_DC</text>
+<line x1="245.00" y1="152.00" x2="370.00" y2="152.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="370.00" y1="124.00" x2="370.00" y2="152.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="370.00" y1="124.00" x2="428.00" y2="124.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="371.00" y="151.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">TOUCH_CS</text>
+<rect x="258.00" y="150.20" width="7.50" height="3.60" rx="0.6" fill="#FFFFFF" stroke="#16191D" stroke-width="0.25"/>
+<text x="261.75" y="152.70" font-size="1.73" fill="#16191D" text-anchor="middle" font-weight="normal">BB 5T</text>
+<circle cx="285.00" cy="152.00" r="0.60" fill="#16191D" stroke="#16191D" stroke-width="0"/>
+<polyline points="285.00,152.00 285.00,150.50 286.00,150.25 284.00,149.75 286.00,149.25 284.00,148.75 286.00,148.25 284.00,147.75 285.00,147.50 285.00,146.00" fill="none" stroke="#16191D" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="286.60" y="148.40" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.9">R2 10k</text>
+<text x="285.00" y="145.20" font-size="1.62" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.9">3V3</text>
+<line x1="245.00" y1="159.00" x2="377.00" y2="159.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="377.00" y1="68.00" x2="377.00" y2="159.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="377.00" y1="68.00" x2="428.00" y2="68.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="378.00" y="158.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">TFT_CS</text>
+<rect x="258.00" y="157.20" width="7.50" height="3.60" rx="0.6" fill="#FFFFFF" stroke="#16191D" stroke-width="0.25"/>
+<text x="261.75" y="159.70" font-size="1.73" fill="#16191D" text-anchor="middle" font-weight="normal">BB 3T</text>
+<circle cx="285.00" cy="159.00" r="0.60" fill="#16191D" stroke="#16191D" stroke-width="0"/>
+<polyline points="285.00,159.00 285.00,157.50 286.00,157.25 284.00,156.75 286.00,156.25 284.00,155.75 286.00,155.25 284.00,154.75 285.00,154.50 285.00,153.00" fill="none" stroke="#16191D" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="286.60" y="155.40" font-size="1.62" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.9">R1 10k</text>
+<text x="285.00" y="152.20" font-size="1.62" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.9">3V3</text>
+<line x1="245.00" y1="166.00" x2="384.00" y2="166.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="384.00" y1="89.00" x2="384.00" y2="166.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="384.00" y1="89.00" x2="428.00" y2="89.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<circle cx="384.00" cy="89.00" r="0.60" fill="#16191D" stroke="#16191D" stroke-width="0"/>
+<line x1="384.00" y1="131.00" x2="428.00" y2="131.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<circle cx="384.00" cy="131.00" r="0.60" fill="#16191D" stroke="#16191D" stroke-width="0"/>
+<text x="385.00" y="165.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">MOSI</text>
+<rect x="258.00" y="164.20" width="7.50" height="3.60" rx="0.6" fill="#FFFFFF" stroke="#16191D" stroke-width="0.25"/>
+<text x="261.75" y="166.70" font-size="1.73" fill="#16191D" text-anchor="middle" font-weight="normal">BB 9T</text>
+<line x1="245.00" y1="173.00" x2="391.00" y2="173.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="391.00" y1="96.00" x2="391.00" y2="173.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="391.00" y1="96.00" x2="428.00" y2="96.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<circle cx="391.00" cy="96.00" r="0.60" fill="#16191D" stroke="#16191D" stroke-width="0"/>
+<line x1="391.00" y1="117.00" x2="428.00" y2="117.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<circle cx="391.00" cy="117.00" r="0.60" fill="#16191D" stroke="#16191D" stroke-width="0"/>
+<text x="392.00" y="172.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">SCK</text>
+<rect x="258.00" y="171.20" width="8.60" height="3.60" rx="0.6" fill="#FFFFFF" stroke="#16191D" stroke-width="0.25"/>
+<text x="262.30" y="173.70" font-size="1.73" fill="#16191D" text-anchor="middle" font-weight="normal">BB 11T</text>
+<line x1="245.00" y1="180.00" x2="398.00" y2="180.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="398.00" y1="138.00" x2="398.00" y2="180.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="398.00" y1="138.00" x2="428.00" y2="138.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="399.00" y="179.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">TOUCH_MISO</text>
+<line x1="245.00" y1="187.00" x2="405.00" y2="187.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="405.00" y1="145.00" x2="405.00" y2="187.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="405.00" y1="145.00" x2="428.00" y2="145.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="406.00" y="186.10" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">TOUCH_IRQ</text>
+<line x1="244.10" y1="67.10" x2="245.90" y2="68.90" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="244.10" y1="68.90" x2="245.90" y2="67.10" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="244.10" y1="137.10" x2="245.90" y2="138.90" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="244.10" y1="138.90" x2="245.90" y2="137.10" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="244.10" y1="144.10" x2="245.90" y2="145.90" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="244.10" y1="145.90" x2="245.90" y2="144.10" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<polygon points="428.00,54.00 426.00,52.00 416.55,52.00 416.55,56.00 426.00,56.00" fill="#FFFFFF" stroke="#0A58CA" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="421.27" y="54.75" font-size="2.05" fill="#0A58CA" text-anchor="middle" font-weight="normal">5V B5V*</text>
+<line x1="428.00" y1="61.00" x2="422.00" y2="61.00" stroke="#0A58CA" stroke-width="0.4" stroke-linecap="round"/>
+<line x1="422.00" y1="61.00" x2="422.00" y2="63.50" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="420.40" y1="63.50" x2="423.60" y2="63.50" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="421.00" y1="64.40" x2="423.00" y2="64.40" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="421.60" y1="65.30" x2="422.40" y2="65.30" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="424.40" y="65.60" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">BGND</text>
+<line x1="427.10" y1="109.10" x2="428.90" y2="110.90" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="427.10" y1="110.90" x2="428.90" y2="109.10" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="426.00" y="110.70" font-size="1.73" fill="#16191D" text-anchor="end" font-weight="normal" fill-opacity="0.8">NC</text>
+<line x1="428.00" y1="210.00" x2="422.00" y2="210.00" stroke="#0A58CA" stroke-width="0.4" stroke-linecap="round"/>
+<line x1="422.00" y1="210.00" x2="422.00" y2="212.50" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="420.40" y1="212.50" x2="423.60" y2="212.50" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="421.00" y1="213.40" x2="423.00" y2="213.40" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="421.60" y1="214.30" x2="422.40" y2="214.30" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="424.40" y="214.60" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">BGND</text>
+<text x="452.00" y="159.00" font-size="1.73" fill="#A34A00" text-anchor="middle" font-weight="normal">* display VCC on 5 V only if YOUR board</text>
+<text x="452.00" y="161.60" font-size="1.73" fill="#A34A00" text-anchor="middle" font-weight="normal">has a 3.3 V regulator; else use 3V3</text>
+<text x="452.00" y="244.00" font-size="1.73" fill="#A34A00" text-anchor="middle" font-weight="normal">camera VCC: 3V3 shown; 5 V from B5V SPARE only</text>
+<text x="452.00" y="246.60" font-size="1.73" fill="#A34A00" text-anchor="middle" font-weight="normal">if YOUR board carries its own regulator</text>
+<line x1="181.20" y1="300.00" x2="200.00" y2="300.00" stroke="#0A58CA" stroke-width="0.3" stroke-linecap="round"/>
+<rect x="200.00" y="298.00" width="22.00" height="4.00" rx="0.6" fill="#FFFFFF" stroke="#16191D" stroke-width="0.25"/>
+<text x="211.00" y="300.70" font-size="1.73" fill="#16191D" text-anchor="middle" font-weight="normal">BB 17T</text>
+<text x="224.00" y="300.70" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">GND reference for experiments only · #41 BK 24 AWG</text>
+<rect x="254.00" y="40.00" width="50.00" height="230.00" rx="0" fill="none" stroke="#16191D" stroke-width="0.25" stroke-dasharray="2 1.2"/>
+<text x="279.00" y="37.50" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="bold">BREADBOARD HUB</text>
+<text x="279.00" y="274.00" font-size="1.84" fill="#16191D" text-anchor="middle" font-weight="normal">3V3 + low-current signals only</text>
+<text x="485.00" y="30.00" font-size="3.0" fill="#16191D" text-anchor="start" font-weight="bold" letter-spacing="0.6">POWER RULES</text>
+<line x1="485.00" y1="31.40" x2="574.00" y2="31.40" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="485.00" y="36.00" font-size="2.2" fill="#A34A00" text-anchor="start" font-weight="normal">1.</text>
+<text x="489.50" y="36.00" font-size="2.2" fill="#A34A00" text-anchor="start" font-weight="normal">All ESP32-S3 GPIO are 3.3 V logic. No 5 V signal on any GPIO.</text>
+<text x="485.00" y="40.50" font-size="2.2" fill="#A34A00" text-anchor="start" font-weight="normal">2.</text>
+<text x="489.50" y="40.50" font-size="2.2" fill="#A34A00" text-anchor="start" font-weight="normal">No battery current, 5 V or module ground on the breadboard: those</text>
+<text x="489.50" y="43.80" font-size="2.2" fill="#A34A00" text-anchor="start" font-weight="normal">run on the soldered B5V / BGND splices (22 AWG).</text>
+<text x="485.00" y="48.30" font-size="2.2" fill="#A34A00" text-anchor="start" font-weight="normal">3.</text>
+<text x="489.50" y="48.30" font-size="2.2" fill="#A34A00" text-anchor="start" font-weight="normal">Never connect the raw cell to the ESP32 3V3 or 5V pins. The cell</text>
+<text x="489.50" y="51.60" font-size="2.2" fill="#A34A00" text-anchor="start" font-weight="normal">only reaches the charger.</text>
+<text x="485.00" y="56.10" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">4.</text>
+<text x="489.50" y="56.10" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">The button switches the charger&#x27;s boost EN, not ESP32 EN. It may</text>
+<text x="489.50" y="59.40" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">not isolate USB power: unplug RUN before programming (SAFETY.md).</text>
+<text x="485.00" y="63.90" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">5.</text>
+<text x="489.50" y="63.90" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">Verify every label against the silkscreen of YOUR boards before</text>
+<text x="489.50" y="67.20" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">plugging in.</text>
+<text x="485.00" y="71.70" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">6.</text>
+<text x="489.50" y="71.70" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">The I2S amp runs from the B5V splice; its BCLK/LRC/DIN accept 3.3 V</text>
+<text x="489.50" y="75.00" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">logic. Its SD pin is never wired to a GPIO (the board pulls it to 5</text>
+<text x="489.50" y="78.30" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">V).</text>
+<text x="485.00" y="82.80" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">7.</text>
+<text x="489.50" y="82.80" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">Nothing here has been wired or powered yet (gate G6). This is the</text>
+<text x="489.50" y="86.10" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal">design intent.</text>
+<text x="485.00" y="96.60" font-size="3.0" fill="#16191D" text-anchor="start" font-weight="bold" letter-spacing="0.6">LEGEND</text>
+<line x1="485.00" y1="98.00" x2="574.00" y2="98.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="485.00" y1="102.60" x2="497.00" y2="102.60" stroke="#0A58CA" stroke-width="0.6" stroke-linecap="round"/>
+<text x="500.00" y="103.30" font-size="2.05" fill="#0A58CA" text-anchor="start" font-weight="normal">power path (22 AWG, soldered)</text>
+<line x1="485.00" y1="107.60" x2="497.00" y2="107.60" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="500.00" y="108.30" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal">signal (26 AWG Dupont)</text>
+<line x1="485.00" y1="112.60" x2="497.00" y2="112.60" stroke="#16191D" stroke-width="0.3" stroke-dasharray="1.6 1.0" stroke-linecap="round"/>
+<text x="500.00" y="113.30" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal">optional wire / part</text>
+<rect x="485.00" y="115.80" width="12.00" height="3.60" rx="0.6" fill="none" stroke="#16191D" stroke-width="0.25"/>
+<text x="491.00" y="118.30" font-size="1.73" fill="#16191D" text-anchor="middle" font-weight="normal">BB 3T</text>
+<text x="500.00" y="118.30" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal">via breadboard column 3, top strip</text>
+<line x1="491.00" y1="120.60" x2="491.00" y2="123.10" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="489.40" y1="123.10" x2="492.60" y2="123.10" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="490.00" y1="124.00" x2="492.00" y2="124.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="490.60" y1="124.90" x2="491.40" y2="124.90" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="493.40" y="125.20" font-size="1.73" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">BGND</text>
+<text x="500.00" y="124.60" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal">to BGND splice (not the breadboard)</text>
+<text x="485.00" y="131.60" font-size="1.84" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">#n CC AWG = wire n in hardware/connections.csv,</text>
+<text x="485.00" y="134.60" font-size="1.84" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.85">colour code, gauge. Small numbers = header pin.</text>
+<text x="20.00" y="322.00" font-size="3.0" fill="#16191D" text-anchor="start" font-weight="bold" letter-spacing="0.6">SIGNAL NETS</text>
+<text x="20.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">NET</text>
+<text x="42.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">ESP32</text>
+<text x="60.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">J1</text>
+<text x="68.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">GOES TO</text>
+<text x="132.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">VIA</text>
+<text x="158.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">PULL-UP</text>
+<text x="182.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">WIRES</text>
+<line x1="20.00" y1="328.40" x2="250.00" y2="328.40" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="20.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">3V3</text>
+<text x="42.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">3V3</text>
+<text x="60.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">1</text>
+<text x="68.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Camera VCC</text>
+<text x="132.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">1B, 1T</text>
+<text x="158.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="182.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#10 #29</text>
+<text x="20.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">CAM_SDA</text>
+<text x="42.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO4</text>
+<text x="60.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">4</text>
+<text x="68.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Camera SDA</text>
+<text x="132.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">3B</text>
+<text x="158.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">R4 4k7</text>
+<text x="182.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#6 #7</text>
+<text x="20.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">CAM_SCL</text>
+<text x="42.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO5</text>
+<text x="60.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">5</text>
+<text x="68.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Camera SCL</text>
+<text x="132.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">5B</text>
+<text x="158.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">R5 4k7</text>
+<text x="182.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#8 #9</text>
+<text x="20.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">TFT_BL</text>
+<text x="42.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO6</text>
+<text x="60.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">6</text>
+<text x="68.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Display LED</text>
+<text x="132.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">direct</text>
+<text x="158.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="182.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#26</text>
+<text x="20.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">TFT_RST</text>
+<text x="42.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO7</text>
+<text x="60.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">7</text>
+<text x="68.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Display RESET</text>
+<text x="132.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">direct</text>
+<text x="158.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="182.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#22</text>
+<text x="20.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">CAM_CS</text>
+<text x="42.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO15</text>
+<text x="60.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">8</text>
+<text x="68.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Camera CS</text>
+<text x="132.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">7T</text>
+<text x="158.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">R3 10k</text>
+<text x="182.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#1 #2</text>
+<text x="20.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">CAM_MISO</text>
+<text x="42.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO16</text>
+<text x="60.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">9</text>
+<text x="68.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Camera MISO</text>
+<text x="132.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">direct</text>
+<text x="158.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="182.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#4</text>
+<text x="20.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">CAM_MOSI</text>
+<text x="42.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO17</text>
+<text x="60.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">10</text>
+<text x="68.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Camera MOSI</text>
+<text x="132.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">direct</text>
+<text x="158.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="182.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#3</text>
+<text x="260.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">NET</text>
+<text x="282.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">ESP32</text>
+<text x="300.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">J1</text>
+<text x="308.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">GOES TO</text>
+<text x="372.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">VIA</text>
+<text x="398.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">PULL-UP</text>
+<text x="422.00" y="327.00" font-size="2.05" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">WIRES</text>
+<line x1="260.00" y1="328.40" x2="490.00" y2="328.40" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="260.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">CAM_SCLK</text>
+<text x="282.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO18</text>
+<text x="300.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">11</text>
+<text x="308.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Camera SCK</text>
+<text x="372.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">direct</text>
+<text x="398.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="422.00" y="332.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#5</text>
+<text x="260.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">TFT_DC</text>
+<text x="282.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO8</text>
+<text x="300.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">12</text>
+<text x="308.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Display DC/RS</text>
+<text x="372.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">direct</text>
+<text x="398.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="422.00" y="336.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#23</text>
+<text x="260.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">TOUCH_CS</text>
+<text x="282.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO9</text>
+<text x="300.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">15</text>
+<text x="308.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Display T_CS</text>
+<text x="372.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">5T</text>
+<text x="398.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">R2 10k</text>
+<text x="422.00" y="339.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#14 #15</text>
+<text x="260.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">TFT_CS</text>
+<text x="282.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO10</text>
+<text x="300.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">16</text>
+<text x="308.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Display CS</text>
+<text x="372.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">3T</text>
+<text x="398.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">R1 10k</text>
+<text x="422.00" y="343.30" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#12 #13</text>
+<text x="260.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">MOSI</text>
+<text x="282.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO11</text>
+<text x="300.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">17</text>
+<text x="308.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Display SDI(MOSI), Display T_DIN</text>
+<text x="372.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">9T</text>
+<text x="398.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="422.00" y="346.90" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#16 #17 #18</text>
+<text x="260.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">SCK</text>
+<text x="282.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO12</text>
+<text x="300.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">18</text>
+<text x="308.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Display SCK, Display T_CLK</text>
+<text x="372.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">11T</text>
+<text x="398.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="422.00" y="350.50" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#19 #20 #21</text>
+<text x="260.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">TOUCH_MISO</text>
+<text x="282.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO13</text>
+<text x="300.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">19</text>
+<text x="308.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Display T_DO</text>
+<text x="372.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">direct</text>
+<text x="398.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="422.00" y="354.10" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#24</text>
+<text x="260.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">TOUCH_IRQ</text>
+<text x="282.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">GPIO14</text>
+<text x="300.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">20</text>
+<text x="308.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">Display T_IRQ</text>
+<text x="372.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">direct</text>
+<text x="398.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">—</text>
+<text x="422.00" y="357.70" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal">#25</text>
+<rect x="10.00" y="10.00" width="574.00" height="400.00" rx="0" fill="none" stroke="#16191D" stroke-width="0.6"/>
+<rect x="6.00" y="6.00" width="582.00" height="408.00" rx="0" fill="none" stroke="#16191D" stroke-width="0.2"/>
+<text x="45.88" y="8.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">1</text>
+<text x="45.88" y="413.30" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">1</text>
+<text x="117.62" y="8.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">2</text>
+<text x="117.62" y="413.30" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">2</text>
+<line x1="81.75" y1="6.00" x2="81.75" y2="10.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="81.75" y1="410.00" x2="81.75" y2="414.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="189.38" y="8.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">3</text>
+<text x="189.38" y="413.30" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">3</text>
+<line x1="153.50" y1="6.00" x2="153.50" y2="10.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="153.50" y1="410.00" x2="153.50" y2="414.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="261.12" y="8.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">4</text>
+<text x="261.12" y="413.30" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">4</text>
+<line x1="225.25" y1="6.00" x2="225.25" y2="10.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="225.25" y1="410.00" x2="225.25" y2="414.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="332.88" y="8.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">5</text>
+<text x="332.88" y="413.30" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">5</text>
+<line x1="297.00" y1="6.00" x2="297.00" y2="10.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="297.00" y1="410.00" x2="297.00" y2="414.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="404.62" y="8.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">6</text>
+<text x="404.62" y="413.30" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">6</text>
+<line x1="368.75" y1="6.00" x2="368.75" y2="10.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="368.75" y1="410.00" x2="368.75" y2="414.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="476.38" y="8.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">7</text>
+<text x="476.38" y="413.30" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">7</text>
+<line x1="440.50" y1="6.00" x2="440.50" y2="10.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="440.50" y1="410.00" x2="440.50" y2="414.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="548.12" y="8.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">8</text>
+<text x="548.12" y="413.30" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">8</text>
+<line x1="512.25" y1="6.00" x2="512.25" y2="10.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="512.25" y1="410.00" x2="512.25" y2="414.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="8.00" y="44.13" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">A</text>
+<text x="586.00" y="44.13" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">A</text>
+<text x="8.00" y="110.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">B</text>
+<text x="586.00" y="110.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">B</text>
+<line x1="6.00" y1="76.67" x2="10.00" y2="76.67" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="584.00" y1="76.67" x2="588.00" y2="76.67" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="8.00" y="177.47" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">C</text>
+<text x="586.00" y="177.47" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">C</text>
+<line x1="6.00" y1="143.33" x2="10.00" y2="143.33" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="584.00" y1="143.33" x2="588.00" y2="143.33" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="8.00" y="244.13" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">D</text>
+<text x="586.00" y="244.13" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">D</text>
+<line x1="6.00" y1="210.00" x2="10.00" y2="210.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="584.00" y1="210.00" x2="588.00" y2="210.00" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="8.00" y="310.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">E</text>
+<text x="586.00" y="310.80" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">E</text>
+<line x1="6.00" y1="276.67" x2="10.00" y2="276.67" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="584.00" y1="276.67" x2="588.00" y2="276.67" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<text x="8.00" y="377.47" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">F</text>
+<text x="586.00" y="377.47" font-size="2.2" fill="#16191D" text-anchor="middle" font-weight="normal" fill-opacity="0.78">F</text>
+<line x1="6.00" y1="343.33" x2="10.00" y2="343.33" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<line x1="584.00" y1="343.33" x2="588.00" y2="343.33" stroke="#16191D" stroke-width="0.2" stroke-linecap="round"/>
+<rect x="388.00" y="364.00" width="196.00" height="46.00" rx="0" fill="#FFFFFF" stroke="#16191D" stroke-width="0.5"/>
+<line x1="388.00" y1="378.00" x2="584.00" y2="378.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="388.00" y1="394.00" x2="584.00" y2="394.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="506.00" y1="378.00" x2="506.00" y2="410.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="545.00" y1="378.00" x2="545.00" y2="410.00" stroke="#16191D" stroke-width="0.3" stroke-linecap="round"/>
+<text x="392.00" y="371.00" font-size="5.2" fill="#16191D" text-anchor="start" font-weight="bold" letter-spacing="0.8">ARC FIELD SCANNER</text>
+<text x="392.00" y="375.60" font-size="2.2" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.8">MK IV &quot;LOOP&quot; · OPEN HARDWARE · HANDHELD OBJECT-RECOGNITION SCANNER</text>
+<text x="580.00" y="373.40" font-size="3.2" fill="#16191D" text-anchor="end" font-weight="bold">SHEET 3 / 3</text>
+<text x="392.00" y="384.00" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">DRAWING</text>
+<text x="392.00" y="390.20" font-size="3.6" fill="#16191D" text-anchor="start" font-weight="bold" letter-spacing="0.3">ELECTRICAL SCHEMATIC</text>
+<text x="510.00" y="384.00" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">SCALE</text>
+<text x="510.00" y="390.20" font-size="3.2" fill="#16191D" text-anchor="start" font-weight="normal">NTS</text>
+<text x="549.00" y="384.00" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">UNITS / PROJ.</text>
+<text x="549.00" y="390.20" font-size="2.8" fill="#16191D" text-anchor="start" font-weight="normal">schematic</text>
+<text x="392.00" y="399.00" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">SOURCE</text>
+<text x="392.00" y="403.60" font-size="2.0" fill="#16191D" text-anchor="start" font-weight="normal">arc22_params.py bdfd7e7dce · ARC22.glb e402a24b87 · connections.csv 649afcdff3</text>
+<text x="392.00" y="407.40" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">generated by tools/make_blueprint.py — do not edit by hand</text>
+<text x="510.00" y="399.00" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">DATE</text>
+<text x="510.00" y="405.00" font-size="2.8" fill="#16191D" text-anchor="start" font-weight="normal">2026-12-23</text>
+<text x="549.00" y="399.00" font-size="1.94" fill="#16191D" text-anchor="start" font-weight="normal" fill-opacity="0.78">STATUS</text>
+<text x="549.00" y="405.00" font-size="2.8" fill="#A34A00" text-anchor="start" font-weight="bold">REFERENCE</text>
+<text x="549.00" y="408.40" font-size="1.84" fill="#A34A00" text-anchor="start" font-weight="normal">not fit-verified (G4)</text>
+</svg>

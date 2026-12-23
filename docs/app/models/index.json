@@ -1,38 +1,46 @@
 {
  "units": "mm",
- "coordinates": "assembly: X front-back (0 = rear face), Y width (seam Y=0, LEFT<0), Z up",
+ "coordinates": "assembly: X back-front (+X toward the camera nose), Y width (seam Y=0, LEFT<0), Z up",
  "meshes": [
   {
    "file": "LEFT_WHITE.stl",
    "layer": "shells",
    "side": "LEFT",
-   "label": "Left shell, white",
-   "colour": "#eef2f4",
-   "triangles": 12224
+   "region": "WHITE",
+   "label": "Left shell, white body",
+   "colour": "#f2f4f5",
+   "emissive": false,
+   "triangles": 19165
   },
   {
    "file": "LEFT_BLUE.stl",
    "layer": "shells",
    "side": "LEFT",
-   "label": "Left shell, blue",
-   "colour": "#1a9fdb",
-   "triangles": 3298
+   "region": "BLUE",
+   "label": "Left shell, ocean-blue panels, handle, lines and details",
+   "colour": "#0b3d91",
+   "emissive": false,
+   "triangles": 8784
   },
   {
    "file": "RIGHT_WHITE.stl",
    "layer": "shells",
    "side": "RIGHT",
-   "label": "Right shell, white",
-   "colour": "#eef2f4",
-   "triangles": 11126
+   "region": "WHITE",
+   "label": "Right shell, white body",
+   "colour": "#f2f4f5",
+   "emissive": false,
+   "triangles": 31079
   },
   {
    "file": "RIGHT_BLUE.stl",
    "layer": "shells",
    "side": "RIGHT",
-   "label": "Right shell, blue",
-   "colour": "#1a9fdb",
-   "triangles": 3736
+   "region": "BLUE",
+   "label": "Right shell, ocean-blue panels, handle, lines and details",
+   "colour": "#0b3d91",
+   "emissive": false,
+   "triangles": 16588
   },
   {
    "file": "mod_display.stl",
@@ -48,7 +56,7 @@
    "module": "display",
    "label": "Reserved space: display",
    "colour": "#e39b2d",
-   "triangles": 88
+   "triangles": 56
   },
   {
    "file": "mod_camera.stl",
@@ -64,7 +72,7 @@
    "module": "camera",
    "label": "Reserved space: camera",
    "colour": "#e39b2d",
-   "triangles": 276
+   "triangles": 244
   },
   {
    "file": "mod_esp32.stl",
@@ -83,12 +91,28 @@
    "triangles": 64
   },
   {
+   "file": "mod_breadboard.stl",
+   "layer": "modules",
+   "module": "breadboard",
+   "label": "Mini breadboard hub (SYB-170)",
+   "colour": "#efeee8",
+   "triangles": 28
+  },
+  {
+   "file": "field_breadboard.stl",
+   "layer": "fields",
+   "module": "breadboard",
+   "label": "Reserved space: breadboard",
+   "colour": "#e39b2d",
+   "triangles": 12
+  },
+  {
    "file": "mod_battery.stl",
    "layer": "modules",
    "module": "battery",
-   "label": "Battery 1S 4400 mAh",
-   "colour": "#6b6f7a",
-   "triangles": 12
+   "label": "Battery 1S 4400 mAh (2 \u00d7 18650 pack)",
+   "colour": "#2c6f8f",
+   "triangles": 212
   },
   {
    "file": "field_battery.stl",
@@ -112,7 +136,7 @@
    "module": "charger",
    "label": "Reserved space: charger",
    "colour": "#e39b2d",
-   "triangles": 440
+   "triangles": 24
   },
   {
    "file": "mod_button.stl",
@@ -131,11 +155,59 @@
    "triangles": 12
   },
   {
+   "file": "mod_scan_button.stl",
+   "layer": "modules",
+   "module": "scan_button",
+   "label": "Hold-to-scan button (momentary)",
+   "colour": "#3fd0ff",
+   "triangles": 404
+  },
+  {
+   "file": "field_scan_button.stl",
+   "layer": "fields",
+   "module": "scan_button",
+   "label": "Reserved space: scan_button",
+   "colour": "#e39b2d",
+   "triangles": 212
+  },
+  {
+   "file": "mod_speaker.stl",
+   "layer": "modules",
+   "module": "speaker",
+   "label": "Speaker 28 mm, 8 ohm",
+   "colour": "#5a5f66",
+   "triangles": 200
+  },
+  {
+   "file": "field_speaker.stl",
+   "layer": "fields",
+   "module": "speaker",
+   "label": "Reserved space: speaker",
+   "colour": "#e39b2d",
+   "triangles": 12
+  },
+  {
+   "file": "mod_amp.stl",
+   "layer": "modules",
+   "module": "amp",
+   "label": "I2S amp (MAX98357A)",
+   "colour": "#6b2e8c",
+   "triangles": 64
+  },
+  {
+   "file": "field_amp.stl",
+   "layer": "fields",
+   "module": "amp",
+   "label": "Reserved space: amp",
+   "colour": "#e39b2d",
+   "triangles": 24
+  },
+  {
    "file": "routes.stl",
    "layer": "routes",
    "label": "Cable routes",
    "colour": "#d8662a",
-   "triangles": 2495
+   "triangles": 5399
   }
  ]
 }

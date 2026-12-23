@@ -1,14 +1,14 @@
 {
-  "name": "arc22-studio",
-  "productName": "ARC-22 Studio",
+  "name": "arc-field-scanner-studio",
+  "productName": "ARC Field Scanner Studio",
   "version": "0.1.0",
-  "description": "ARC-22 scanner build companion: 3D model, measurements, wiring, build progress and CAD checks.",
+  "description": "ARC Field Scanner build companion: 3D model, measurements, wiring, build progress and CAD checks.",
   "author": "Aleksander Norman",
   "license": "MIT",
-  "homepage": "https://github.com/Normansrule/arc22-scanner",
+  "homepage": "https://github.com/Normansrule/arc-field-scanner",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Normansrule/arc22-scanner.git"
+    "url": "https://github.com/Normansrule/arc-field-scanner.git"
   },
   "main": "main.js",
   "private": true,
@@ -26,8 +26,8 @@
   },
   "build": {
     "appId": "io.github.arc22.studio",
-    "productName": "ARC-22 Studio",
-    "artifactName": "ARC-22-Studio-${version}-${os}-${arch}.${ext}",
+    "productName": "ARC Field Scanner Studio",
+    "artifactName": "ARC-Field-Scanner-Studio-${version}-${os}-${arch}.${ext}",
     "directories": {
       "output": "dist",
       "buildResources": "build"

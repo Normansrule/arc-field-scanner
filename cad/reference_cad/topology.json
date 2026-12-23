@@ -1,71 +1,121 @@
 {
   "nodes": {
     "display": [
-      14.9,
+      130.0,
       0.0,
-      134.0
+      226.1
     ],
     "camera": [
-      185.9,
+      205.9,
       0.0,
-      169.0
+      190.0
     ],
     "esp32": [
-      95.8,
-      -43.2,
-      140.0
+      110.8,
+      -31.2,
+      188.8
+    ],
+    "breadboard": [
+      149.5,
+      -36.6,
+      189.5
     ],
     "battery": [
-      170.5,
+      200.0,
       0.0,
-      76.5
+      82.2
     ],
     "charger": [
-      13.6,
-      -5.0,
-      50.8
+      6.0,
+      0.0,
+      96.8
     ],
     "button": [
-      11.4,
-      -13.0,
-      67.0
+      58.0,
+      -39.0,
+      186.0
+    ],
+    "scan_button": [
+      200.0,
+      -13.7,
+      132.0
+    ],
+    "speaker": [
+      160.0,
+      45.0,
+      192.0
+    ],
+    "amp": [
+      125.7,
+      37.0,
+      180.9
     ],
     "run_pigtail": [
-      40.0,
-      -10.0,
-      70.0
+      190.0,
+      12.0,
+      40.0
     ]
   },
   "links": [
     {
       "a": "camera",
-      "b": "esp32",
+      "b": "breadboard",
       "signals": "SPI (CS, MOSI, MISO, SCLK) + I2C (SDA, SCL) + VCC + GND"
     },
     {
       "a": "esp32",
+      "b": "breadboard",
+      "signals": "3V3, MOSI, SCK, three chip selects"
+    },
+    {
+      "a": "display",
+      "b": "breadboard",
+      "signals": "MOSI/SCK shared with touch, CS + T_CS"
+    },
+    {
+      "a": "esp32",
       "b": "display",
-      "signals": "SPI (CS, DC, RESET, MOSI, SCK) + touch (T_CS, T_DIN, T_CLK, T_DO, T_IRQ) + BL + VCC + GND"
+      "signals": "DC, RESET, T_DO, T_IRQ, BL"
+    },
+    {
+      "a": "esp32",
+      "b": "camera",
+      "signals": "MISO, MOSI, SCK, SDA, SCL"
     },
     {
       "a": "battery",
       "b": "charger",
-      "signals": "BATT (JST, factory leads)"
+      "signals": "BATT (JST-PH, factory lead + 300 mm extension)"
     },
     {
       "a": "charger",
-      "b": "run_pigtail",
-      "signals": "5V output"
-    },
-    {
-      "a": "run_pigtail",
       "b": "esp32",
-      "signals": "system 5V + GND"
+      "signals": "5 V via RUN pigtail + 5 V/GND splices"
     },
     {
       "a": "button",
       "b": "charger",
       "signals": "EN to GND (closed = output off)"
+    },
+    {
+      "a": "scan_button",
+      "b": "esp32",
+      "signals": "GPIO1 to GND while held (internal pull-up)"
+    },
+    {
+      "a": "esp32",
+      "b": "amp",
+      "signals": "I2S BCLK, LRC, DIN (3.3 V logic)"
+    },
+    {
+      "a": "charger",
+      "b": "amp",
+      "signals": "5 V + GND from the B5V / BGND splices"
+    },
+    {
+      "a": "amp",
+      "b": "speaker",
+      "signals": "OUT+ / OUT- (screw terminal)"
     }
   ]
 }

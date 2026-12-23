@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARC Field Scanner: build it step by step</title>
+<meta name="description" content="Scroll through the ARC Field Scanner build: measure, print, lay each module into the left shell, wire, close, commission and hold to scan. The 3D model assembles itself as you read.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="theme-color" content="#03182c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARC Field Scanner">
+<meta property="og:title" content="ARC Field Scanner: build it step by step">
+<meta property="og:description" content="Scroll through the build; the 3D model assembles itself as you read.">
+<meta property="og:url" content="https://normansrule.github.io/arc-field-scanner/build/">
+<meta property="og:image" content="https://normansrule.github.io/arc-field-scanner/img/web/arc22_hero.jpg">
+<link rel="canonical" href="https://normansrule.github.io/arc-field-scanner/build/">
+<link rel="icon" href="../app/icons/icon-192.png" type="image/png">
+<link rel="preload" href="../viewer/arc22.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="build.css">
+</head>
+<body class="build-body">
+<a class="skip" href="#steps">Skip to the steps</a>
+<header class="bar">
+  <a class="wordmark" href="../" aria-label="ARC Field Scanner home"><img src="../app/icons/mark.svg" alt="" width="26" height="26"> ARC Field Scanner</a>
+  <nav aria-label="Site"><a href="../demo/">Demo</a><a class="opt" href="../viewer/">3D model</a><a href="../BUILD_GUIDE.html">Full guide</a></nav>
+</header>
+
+<main class="seq">
+  <div class="stage" aria-hidden="true">
+    <canvas id="scene"></canvas>
+    <p class="loading" data-status>Loading the 3D model…</p>
+    <div class="hud"><span data-hud-n>01</span><span class="of">/ 13</span><span class="bar"><i data-hud-bar></i></span></div>
+  </div>
+
+  <div class="steps" id="steps">
+    <header class="intro">
+      <p class="kicker">Build sequence</p>
+      <h1>Build it <span>step by step</span></h1>
+      <p>Scroll, and the model on the left does each step with you. This page is the short version: every step links to its stage in the <a href="../BUILD_GUIDE.html">full build guide</a>, which has the measurements and the PASS, FIX and STOP rules.</p>
+      <p class="warn">Nothing has been printed, wired or powered from these files yet. Measure your own parts first; the sizes here are nominal.</p>
+    </header>
+
+    <ol class="list">
+      <li data-step="parts"><p class="n">Stage 0</p><h2>Gather and measure the parts</h2>
+        <p>Touchscreen, OV2640 camera, ESP32-S3 board, mini breadboard, battery pack of two 18650 cells, charger with 5 V boost, power button, 12 mm momentary scan button, I2S amplifier and 28 mm speaker. Calipers on every board, with the jumpers plugged in.</p>
+        <p class="go"><a href="../BUILD_GUIDE.html#stage-0--measure-your-exact-parts">Stage 0 in the guide</a> · <a href="../BOM.html">parts list</a></p></li>
+      <li data-step="shells"><p class="n">Stages 1 to 3</p><h2>Print fit samples, then the two shells</h2>
+        <p>Three small fit samples first, in one colour. When they agree with your boards, print the left and right shells in white and ocean blue, seam face down. Check the empty halves close by hand.</p>
+        <p class="go"><a href="../PRINTING.html">Printing guide</a></p></li>
+      <li data-step="display"><p class="n">Step 3.4 a</p><h2>Display, glass up, under the deck</h2>
+        <p>Foam on every slot jaw, then the display's corners into the four slots under the top deck. The glass must not touch plastic.</p></li>
+      <li data-step="esp32"><p class="n">Step 3.4 b</p><h2>ESP32-S3 on end, breadboard on the wall</h2>
+        <p>The ESP32 stands on end, USB-C down over the programming port; press until the clips click. The breadboard hub sticks to its pad beside it, under the two tabs.</p></li>
+      <li data-step="camera"><p class="n">Step 3.4 c</p><h2>Camera into the nose</h2>
+        <p>Slide the camera into its slots so the lens sits centred in the recessed dish, with an even gap all round.</p></li>
+      <li data-step="power"><p class="n">Step 3.4 d</p><h2>Battery in the handle, charger in the back</h2>
+        <p>The pack stands in the foam-lined handle ribs, leads down. The battery extension runs along the bottom bar to the charger, which slides into its slots in the back of the arc with its USB-C behind the back port. Battery current never goes through the breadboard.</p>
+        <p class="go"><a href="../SAFETY.html">Read Safety first</a></p></li>
+      <li data-step="buttons"><p class="n">Step 3.4 e</p><h2>Power button and the hold-to-scan button</h2>
+        <p>The latching power button goes through the left side of the head. The momentary scan button goes on the thumb side of the handle top, nut inside. Nothing sits on the front of the handle.</p></li>
+      <li data-step="audio"><p class="n">Step 3.4 f</p><h2>Speaker and amplifier in the right shell</h2>
+        <p>The 28 mm speaker sits in its ring behind the grille; the MAX98357A amplifier clips into its four corner brackets beside it. Volume is capped in firmware to protect the speaker.</p>
+        <p class="go"><a href="../AUDIO.html">Sound and the scan button</a></p></li>
+      <li data-step="wire"><p class="n">Step 3.5</p><h2>Wire it on the breadboard</h2>
+        <p>Every Dupont lead in, following the breadboard map: signals on the hub, power and grounds on soldered splices. Dress the bundles into the reserved routes; never pinch one under a rib.</p>
+        <p class="go"><a href="../WIRING.html">Wiring, hole by hole</a></p></li>
+      <li data-step="close"><p class="n">Steps 3.6 and 3.7</p><h2>Close it by hand, then nine screws</h2>
+        <p>Lower the right shell straight down. It must close with gentle hand pressure before any screw. Then nine M2 × 12 screws from the right side, snug, not tight.</p></li>
+      <li data-step="commission"><p class="n">Stage 4</p><h2>Commission on the bench</h2>
+        <p>Case open, one thing at a time: the 5 V output, the screen and touch, then the camera, the scan button and the sound, with the commissioning firmware.</p>
+        <p class="go"><a href="../FIRMWARE.html">Firmware</a></p></li>
+      <li data-step="scan"><p class="n">Stage 5</p><h2>Hold to scan</h2>
+        <p>Aim at a cup, a bottle or a chair. Hold the thumb button: one photo, a hum and pings while the ESP32-S3 looks for objects, a chime and a box. Let go early and it stops.</p>
+        <p class="go"><a href="../demo/">Try it in the 3D demo</a></p></li>
+      <li data-step="done"><p class="n">Stages 6 and 7</p><h2>Run it closed, then write down what you found</h2>
+        <p>Twenty scans over half an hour with the case closed and a monitored charge. Then record what you measured. Enclosed is not waterproof: it has no Ingress Protection (IP) rating.</p>
+        <p class="go"><a href="../VALIDATION.html">What is checked, and what is not yet</a></p></li>
+    </ol>
+  </div>
+</main>
+<script type="module" src="build.js"></script>
+</body>
+</html>

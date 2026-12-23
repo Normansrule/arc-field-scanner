@@ -24,9 +24,12 @@ Every datasheet, vendor page and library this build relies on. Numbers taken fro
 - COCO — [Common Objects in Context dataset](https://cocodataset.org/) (the 80 categories)
 - Wikimedia — [Wikipedia REST API](https://en.wikipedia.org/api/rest_v1/) and the [User-Agent policy](https://meta.wikimedia.org/wiki/User-Agent_policy); article text is CC BY-SA
 - [CadQuery](https://github.com/CadQuery/cadquery), [OpenCascade](https://dev.opencascade.org/), [trimesh](https://github.com/mikedh/trimesh), [NumPy](https://numpy.org/), [Matplotlib](https://matplotlib.org/)
+- [Blender](https://www.blender.org/) 4.2 as the `bpy` Python module (GPL) — Cycles renders and the turntable; a tool only, nothing of it ships in the repository
+- [FFmpeg](https://ffmpeg.org/) — encodes the turntable video and GIF (a tool only)
 
 ## App
-- [three.js](https://threejs.org/) 0.186.1 (MIT) — 3D viewer, vendored in `docs/app/lib/three`
+- [anime.js](https://animejs.com/) 5.1.0 (MIT) — motion on the website, demo, viewer and Studio app, vendored in `docs/app/lib/anime` (`anime.esm.min.js`, sha256 `af05c033…7448dfb1`, npm integrity `sha512-T/4rpAwK…DdzrOsg==`). Every animation is skipped when the system asks for reduced motion
+- [three.js](https://threejs.org/) 0.186.1 (MIT) — 3D viewers (ARC Field Scanner Studio and the glTF viewer), vendored in `docs/app/lib/three` with OrbitControls, STLLoader, GLTFLoader, BufferGeometryUtils and SkeletonUtils
 - [Electron](https://www.electronjs.org/) 44.5.1 and [electron-builder](https://www.electron.build/) 26.15.3 (MIT) — desktop app
 - [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) and [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) (SIL Open Font License 1.1) via [Fontsource](https://fontsource.org/) 5.3.0
 
@@ -39,4 +42,4 @@ Every datasheet, vendor page and library this build relies on. Numbers taken fro
 - [CycloneDX](https://cyclonedx.org/) SBOM standard · GitHub [artifact attestations](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations)
 
 ## Inspiration
-The silhouette is inspired by the handheld scanner from the game *Subnautica* (Unknown Worlds Entertainment). ARC-22 is an original fan-made design; it reproduces no game assets and is not affiliated with or endorsed by Unknown Worlds.
+The silhouette is inspired by the handheld scanner from the game *Subnautica* (Unknown Worlds Entertainment). ARC Field Scanner is an original fan-made design; it reproduces no game assets and is not affiliated with or endorsed by Unknown Worlds.

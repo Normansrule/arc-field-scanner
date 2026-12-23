@@ -1,0 +1,157 @@
+{
+  "n": 50000,
+  "seed": 22,
+  "start_limit": 200.0,
+  "boost_limit": 1000.0,
+  "currents": {
+    "esp_boot": [
+      40,
+      60,
+      90
+    ],
+    "esp_ui": [
+      45,
+      65,
+      95
+    ],
+    "esp_infer": [
+      85,
+      110,
+      145
+    ],
+    "esp_wifi": [
+      110,
+      150,
+      220
+    ],
+    "esp_wifi_peak": [
+      300,
+      340,
+      375
+    ],
+    "board_misc": [
+      3,
+      8,
+      15
+    ],
+    "disp_logic": [
+      3,
+      6,
+      12
+    ],
+    "backlight": [
+      50,
+      75,
+      120
+    ],
+    "backlight_dim": [
+      10,
+      16,
+      26
+    ],
+    "cam_unconfig": [
+      10,
+      25,
+      45
+    ],
+    "cam_stream": [
+      50,
+      70,
+      100
+    ],
+    "cam_idle": [
+      15,
+      20,
+      25
+    ],
+    "amp_unclocked": [
+      0.3,
+      1.5,
+      3.4
+    ],
+    "amp_standby": [
+      0.2,
+      0.34,
+      0.6
+    ],
+    "amp_scan": [
+      6,
+      12,
+      30
+    ],
+    "amp_chime": [
+      18,
+      28,
+      45
+    ]
+  },
+  "switch_on": {
+    "Backlight wired straight on (not recommended)": {
+      "loads": [
+        "esp_boot",
+        "board_misc",
+        "disp_logic",
+        "backlight",
+        "cam_unconfig",
+        "amp_unclocked"
+      ],
+      "typ": 188.3,
+      "p95": 221.8,
+      "max": 262.6,
+      "over_limit_pct": 28.42
+    },
+    "Backlight on GPIO6, held off until the camera is set up (default build)": {
+      "loads": [
+        "esp_boot",
+        "board_misc",
+        "disp_logic",
+        "cam_unconfig",
+        "amp_unclocked"
+      ],
+      "typ": 107.0,
+      "p95": 129.4,
+      "max": 151.8,
+      "over_limit_pct": 0.0
+    }
+  },
+  "peak": {
+    "loads": [
+      "esp_wifi_peak",
+      "board_misc",
+      "disp_logic",
+      "backlight",
+      "cam_stream",
+      "amp_chime"
+    ],
+    "typ": 539.1,
+    "p99": 595.4,
+    "max": 632.4,
+    "over_limit_pct": 0.0
+  },
+  "runtime": {
+    "Field use: 70 % aiming, 25 % holding the button (scan + sound), 5 % Wi-Fi article lookup": {
+      "avg_ma": 256.2,
+      "hours_p05": 8.8,
+      "hours_typ": 9.9,
+      "hours_p95": 11.1
+    },
+    "Same, with the screen on DIM": {
+      "avg_ma": 191.9,
+      "hours_p05": 11.8,
+      "hours_typ": 13.2,
+      "hours_p95": 14.8
+    },
+    "Same as field use, sound muted": {
+      "avg_ma": 252.1,
+      "hours_p05": 9.0,
+      "hours_typ": 10.1,
+      "hours_p95": 11.3
+    },
+    "Bench: button held non-stop (scanning with sound)": {
+      "avg_ma": 299.5,
+      "hours_p05": 7.4,
+      "hours_typ": 8.5,
+      "hours_p95": 9.7
+    }
+  }
+}

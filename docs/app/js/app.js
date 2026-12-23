@@ -1,9 +1,11 @@
-// ARC-22 Studio — entry point: view switching, storage helpers, install + offline support.
+// ARC Field Scanner Studio — entry point: view switching, storage helpers, install + offline support.
 import { initViewer } from "./viewer.js";
 import { initMeasure } from "./measure.js";
 import { initWiring } from "./wiring.js";
 import { initBuild } from "./build.js";
 import { initChecks } from "./checks.js";
+import { initDrawings } from "./drawings.js";
+import { animate, stagger, EASE, prefersReduced } from "./motion.js";
 
 export const store = {
   get(key, fallback) {
@@ -47,7 +49,7 @@ export function el(tag, attrs = {}, ...kids) {
 
 // ---- views ----
 const started = {};
-const starters = { model: initViewer, measure: initMeasure, wiring: initWiring, build: initBuild, checks: initChecks };
+const starters = { model: initViewer, measure: initMeasure, wiring: initWiring, build: initBuild, checks: initChecks, drawings: initDrawings };
 
 function show(view) {
   if (!starters[view]) view = "model";
@@ -65,10 +67,16 @@ function show(view) {
       console.error(e);
     });
   }
+  // a short arrival for the view's blocks (anime.js); skipped when reduced motion is requested
+  if (!prefersReduced()) {
+    const blocks = document.querySelectorAll(`#view-${view} > *`);
+    animate(blocks, { opacity: [0, 1], translateY: [14, 0], duration: 650, delay: stagger(70), ease: EASE });
+  }
   store.set("view", view);
   if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
 }
 
+if (!prefersReduced()) animate(document.querySelectorAll(".rail .nav"), { opacity: [0, 1], translateX: [-12, 0], duration: 700, delay: stagger(60, { start: 120 }), ease: EASE });
 for (const b of document.querySelectorAll(".nav")) b.addEventListener("click", () => show(b.dataset.view));
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
 show(location.hash.slice(1) || store.get("view", "model"));

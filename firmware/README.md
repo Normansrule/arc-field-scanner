@@ -1,4 +1,4 @@
-# ARC-22 firmware (ESP-IDF 5.4.2 + Arduino-ESP32 3.2.1 component)
+# ARC Field Scanner firmware (ESP-IDF 5.4.2 + Arduino-ESP32 3.2.1 component)
 
 Full instructions: [../docs/FIRMWARE.md](../docs/FIRMWARE.md). Short version, from the repository root:
 

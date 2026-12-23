@@ -1,0 +1,38 @@
+[
+ {
+  "file": "schematic.svg",
+  "title": "Circuit schematic",
+  "note": "Battery, charger and 5 V boost, power button, ESP32-S3 header J1 to the breadboard hub, display and camera; header J3 to the hold-to-scan button and the I2S amplifier and speaker. Generated from the wiring tables.",
+  "sha256": "3d2101922184b745"
+ },
+ {
+  "file": "render_assembled.jpg",
+  "title": "The whole scanner, assembled",
+  "note": "Cycles render of the exported CAD model in its two print colours.",
+  "sha256": "0e3c7c742cab97ac"
+ },
+ {
+  "file": "render_exploded.jpg",
+  "title": "Exploded",
+  "note": "Left shell, every module, right shell.",
+  "sha256": "d2aeb6610b522a68"
+ },
+ {
+  "file": "render_cutaway.jpg",
+  "title": "Inside, labelled",
+  "note": "The left shell opened, every module and the planned cable routes.",
+  "sha256": "9690f2bd7b57e2c0"
+ },
+ {
+  "file": "sheet_general_arrangement.svg",
+  "title": "General arrangement",
+  "note": "Plan, elevation, nose view and interior, with dimensions.",
+  "sha256": "570790860241e024"
+ },
+ {
+  "file": "sheet_exploded.svg",
+  "title": "Exploded sheet and parts list",
+  "note": "Exploded isometric, numbered parts list and module schedule.",
+  "sha256": "ff4d3a0cb8b17cc2"
+ }
+]

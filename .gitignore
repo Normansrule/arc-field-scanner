@@ -13,6 +13,8 @@ firmware/components/FETCHED.json
 firmware/.cache/
 # CAD caches (regenerate with scripts/rebuild_all.sh)
 cad/build/
+# render meshes + turntable frames (the finished images live in docs/img and docs/media)
+cad/out/render/
 __pycache__/
 *.pyc
 # your personal measurements stay local unless you choose to share them

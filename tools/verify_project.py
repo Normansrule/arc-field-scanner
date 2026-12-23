@@ -44,13 +44,18 @@ def static_checks() -> None:
     forbidden = {19: "USB D-", 20: "USB D+", 0: "strap", 3: "strap", 45: "strap", 46: "strap",
                  43: "UART0 TX", 44: "UART0 RX", **{g: "flash/octal PSRAM" for g in range(26, 38)}}
     bad = [f"{k}=GPIO{v} ({forbidden[int(v)]})" for k, v in pins.items() if int(v) in forbidden]
-    check(not bad, "no reserved GPIO used", ", ".join(bad) or "GPIO4-18 only")
+    check(not bad, "no reserved GPIO used", ", ".join(bad) or "GPIO1, GPIO4-18, GPIO40-42")
     expected = {"PIN_CAM_SDA": 4, "PIN_CAM_SCL": 5, "PIN_TFT_BL": 6, "PIN_TFT_RST": 7, "PIN_TFT_DC": 8,
                 "PIN_TOUCH_CS": 9, "PIN_TFT_CS": 10, "PIN_TFT_MOSI": 11, "PIN_TFT_SCLK": 12,
                 "PIN_TOUCH_MISO": 13, "PIN_TOUCH_IRQ": 14, "PIN_CAM_CS": 15, "PIN_CAM_MISO": 16,
-                "PIN_CAM_MOSI": 17, "PIN_CAM_SCLK": 18}
+                "PIN_CAM_MOSI": 17, "PIN_CAM_SCLK": 18, "PIN_SCAN_BTN": 1, "PIN_I2S_BCLK": 40,
+                "PIN_I2S_LRC": 41, "PIN_I2S_DOUT": 42}
     diff = [k for k, v in expected.items() if int(pins.get(k, -1)) != v]
-    check(not diff, "pins.h matches docs/WIRING.md", ", ".join(diff) or "15/15")
+    check(not diff, "pins.h matches docs/WIRING.md", ", ".join(diff) or f"{len(expected)}/{len(expected)}")
+
+    anime = ROOT / "docs" / "app" / "lib" / "anime" / "anime.esm.min.js"
+    check(anime.exists() and sha(anime) == "af05c0335cfb22873d8265c57abbacb13bb040a1ce7094b1f908543b7448dfb1",
+          "vendored anime.js 5.1.0 unmodified", "docs/app/lib/anime/VERSION.md")
 
     sd = (FW / "sdkconfig.defaults").read_text()
     for line in ("CONFIG_IDF_TARGET=\"esp32s3\"", "CONFIG_SPIRAM_MODE_OCT=y", "CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y",

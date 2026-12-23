@@ -1,5 +1,7 @@
 #include "ui.h"
 
+#include <math.h>
+
 #include <algorithm>
 
 #include <Arduino.h>
@@ -9,7 +11,7 @@
 
 namespace ui {
 
-static const uint16_t CYAN = 0x2E7F;   // ARC-22 accent (approx. #2dcffd)
+static const uint16_t CYAN = 0x2E7F;   // ARC Field Scanner accent (approx. #2dcffd)
 static const uint16_t PANEL = 0x10A2;  // dark blue-grey
 static const uint16_t BOX_COL[8] = {0x2E7F, 0xFFE0, 0xF81F, 0x07E0, 0xFD20, 0x7BEF, 0xF800, 0x001F};
 
@@ -132,6 +134,56 @@ void qr(const std::string &url, const char *caption) {
     lcd.setFont(&fonts::Font0);
     lcd.drawString(url.c_str(), W / 2, 340);
     buttons("BACK", nullptr, nullptr, false, false);
+}
+
+void reticle(uint32_t phase, bool active) {
+    // four corner brackets around the image centre; while scanning they breathe in and out
+    const int cx = W / 2, cy = IMG_H / 2;
+    const int base = 70, len = 16;
+    const int d = active ? base - (int)(6.0f * (1.0f + sinf(phase * 0.35f))) : base;
+    const uint16_t col = active ? CYAN : 0xBDF7;
+    for (int sx = -1; sx <= 1; sx += 2) {
+        for (int sy = -1; sy <= 1; sy += 2) {
+            int x = cx + sx * d, y = cy + sy * (d * 3 / 4);
+            lcd.drawFastHLine(sx < 0 ? x : x - len, y, len, col);
+            lcd.drawFastVLine(x, sy < 0 ? y : y - len, len, col);
+        }
+    }
+}
+
+void scan_bar(float p01, uint32_t ms_left, bool rescanning) {
+    p01 = std::max(0.0f, std::min(1.0f, p01));
+    if (rescanning) {  // thin bar along the bottom of the kept result image; the list stays readable
+        const int fill = (int)(W * p01);
+        lcd.fillRect(0, IMG_H - 4, fill, 4, CYAN);
+        lcd.fillRect(fill, IMG_H - 4, W - fill, 4, PANEL);
+        return;
+    }
+    const int y = IMG_H + 30, h = 14;
+    lcd.drawRoundRect(6, y, W - 12, h, 4, CYAN);
+    const int fill = (int)((W - 16) * p01);
+    lcd.fillRect(8, y + 2, fill, h - 4, CYAN);
+    lcd.fillRect(8 + fill, y + 2, W - 16 - fill, h - 4, TFT_BLACK);
+    lcd.fillRect(0, y + h + 4, W, 22, TFT_BLACK);
+    lcd.setFont(&fonts::FreeSans9pt7b);
+    lcd.setTextColor(0xBDF7, TFT_BLACK);
+    lcd.setTextDatum(textdatum_t::middle_left);
+    char s[64];
+    snprintf(s, sizeof s, "Keep holding... about %u s", (unsigned)((ms_left + 999) / 1000));
+    lcd.drawString(s, 6, y + h + 14);
+}
+
+void hold_hint(bool muted) {
+    lcd.fillRect(0, IMG_H + 26, W, BTN_Y - IMG_H - 30, TFT_BLACK);
+    lcd.setFont(&fonts::FreeSansBold9pt7b);
+    lcd.setTextColor(CYAN, TFT_BLACK);
+    lcd.setTextDatum(textdatum_t::middle_left);
+    lcd.drawString("HOLD the side button to scan.", 6, IMG_H + 42);
+    lcd.setFont(&fonts::FreeSans9pt7b);
+    lcd.setTextColor(0xBDF7, TFT_BLACK);
+    lcd.drawString("Release to stop. Scanning only runs", 6, IMG_H + 66);
+    lcd.drawString("while the button is held.", 6, IMG_H + 86);
+    lcd.drawString(muted ? "Sound: off" : "Sound: on", 6, IMG_H + 116);
 }
 
 bool wait_touch(int *x, int *y, uint32_t timeout_ms) {

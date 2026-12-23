@@ -1,4 +1,4 @@
-# ARC-22 — YOUR measured values
+# ARC Field Scanner — YOUR measured values
 # Copy this file to measurements/my_units.toml, replace each number with what YOUR calipers say,
 # then run  bash scripts/rebuild_all.sh . Anything you leave out keeps its nominal VERIFY value
 # and stays listed as unverified in every build. Units: millimetres.
@@ -46,6 +46,10 @@
 # ESP_USB_HALF_SPAN = 11    # VERIFY: half-span across the USB-C connector(s) at the USB end
 # USB_PLUG_T = 7    # VERIFY: thickness of YOUR programming cable's USB-C overmold
 # USB_PLUG_W = 12.4    # VERIFY: width of YOUR programming cable's USB-C overmold
+# BB_L = 47    # VERIFY: SYB-170 mini breadboard length (17 columns)
+# BB_W = 35    # VERIFY: width (2 x 5 rows + centre channel)
+# BB_T = 8.5    # VERIFY: thickness incl. adhesive backing
+# JUMPER_MALE_L = 14    # VERIFY: male Dupont housing length standing above the breadboard
 # DUPONT_HOUSING_L = 14    # VERIFY: female housing length measured on YOUR jumpers
 # DUPONT_HOUSING_W = 2.6    # VERIFY
 # WIRE_STRAIGHT_EXIT = 6    # VERIFY: straight wire after the housing before bending

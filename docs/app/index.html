@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ARC-22 Studio</title>
-<meta name="description" content="Inspect the ARC-22 scanner model, enter your measurements, follow the wiring and track the build — online or installed.">
+<title>ARC Field Scanner Studio</title>
+<meta name="description" content="ARC Field Scanner Studio: inspect the 3D model, enter your part measurements, follow the pin-by-pin wiring and track the build of this open-source scanner.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="theme-color" content="#17303d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,11 +18,12 @@
   <nav class="rail" aria-label="Views">
     <div class="brand">
       <img src="icons/icon-192.png" alt="" width="36" height="36">
-      <span>ARC-22<small>Studio</small></span>
+      <span>ARC Field Scanner<small>Studio</small></span>
     </div>
     <button class="nav" data-view="model" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Zm0 0v18m-8-13.5 8 4.5 8-4.5"/></svg>Model</button>
     <button class="nav" data-view="measure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15 15 3l6 6L9 21Zm4-4 2 2m1-5 2 2m1-5 2 2"/></svg>Measure</button>
     <button class="nav" data-view="wiring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v6a4 4 0 0 0 4 4h6a4 4 0 0 1 4 4v2M5 4h0M19 20h0"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="20" r="2"/></svg>Wiring</button>
+    <button class="nav" data-view="drawings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>Drawings</button>
     <button class="nav" data-view="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg>Build</button>
     <button class="nav" data-view="checks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Checks</button>
     <div class="rail-foot">
@@ -35,7 +36,7 @@
     <!-- MODEL -->
     <section class="view" id="view-model" aria-labelledby="h-model">
       <div class="stage">
-        <canvas id="viewport" aria-label="3D model of the ARC-22 scanner. Drag to orbit, scroll to zoom."></canvas>
+        <canvas id="viewport" aria-label="3D model of the ARC Field Scanner. Drag to orbit, scroll to zoom."></canvas>
         <p class="hint" id="hover-label" aria-live="polite"></p>
         <p class="loading" id="loading">Loading the model…</p>
       </div>
@@ -97,6 +98,15 @@
           <h2>Signals</h2>
           <table class="pins" id="pin-table"><thead><tr><th scope="col">GPIO</th><th scope="col">Signal</th><th scope="col">Note</th></tr></thead><tbody></tbody></table>
           <p class="small">10 kΩ pull-ups to 3V3 on TFT CS, touch CS and camera CS. Leave TFT MISO and the SD pins unconnected. The camera needs both SPI and I2C.</p>
+          <h2>Breadboard hub</h2>
+          <table class="pins"><thead><tr><th scope="col">Column</th><th scope="col">Row carries</th></tr></thead><tbody>
+            <tr><td class="gpio">1 top + bottom</td><td>3V3, fed only by the ESP32 3V3 pin; camera VCC; pull-up resistors</td></tr>
+            <tr><td class="gpio">3 / 5 / 7 top</td><td>TFT CS / touch T_CS / camera CS, each with 10 kΩ to the 3V3 row</td></tr>
+            <tr><td class="gpio">9 / 11 top</td><td>MOSI / SCK, split to the display and the touch controller</td></tr>
+            <tr><td class="gpio">3 / 5 bottom</td><td>camera SDA / SCL (optional 4.7 kΩ pull-ups)</td></tr>
+            <tr><td class="gpio">17 top</td><td>GND reference for your own low-current experiments</td></tr>
+          </tbody></table>
+          <p class="small">Low current only. 5 V, battery current and module grounds stay on the soldered splices. Full map: <code>docs/img/breadboard_layout.png</code>.</p>
         </div>
         <div>
           <h2>Power path</h2>
@@ -128,6 +138,19 @@
         </div>
       </header>
       <ol class="stages" id="stages"></ol>
+    </section>
+
+    <!-- DRAWINGS -->
+    <section class="view" id="view-drawings" aria-labelledby="h-drawings" hidden>
+      <header class="page-head">
+        <h1 id="h-drawings">Drawings and renders</h1>
+        <p class="lede">The circuit schematic, the whole design in 3D and the drawn sheets, stored in the app so they work offline. They are generated from the CAD source and the wiring tables; nothing has been printed, wired or powered from them yet. Select a picture to open it full size.</p>
+      </header>
+      <div class="drawings" id="d-grid"></div>
+      <dialog class="lightbox" id="d-box" aria-labelledby="d-box-t">
+        <div class="lb-head"><h2 id="d-box-t"></h2><button type="button" class="ghost" id="d-close">Close</button></div>
+        <div class="lb-body"><img id="d-img" alt=""></div>
+      </dialog>
     </section>
 
     <!-- CHECKS -->

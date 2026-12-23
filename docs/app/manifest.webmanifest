@@ -1,7 +1,7 @@
 {
-  "name": "ARC-22 Studio",
-  "short_name": "ARC-22",
-  "description": "Inspect the ARC-22 scanner model, enter your measurements, follow the wiring and track the build.",
+  "name": "ARC Field Scanner Studio",
+  "short_name": "ARC Field Scanner",
+  "description": "Inspect the ARC Field Scanner model, enter your measurements, follow the wiring and track the build.",
   "start_url": "./index.html#model",
   "scope": "./",
   "display": "standalone",

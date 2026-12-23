@@ -1,0 +1,4 @@
+# blueprint drawing set (tools/make_blueprint.py); on top of cad/requirements.txt
+# install with: python -m pip install -r cad/requirements.txt -r cad/requirements-blueprint.txt
+shapely==2.0.6
+CairoSVG==2.9.1

@@ -73,5 +73,25 @@
   "name": "PIN_TOUCH_IRQ",
   "gpio": 14,
   "note": "touch T_IRQ -> ESP32"
+ },
+ {
+  "name": "PIN_SCAN_BTN",
+  "gpio": 1,
+  "note": "momentary button to GND; internal pull-up; LOW = held = scanning"
+ },
+ {
+  "name": "PIN_I2S_BCLK",
+  "gpio": 40,
+  "note": "MAX98357A BCLK"
+ },
+ {
+  "name": "PIN_I2S_LRC",
+  "gpio": 41,
+  "note": "MAX98357A LRC (word select)"
+ },
+ {
+  "name": "PIN_I2S_DOUT",
+  "gpio": 42,
+  "note": "MAX98357A DIN (ESP32 data out)"
  }
 ]

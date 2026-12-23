@@ -1,14 +1,20 @@
 """
-ARC-22 geometry library (CadQuery). Imported by build_arc22.py and the other
-scripts; it never writes files itself.
+ARC Field Scanner Mk IV "Loop" geometry library (CadQuery). Imported by build_arc22.py
+and the other scripts; it never writes files itself.
 
-Everything is built in ASSEMBLY coordinates (see arc22_params.py). Every module
-is modelled as:
-  hard   - things that physically exist (PCB, glass, lens, parts, header,
+Shape (side view, +X toward the camera):     Interior
+      ◜‾‾‾‾‾‾‾‾‾‾‾‾‾‾ head ‾‾‾‾‾‾‾‾‾◝         head: display under the top deck,
+   ◜ ◟ arc  ┌ deck / touch window ┐ (◉ nose    ESP32 + breadboard on the left wall,
+  (         └─────────────────────┘  ◞        camera in the nose
+  (  hand opening                  │handle│  handle: 2 x 18650 battery pack
+   ◝                               │      │  foot: plain (charger + USB-C moved to the back of the arc)
+     ◟_________ bottom bar ________│______│
+Every module is modelled as
+  hard   - things that physically exist (PCB, glass, lens, parts, headers,
            the plugged-in Dupont housings)           -> nothing may intersect
   field  - reserved air for wires/strain relief/open backs/USB plug
                                                      -> no shell material allowed
-  bare   - the ONLY zones where printed supports may touch the part
+  bare   - the only zones where printed supports may touch the part
 """
 from __future__ import annotations
 
@@ -32,13 +38,31 @@ def box(x0, x1, y0, y1, z0, z1) -> cq.Shape:
     return cq.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
 
 
-def cyl_x(y, z, r, x0, x1) -> cq.Shape:
-    return cq.Solid.makeCylinder(r, x1 - x0, V(x0, y, z), V(1, 0, 0))
+def cyl_x(y, z, r, x0, x1, seam=90.0) -> cq.Shape:
+    x0, x1 = sorted((x0, x1))
+    c = cq.Solid.makeCylinder(r, x1 - x0, V(x0, y, z), V(1, 0, 0))
+    # seam: turn the seam line away from the Y = 0 split plane (a seam lying in the cut plane upsets OCC)
+    return c.rotate(V(x0, y, z), V(x1, y, z), seam) if seam else c
 
 
 def cyl_y(x, z, r, y0, y1) -> cq.Shape:
     y0, y1 = sorted((y0, y1))
     return cq.Solid.makeCylinder(r, y1 - y0, V(x, y0, z), V(0, 1, 0))
+
+
+def cyl_z(x, y, r, z0, z1) -> cq.Shape:
+    z0, z1 = sorted((z0, z1))
+    return cq.Solid.makeCylinder(r, z1 - z0, V(x, y, z0), V(0, 0, 1))
+
+
+def safe_clean(shape):
+    try:
+        c = shape.clean()
+        if c.isValid():
+            return c
+    except Exception:
+        pass
+    return shape
 
 
 def fuse(shapes) -> cq.Shape | None:
@@ -51,19 +75,7 @@ def fuse(shapes) -> cq.Shape | None:
     return safe_clean(out)
 
 
-def safe_clean(shape):
-    """clean() merges coplanar faces but can break validity on complex booleans."""
-    try:
-        c = shape.clean()
-        if c.isValid():
-            return c
-    except Exception:
-        pass
-    return shape
-
-
 def drop_slivers(shape, min_vol=2.0):
-    """Remove tiny solids left by boolean round-off at region boundaries."""
     keep = [s for s in shape.Solids() if s.Volume() >= min_vol]
     if not keep:
         return shape
@@ -94,7 +106,6 @@ def halfspace_y(lo, hi) -> cq.Shape:
 
 
 def polyline_tube(points, r) -> cq.Shape:
-    """Chain of cylinders + spheres: a reserved cable corridor."""
     parts = []
     for a, b in zip(points[:-1], points[1:]):
         a, b = V(*a), V(*b)
@@ -105,82 +116,153 @@ def polyline_tube(points, r) -> cq.Shape:
     return fuse(parts)
 
 
+def rot_y(shape, deg, cx, cz):
+    """rotate about an axis parallel to Y through (cx, *, cz); +deg tips +Z toward +X"""
+    return shape.rotate(V(cx, 0, cz), V(cx, 1, cz), deg)
+
+
+def rounded(w: cq.Workplane, r):
+    return w.offset2D(-r, "arc").offset2D(r, "arc") if r > 0.2 else w
+
+
+def poly(pts):
+    return cq.Workplane(PXZ).polyline(pts).close()
+
+
+def ext(w, half):
+    return w.extrude(half, both=True).val()
+
+
+FILLET_LOG: list[str] = []  # every side fillet that could not be made at full radius
+
+
+def fillet_side_edges(s, r, tag="", arcs_only=False):
+    """round the edges on the two side faces (|Y| max) — gives the pillowed look.
+    Tries all side edges, then only the arcs (open ends are always buried in a
+    neighbouring member), then smaller radii. Anything short of the full radius
+    is logged in FILLET_LOG and fails the build check (a sharp cavity edge under
+    a rounded skin would leave a paper-thin wall)."""
+    if r <= 0.2:
+        return s
+    bb = s.BoundingBox()
+    es = [e for e in s.Edges() if abs(abs(e.Center().y) - bb.ymax) < 0.05]
+    arcs = [e for e in es if e.geomType() == "CIRCLE"]
+    for rr in (r, r * 0.8, r * 0.6):
+        for edges in ((arcs,) if arcs_only else (es, arcs)):
+            try:
+                out = s.fillet(rr, edges)
+                if out.isValid():
+                    if rr < r:
+                        FILLET_LOG.append(f"{tag}: radius {rr:.2f} instead of {r:.2f}")
+                    return out
+            except Exception:
+                pass
+    FILLET_LOG.append(f"{tag}: side fillet r{r:.2f} FAILED (sharp edge)")
+    return s
+
+
 # ---------------------------------------------------------------------------
-# outer form
+# outer form: four members, each offset by d (d=0 outer skin, d=-WALL cavity)
 # ---------------------------------------------------------------------------
-def d_profile(p, d=0.0) -> cq.Workplane:
-    """Side silhouette: straight rear, straight top/bottom, elliptical front bow."""
-    r = p.REAR_CORNER_R
-    xb, L, H = p.BOW_START_X, p.BODY_X, p.BODY_Z
-    a, b = L - xb, H / 2
-    k = r * (1 - math.cos(math.pi / 4))
-    w = (cq.Workplane(PXZ).moveTo(r, 0).lineTo(xb, 0)
-         .ellipseArc(a, b, -90, 90, startAtCurrent=True)
-         .lineTo(r, H).threePointArc((k, H - k), (0, H - r))
-         .lineTo(0, r).threePointArc((k, k), (r, 0)).close())
-    if abs(d) > 1e-9:
-        w = w.offset2D(d, "arc")
-    return w
+def member(pts, w, r, fr, d, tag):
+    wp = rounded(poly(pts), r)
+    if d:
+        wp = wp.offset2D(d, "arc")
+    return fillet_side_edges(ext(wp, w / 2 + d), fr + d, tag)
 
 
-def loop_cut_profile(p, g=0.0) -> cq.Workplane:
-    """Hand-loop opening in the side view, open downward (the grip bar is added after)."""
-    x0, x1, z1, r = p.LOOP_X0, p.LOOP_X1, p.LOOP_Z1, p.LOOP_CORNER_R
-    k = r * (1 - math.cos(math.pi / 4))
-    w = (cq.Workplane(PXZ).moveTo(x0, -60).lineTo(x0, z1 - r)
-         .threePointArc((x0 + k, z1 - k), (x0 + r, z1)).lineTo(x1 - r, z1)
-         .threePointArc((x1 - k, z1 - k), (x1, z1 - r)).lineTo(x1, -60).close())
-    if abs(g) > 1e-9:
-        w = w.offset2D(g, "arc")
-    return w
+def head_pts(p):
+    return [(p.HEAD_X0, p.HEAD_Z0), (p.HEAD_X0, p.HEAD_Z1), (p.HEAD_X1, p.HEAD_Z1),
+            (p.HEAD_X1, p.HEAD_Z0 + p.HEAD_CHAMFER_Z), (p.HEAD_X1 - p.HEAD_CHAMFER_X, p.HEAD_Z0)]
 
 
-def _mouth_fillet(solid: cq.Shape, p) -> cq.Shape:
-    """Round the hand-loop mouths on the outer skin (skipped if OCC refuses)."""
-    edges = []
-    for f in solid.Faces():
-        c = f.Center()
-        if not (p.LOOP_X0 - 1 < c.x < p.LOOP_X1 + 1 and c.z < p.LOOP_Z1 + 1):
-            continue
-        if abs(f.normalAt(c).y) > 0.3:
-            continue
-        for e in f.Edges():
-            if abs(e.tangentAt(0.5).y) < 0.9:
-                mid = e.positionAt(0.5)
-                if abs(mid.y) > p.GRIP_HALF_W + 2:
-                    edges.append(e)
-    for r in (p.LOOP_EDGE_R, p.LOOP_EDGE_R * 0.75, p.LOOP_EDGE_R * 0.5):
-        try:
-            out = solid.fillet(r, edges)
-            if out.isValid():
-                return out
-        except Exception:
-            pass
-    return solid
+def m_head(p, d=0.0):
+    return member(head_pts(p), p.HEAD_W, p.HEAD_R, p.HEAD_SIDE_R, d, f"head d={d}")
 
 
-def body(p, d=0.0, mouth_fillet=False) -> cq.Shape:
-    """Solid enclosed by the skin offset by d (d=0 outer, d=-WALL cavity)."""
-    upper = d_profile(p, d).extrude(p.BODY_Y / 2 + d, both=True)
-    upper = upper.edges("not |Y").fillet(p.SIDE_FILLET_R + d).val()
-    upper = upper.cut(loop_cut_profile(p, -d).extrude(BIG / 2, both=True).val())
-    if mouth_fillet:
-        upper = _mouth_fillet(upper, p)
-    # grip bar: rounded cross-section, runs GRIP_OVERLAP into each leg
-    gw, gr = p.GRIP_HALF_W + d, p.GRIP_R + d
-    z0, z1 = -d, p.LOOP_Z0 + d
-    bar = (cq.Workplane("YZ", origin=(p.LOOP_X0 - p.GRIP_OVERLAP, 0, 0))
-           .center(0, (z0 + z1) / 2).rect(2 * gw, z1 - z0).extrude(
-               p.LOOP_X1 - p.LOOP_X0 + 2 * p.GRIP_OVERLAP)
-           .edges("|X").fillet(gr).val())
-    # the bar ends inside the legs; trim it to the silhouette so it never pokes out under the bow
-    bar = bar.intersect(d_profile(p, d).extrude(BIG / 2, both=True).val())
-    # integrated camera fairing (nose on the upper bow)
-    fr = p.FAIR_R + d
-    fair = (cq.Workplane("YZ", origin=(p.FAIR_X0, 0, p.CAM_AXIS_Z)).circle(fr)
-            .extrude(p.FAIR_FRONT_X + d - p.FAIR_X0)
-            .faces(">X").edges().fillet(p.FAIR_FRONT_FILLET + d).val())
-    return upper.fuse(bar, fair).clean()
+def arc_2d(p, d=0.0):
+    o = cq.Workplane(PXZ).center(p.CO_X, p.CO_Z).circle(p.RO + d).extrude(BIG / 2, both=True).val()
+    i = cq.Workplane(PXZ).center(p.CI_X, p.CI_Z).circle(p.RI - d).extrude(BIG / 2, both=True).val()
+    # the cavity ends one wall short of the skin, so the buried end face is never paper-thin
+    return o.cut(i).intersect(box(-BIG, p.ARC_XCUT + min(d, 0.0), -BIG, BIG, -BIG, BIG))
+
+
+def m_arc(p, d=0.0):
+    s = arc_2d(p, d).intersect(box(-BIG, BIG, -(p.ARC_W / 2 + d), p.ARC_W / 2 + d, -BIG, BIG))
+    # arcs only at every offset: the end faces are buried in the head / bar
+    return fillet_side_edges(s, p.ARC_R + d, f"arc d={d}", arcs_only=True)
+
+
+def grip_frame(p):
+    bx, bz, tx, tz = p.GRIP_BOT_X, p.GRIP_BOT_Z, p.GRIP_TOP_X, p.GRIP_TOP_Z
+    ang = math.atan2(tx - bx, tz - bz)
+    ux, uz = math.sin(ang), math.cos(ang)  # up the handle
+    nx, nz = uz, -ux  # toward the front
+    return bx, bz, tx, tz, ux, uz, nx, nz
+
+
+def m_grip(p, d=0.0):
+    bx, bz, tx, tz, ux, uz, nx, nz = grip_frame(p)
+    hd, e = p.GRIP_DEPTH / 2 + d, p.GRIP_EXT + d  # exact offset at the buried ends too
+    pts = [(bx - nx * hd - ux * e, bz - nz * hd - uz * e), (tx - nx * hd + ux * e, tz - nz * hd + uz * e),
+           (tx + nx * hd + ux * e, tz + nz * hd + uz * e), (bx + nx * hd - ux * e, bz + nz * hd - uz * e)]
+    s = ext(rounded(poly(pts), p.GRIP_PROFILE_R + d), p.GRIP_W / 2 + d)
+    return fillet_side_edges(s, p.GRIP_R + d, f"grip d={d}")
+
+
+def m_bar(p, d=0.0):
+    pts = [(p.BAR_X0, p.BAR_Z0), (p.BAR_X1, p.BAR_Z0), (p.BAR_X1, p.BAR_Z1), (p.BAR_X0, p.BAR_Z1)]
+    return member(pts, p.BAR_W, p.BAR_PROFILE_R, p.BAR_R, d, f"bar d={d}")
+
+
+def head_panel(p, inset):
+    return rounded(poly(head_pts(p)), p.HEAD_R).offset2D(-inset, "arc")
+
+
+def window_rect(p):
+    """touch window (X centre, Y centre, length along X, width along Y)"""
+    return (p.DISP_CX + p.DISP_ACTIVE_OFF_Z, p.DISP_ACTIVE_OFF_Y,
+            p.DISP_ACTIVE_H + 2 * p.WINDOW_MARGIN, p.DISP_ACTIVE_W + 2 * p.WINDOW_MARGIN)
+
+
+def rrect_z(cx, cy, lx, ly, r, z0, z1):
+    wp = cq.Workplane("XY", origin=(0, 0, z0)).center(cx, cy).rect(lx - 2 * r, ly - 2 * r)
+    return wp.offset2D(r).extrude(z1 - z0).val() if r > 0 else wp.extrude(z1 - z0).val()
+
+
+def addons(p) -> list:
+    """Outer-only relief: the walls get thicker, never thinner. Raised armour plates on the arc,
+    raised side panels on the head, the raised rim round the screen."""
+    out = []
+    o = cq.Workplane(PXZ).center(p.CO_X, p.CO_Z).circle(p.RO - p.ARMOUR_BAND).extrude(BIG / 2, both=True).val()
+    i = cq.Workplane(PXZ).center(p.CI_X, p.CI_Z).circle(p.RI + p.ARMOUR_BAND).extrude(BIG / 2, both=True).val()
+    band = o.cut(i).intersect(box(-BIG, 80, -BIG, BIG, 26, 214))
+    for sy in (1, -1):
+        y0, y1 = sorted((sy * (p.ARC_W / 2 - 6.0), sy * (p.ARC_W / 2 + p.ARMOUR_RAISE)))
+        out.append(band.intersect(box(-BIG, BIG, y0, y1, -BIG, BIG)))
+    pnl = ext(head_panel(p, p.PANEL_INSET), BIG / 2).cut(box(-BIG, p.PANEL_X0, -BIG, BIG, -BIG, BIG))
+    for sy in (1, -1):
+        y0, y1 = sorted((sy * (p.HEAD_W / 2 - 12.0), sy * (p.HEAD_W / 2 + p.PANEL_RAISE)))
+        out.append(pnl.intersect(box(-BIG, BIG, y0, y1, -BIG, BIG)))
+    wx, wy, wl, ww = window_rect(p)
+    m = p.BEZEL_W + p.DECK_RIM_W
+    out.append(rrect_z(wx, wy, wl + 2 * m, ww + 2 * m, 6.0, p.HEAD_Z1 - 8.0, p.HEAD_Z1 + p.DECK_RIM_RAISE))
+    return [s for s in out if s is not None and vol(s) > 0.01]
+
+
+def body(p, d=0.0, relief=True) -> cq.Shape:
+    """Solid enclosed by the skin offset by d (d=0 outer, d=-WALL cavity). Relief only on the outside."""
+    parts = [m_arc(p, d), m_head(p, d), m_grip(p, d), m_bar(p, d)]
+    if d >= 0 and relief:
+        parts += addons(p)
+    out = parts[0].fuse(*parts[1:])
+    return safe_clean(out)
+
+
+def finger_opening_2d(p) -> cq.Shape:
+    """The hand opening of the loop, extruded through: must never touch the cavity."""
+    inner = cq.Workplane(PXZ).center(p.CI_X, p.CI_Z).circle(p.RI - 3).extrude(BIG / 2, both=True).val()
+    return inner.intersect(box(-BIG, p.GRIP_X0 - 3, -BIG / 2, BIG / 2, p.BAR_Z1 + 3, p.HEAD_Z0 - 3))
 
 
 # ---------------------------------------------------------------------------
@@ -192,8 +274,7 @@ class Module:
     hard: dict = field(default_factory=dict)
     fields: dict = field(default_factory=dict)
     bare: dict = field(default_factory=dict)
-    insert_shell: str = "LEFT"  # installed into this shell first
-    # waypoints (offsets from the seated position), far -> seated; default: lowered along -Y
+    insert_shell: str = "LEFT"
     insert_path: list = field(default_factory=lambda: [(0.0, 80.0, 0.0), (0.0, 0.0, 0.0)])
 
     def hard_all(self):
@@ -204,44 +285,36 @@ class Module:
 
 
 def display(p) -> Module:
+    """Glass up under the top deck; long side along X; 14-pin header at the rear end, pins down."""
     m = Module("display")
-    W, H = p.DISP_PCB_W, p.DISP_PCB_H
-    z0, z1, cz = p.DISP_Z0, p.DISP_Z1, p.DISP_CZ
-    pf, pb = p.DISP_PCB_FRONT_X, p.DISP_PCB_BACK_X
-    m.hard["pcb"] = box(pf, pb, -W / 2, W / 2, z0, z1)
-    gz = cz + p.DISP_GLASS_OFF_Z
-    m.hard["glass"] = box(p.DISP_GLASS_FRONT_X, pf, -p.DISP_GLASS_W / 2, p.DISP_GLASS_W / 2,
-                          gz - p.DISP_GLASS_H / 2, gz + p.DISP_GLASS_H / 2)
-    m.hard["back_parts"] = box(pb, pb + p.DISP_BACK_POP, -W / 2 + p.DISP_BARE_SIDE,
-                               W / 2 - p.DISP_BARE_SIDE, z0 + p.DISP_BARE_END_HDR,
-                               z1 - p.DISP_BARE_END_FAR)
-    hz = z0 + p.DISP_HDR_INSET
+    W = p.DISP_PCB_W
+    x0, x1, cx = p.DISP_X0, p.DISP_X1, p.DISP_CX
+    zt, zb = p.DISP_PCB_TOP_Z, p.DISP_PCB_BOT_Z
+    m.hard["pcb"] = box(x0, x1, -W / 2, W / 2, zb, zt)
+    gx = cx + p.DISP_GLASS_OFF_Z
+    m.hard["glass"] = box(gx - p.DISP_GLASS_H / 2, gx + p.DISP_GLASS_H / 2, -p.DISP_GLASS_W / 2,
+                          p.DISP_GLASS_W / 2, zt, p.DISP_GLASS_TOP_Z)
+    m.hard["back_parts"] = box(x0 + p.DISP_BARE_END_HDR, x1 - p.DISP_BARE_END_FAR, -W / 2 + p.DISP_BARE_SIDE,
+                               W / 2 - p.DISP_BARE_SIDE, zb - p.DISP_BACK_POP, zb)
+    hx = x0 + p.DISP_HDR_INSET
     hl = p.DISP_HDR_PINS * 2.54
-    m.hard["header"] = box(pb, pb + p.DISP_HDR_SPACER + 6.0, -hl / 2, hl / 2, hz - 1.27, hz + 1.27)
-    m.hard["plugs"] = box(pb + p.DISP_HDR_SPACER, pb + p.PLUG_DEPTH, -hl / 2 - 0.3, hl / 2 + 0.3,
-                          hz - p.DUPONT_HOUSING_W / 2, hz + p.DUPONT_HOUSING_W / 2)
-    # reserved wire volume behind the header: exit + relaxed bend + strain relief
+    m.hard["header"] = box(hx - 1.27, hx + 1.27, -hl / 2, hl / 2, zb - p.DISP_HDR_SPACER - 6.0, zb)
+    m.hard["plugs"] = box(hx - p.DUPONT_HOUSING_W / 2, hx + p.DUPONT_HOUSING_W / 2, -hl / 2 - 0.3, hl / 2 + 0.3,
+                          zb - p.PLUG_DEPTH, zb - p.DISP_HDR_SPACER)
     near = p.PLUG_DEPTH + p.WIRE_STRAIGHT_EXIT
-    m.fields["hdr_wires_near"] = box(pb + p.DISP_HDR_SPACER, pb + near, -hl / 2 - 2, hl / 2 + 2,
-                                     z0 - 1.0, hz + 4.0)
-    m.fields["hdr_wires_bend"] = box(pb + near, pb + p.WIRE_FIELD, -hl / 2 - p.WIRE_BEND_R,
-                                     hl / 2 + p.WIRE_BEND_R, z0 - 2.0, hz + p.WIRE_BEND_R + 8.0)
-    # possible pins at the far (SD) end
-    m.fields["far_pins"] = box(pb, pb + 0.6 * p.WIRE_FIELD, -14, 14, z1 - 12, z1)
-    # open back: air behind the whole PCB
-    m.fields["open_back"] = box(pb, pb + p.DISP_BACK_POP + 1.5, -W / 2 + p.DISP_BARE_SIDE,
-                                W / 2 - p.DISP_BARE_SIDE, z0 + p.DISP_BARE_END_HDR,
-                                z1 - p.DISP_BARE_END_FAR)
-    # keep-out air in front of the glass (nothing touches glass)
-    m.fields["glass_air"] = box(p.WALL, pf, -p.DISP_GLASS_W / 2 - 0.3, p.DISP_GLASS_W / 2 + 0.3,
-                                gz - p.DISP_GLASS_H / 2 - 0.3, gz + p.DISP_GLASS_H / 2 + 0.3)
-    for sy in (-1, 1):
-        for sz, blen, edge in ((-1, p.DISP_BARE_END_HDR, z0), (1, p.DISP_BARE_END_FAR, z1)):
-            m.bare[f"c{sy:+d}{sz:+d}"] = (sy, sz, edge, blen)
+    m.fields["hdr_wires_near"] = box(hx - 4.0, hx + 4.0, -hl / 2 - 2, hl / 2 + 2, zb - near, zb - p.DISP_HDR_SPACER)
+    m.fields["hdr_wires_bend"] = box(hx - 4.0, hx + p.WIRE_BEND_R + 8.0, -hl / 2 - 2, hl / 2 + 2,
+                                     zb - p.WIRE_FIELD, zb - near)
+    m.fields["open_back"] = box(x0 + p.DISP_BARE_END_HDR, x1 - p.DISP_BARE_END_FAR, -W / 2 + p.DISP_BARE_SIDE,
+                                W / 2 - p.DISP_BARE_SIDE, zb - p.DISP_BACK_POP - 1.5, zb)
+    m.fields["glass_air"] = box(gx - p.DISP_GLASS_H / 2 - 0.3, gx + p.DISP_GLASS_H / 2 + 0.3,
+                                -p.DISP_GLASS_W / 2 - 0.3, p.DISP_GLASS_W / 2 + 0.3, zt, p.HEAD_IN_TOP)
     return m
 
 
 def camera(p) -> Module:
+    """Behind the lens dish in the nose, looking +X. Header on the bottom edge, plugs pointing back;
+    the bundle runs back along the head floor to the breadboard."""
     m = Module("camera")
     W, H = p.CAM_PCB_W, p.CAM_PCB_H
     cf, cb = p.CAM_PCB_FRONT_X, p.CAM_PCB_BACK_X
@@ -260,143 +333,210 @@ def camera(p) -> Module:
     m.hard["header"] = box(cb - 2.5 - 6.0, cb, -hl / 2, hl / 2, hz - 1.27, hz + 1.27)
     m.hard["plugs"] = box(cb - p.PLUG_DEPTH, cb - 2.5, -hl / 2 - 0.3, hl / 2 + 0.3,
                           hz - p.DUPONT_HOUSING_W / 2, hz + p.DUPONT_HOUSING_W / 2)
-    # header may point back OR down on your unit: reserve both
     near = p.PLUG_DEPTH + p.WIRE_STRAIGHT_EXIT
     m.fields["wires_back_near"] = box(cb - near, cb - 2.5, -hl / 2 - 2, hl / 2 + 2, zb - 1.0, hz + 4.0)
-    m.fields["wires_back_bend"] = box(cb - p.WIRE_FIELD, cb - near, -hl / 2 - p.WIRE_BEND_R,
-                                      hl / 2 + p.WIRE_BEND_R, zb - 6.0, hz + p.WIRE_BEND_R)
-    m.fields["wires_down"] = box(cb - 4.0, cf + 0.3, -hl / 2 - 0.5, hl / 2 + 0.5, zb - p.WIRE_FIELD, zb)
-    m.fields["open_back"] = box(cb - p.CAM_BACK_POP - 1.5, cb, -W / 2 + bc, W / 2 - bc,
-                                zb + bc, zt - bc)
-    m.fields["lens_air"] = cyl_x(ay, az, p.CAM_LENS_D / 2 + p.LENS_RADIAL_GAP - 0.05,
-                                 cf + hold_l, p.FAIR_FRONT_X + 2)
-    for sy in (-1, 1):
-        for sz in (-1, 1):
-            m.bare[f"c{sy:+d}{sz:+d}"] = (sy, sz)
+    m.fields["wires_back_bend"] = box(cb - p.WIRE_FIELD, cb - near, -hl / 2 - 2, hl / 2 + 2, zb - 1.0, hz + 14.0)
+    m.fields["open_back"] = box(cb - p.CAM_BACK_POP - 1.5, cb, -W / 2 + bc, W / 2 - bc, zb + bc, zt - bc)
+    m.fields["lens_air"] = cyl_x(ay, az, p.CAM_LENS_D / 2 + p.LENS_RADIAL_GAP - 0.05, cf + hold_l,
+                                 p.APEX_X + 3)
     return m
+
+
+def _esp_place(shape, p):
+    """local ESP frame (board length along +X from 0, width along Z centred on 0) -> standing on end:
+    local +X (antenna end) -> +Z, local -X (USB end) -> down through the head floor."""
+    return rot_y(shape, -90.0, 0.0, 0.0).translate(V(p.ESP_XC, 0, p.ESP_Z0))
 
 
 def esp32(p) -> Module:
+    """Left head wall, standing on end: component side to the wall, headers +Y, USB-C pointing DOWN
+    through the head floor (programming port under the head, inside the hand loop)."""
     m = Module("esp32")
-    x0, x1, cz, W = p.ESP_X0, p.ESP_X1, p.ESP_CZ, p.ESP_W
+    x0, x1, cz, W = 0.0, p.ESP_L, 0.0, p.ESP_W
     tf, bk = p.ESP_TOP_FACE_Y, p.ESP_BACK_FACE_Y
     zb, zt = cz - W / 2, cz + W / 2
     bc = p.ESP_BARE_CORNER
-    m.hard["pcb"] = box(x0, x1, tf, bk, zb, zt)
-    m.hard["top_parts"] = box(x0 + bc, x1, tf - p.ESP_TOP_POP, tf, zb + 0.5, zt - 0.5)
-    m.hard["top_parts_mid"] = box(x0, x1, tf - p.ESP_TOP_POP, tf, zb + bc, zt - bc)
+    loc_h, loc_f = {}, {}
+    loc_h["pcb"] = box(x0, x1, tf, bk, zb, zt)
+    loc_h["top_parts"] = box(x0, x1 - bc, tf - p.ESP_TOP_POP, tf, zb + 0.5, zt - 0.5)
+    loc_h["top_parts_mid"] = box(x0, x1, tf - p.ESP_TOP_POP, tf, zb + bc, zt - bc)
     us = p.ESP_USB_HALF_SPAN
-    m.hard["usb"] = box(x1 - 7.5, x1 + p.ESP_USB_PROJ, tf - 3.3, tf, cz - us, cz + us)
-    hx = p.ESP_CX + p.ESP_HDR_OFF_X
-    hl = p.ESP_HDR_LEN
+    loc_h["usb"] = box(x0 - p.ESP_USB_PROJ, x0 + 7.5, tf - 3.3, tf, cz - us, cz + us)
+    hx, hl = p.ESP_L / 2 + p.ESP_HDR_OFF_X, p.ESP_HDR_LEN
     for side, zr in (("lo", zb + 1.27), ("hi", zt - 1.27)):
-        m.hard[f"header_{side}"] = box(hx - hl / 2, hx + hl / 2, bk, bk + p.ESP_HDR_SPACER + 6.0,
-                                       zr - 1.27, zr + 1.27)
-        m.hard[f"plugs_{side}"] = box(hx - hl / 2 - 0.3, hx + hl / 2 + 0.3,
-                                      bk + p.ESP_HDR_SPACER, bk + p.ESP_HDR_SPACER + p.DUPONT_HOUSING_L,
-                                      zr - p.DUPONT_HOUSING_W / 2, zr + p.DUPONT_HOUSING_W / 2)
+        loc_h[f"header_{side}"] = box(hx - hl / 2, hx + hl / 2, bk, bk + p.ESP_HDR_SPACER + 6.0, zr - 1.27, zr + 1.27)
+        loc_h[f"plugs_{side}"] = box(hx - hl / 2 - 0.3, hx + hl / 2 + 0.3, bk + p.ESP_HDR_SPACER,
+                                     bk + p.ESP_HDR_SPACER + p.DUPONT_HOUSING_L,
+                                     zr - p.DUPONT_HOUSING_W / 2, zr + p.DUPONT_HOUSING_W / 2)
     near = p.ESP_HDR_SPACER + p.DUPONT_HOUSING_L + p.WIRE_STRAIGHT_EXIT
     wf = near + p.WIRE_BEND_R + p.WIRE_STRAIN
     for side, zr in (("lo", zb + 1.27), ("hi", zt - 1.27)):
-        m.fields[f"wires_near_{side}"] = box(hx - hl / 2 - 2, hx + hl / 2 + 2, bk + p.ESP_HDR_SPACER,
-                                             bk + near, zr - 3.0, zr + 3.0)
-    m.fields["wires_bend"] = box(hx - hl / 2 - 5, hx + hl / 2 + 5, bk + near, bk + wf,
-                                 zb - p.WIRE_BEND_R - 7, zt + p.WIRE_BEND_R + 7)
-    uy = tf - 1.65  # receptacle centre line
-    pz = max(us - p.USB_PLUG_W / 2 + 0.5, 0.0)  # plug may sit on either port
-    m.fields["prog_usb"] = box(x1 + p.ESP_USB_PROJ, x1 + p.ESP_USB_PROJ + p.PROG_CORRIDOR_L,
-                               uy - p.USB_PLUG_T / 2, uy + p.USB_PLUG_T / 2,
-                               cz - pz - p.USB_PLUG_W / 2, cz + pz + p.USB_PLUG_W / 2)
-    m.fields["prog_exit"] = box(x1 + p.ESP_USB_PROJ + 14, x1 + p.ESP_USB_PROJ + p.PROG_CORRIDOR_L,
-                                uy - p.USB_PLUG_T / 2, 0.0,
-                                cz - pz - p.USB_PLUG_W / 2, cz + pz + p.USB_PLUG_W / 2)
-    for sx in (-1, 1):
-        for sz in (-1, 1):
-            m.bare[f"c{sx:+d}{sz:+d}"] = (sx, sz)
+        loc_f[f"wires_near_{side}"] = box(hx - hl / 2 - 2, hx + hl / 2 + 2, bk + p.ESP_HDR_SPACER, bk + near,
+                                          zr - 3.0, zr + 3.0)
+    # bundles leave +Y, then turn along the wall toward the breadboard
+    loc_f["wires_bend"] = box(hx - hl / 2 - 5, hx + hl / 2 + 5, bk + near, bk + wf, zb - 0.5, zt + 0.5)
+    uy = tf - 1.65
+    pz = max(us - p.USB_PLUG_W / 2 + 0.5, 0.0)
+    loc_f["prog_usb"] = box(x0 - p.ESP_USB_PROJ - p.PROG_CORRIDOR_L, x0 - p.ESP_USB_PROJ,
+                            uy - p.USB_PLUG_T / 2, uy + p.USB_PLUG_T / 2,
+                            cz - pz - p.USB_PLUG_W / 2, cz + pz + p.USB_PLUG_W / 2)
+    m.hard = {k: _esp_place(v, p) for k, v in loc_h.items()}
+    m.fields = {k: _esp_place(v, p) for k, v in loc_f.items()}
     return m
+
+
+def esp_usb_span(p):
+    """(x centre, y centre, length along X, width along Y) of the programming plug corridor"""
+    us = p.ESP_USB_HALF_SPAN
+    pz = max(us - p.USB_PLUG_W / 2 + 0.5, 0.0)
+    return p.ESP_XC, p.ESP_TOP_FACE_Y - 1.65, 2 * pz + p.USB_PLUG_W, p.USB_PLUG_T
+
+
+def breadboard(p) -> Module:
+    """SYB-170 mini breadboard on the left wall, holes facing +Y (toward the open seam)."""
+    m = Module("breadboard")
+    wall = -p.INNER_SIDE_Y
+    m.hard["board"] = box(p.BB_X0, p.BB_X1, wall + 0.2, p.BB_FACE_Y, p.BB_Z0, p.BB_Z1)
+    m.hard["jumpers"] = box(p.BB_X0 + 1.0, p.BB_X1 - 1.0, p.BB_FACE_Y, p.BB_FACE_Y + p.JUMPER_MALE_L,
+                            p.BB_Z0 + 2.0, p.BB_Z1 - 2.0)
+    m.fields["jumper_bend"] = box(p.BB_X0 - 2, p.BB_X1 + 2, p.BB_FACE_Y + p.JUMPER_MALE_L,
+                                  p.BB_FACE_Y + p.JUMPER_MALE_L + p.WIRE_STRAIGHT_EXIT + p.WIRE_BEND_R,
+                                  p.BB_Z0, p.BB_Z1)
+    return m
+
+
+def battery_pack(p, grow=0.0):
+    """The 2 x 18650 pack: two cells side by side in one wrap (a stadium-section prism)."""
+    cx, cz = p.BAT_CX, p.BAT_CZ
+    r = p.BAT_T / 2 + grow
+    dx = p.BAT_W / 2 - p.BAT_T / 2
+    L = p.BAT_L + 2 * grow
+    s = fuse([cyl_z(cx - dx, 0, r, cz - L / 2, cz + L / 2), cyl_z(cx + dx, 0, r, cz - L / 2, cz + L / 2),
+              box(cx - dx, cx + dx, -r, r, cz - L / 2, cz + L / 2)])
+    return rot_y(s, p.GRIP_RAKE, cx, cz)
 
 
 def battery(p) -> Module:
     m = Module("battery")
-    x0, z0 = p.BAT_X0, p.BAT_Z0
-    x1, z1 = x0 + p.BAT_W, z0 + p.BAT_L
-    m.hard["pack"] = box(x0, x1, -p.BAT_T / 2, p.BAT_T / 2, z0, z1)
-    m.fields["leads"] = box(x0 + 3, x1 - 3, -p.BAT_T / 2, p.BAT_T / 2, z1 + p.FOAM_T + 0.2, z1 + 14)
+    cx, cz = p.BAT_CX, p.BAT_CZ
+    m.hard["pack"] = battery_pack(p)
+    leads = box(cx - p.BAT_W / 2 + 3, cx + p.BAT_W / 2 - 3, -p.BAT_T / 2, p.BAT_T / 2,
+                cz - p.BAT_L / 2 - 14, cz - p.BAT_L / 2 - p.FOAM_T - 0.2)
+    m.fields["leads"] = rot_y(leads, p.GRIP_RAKE, cx, cz)
     return m
 
 
 def charger(p) -> Module:
+    """Flat in the back of the arc, below screw S2; USB-C faces the BACK (-X), toward the user."""
     m = Module("charger")
-    x0, z0, cy = p.CHG_X0, p.CHG_Z0, p.CHG_CY
-    x1 = x0 + p.CHG_L
+    x0, x1, z0, cy = p.CHG_X0, p.CHG_X1, p.CHG_Z0, p.CHG_CY
     bc = p.CHG_BARE_CORNER
     m.hard["pcb"] = box(x0, x1, cy - p.CHG_W / 2, cy + p.CHG_W / 2, z0, z0 + 1.6)
-    # parts on both faces: everywhere except the two bare front corners
-    for zz in ((z0 + 1.6, z0 + p.CHG_H), (z0 - 1.5, z0)):
-        m.hard[f"parts_{'top' if zz[0] > z0 else 'bottom'}"] = box(
-            x0, x1 - bc, cy - p.CHG_W / 2, cy + p.CHG_W / 2, *zz).fuse(
+    for nm, zz in (("top", (z0 + 1.6, z0 + p.CHG_H)), ("bottom", (z0 - 1.5, z0))):
+        m.hard[f"parts_{nm}"] = box(x0, x1 - bc, cy - p.CHG_W / 2, cy + p.CHG_W / 2, *zz).fuse(
             box(x0, x1, cy - p.CHG_W / 2 + bc, cy + p.CHG_W / 2 - bc, *zz))
-    uy = cy + p.CHG_USB_OFF_Y
+    uy, uz = cy + p.CHG_USB_OFF_Y, z0 + 1.6 + 1.65
     m.hard["usb_c"] = box(x0 - 0.6, x0 + 7.4, uy - 4.5, uy + 4.5, z0 + 1.6, z0 + 1.6 + 3.3)
-    m.fields["wires"] = box(x1 + p.EDGE_GAP + 2.3, x1 + 22, cy - p.CHG_W / 2 - 3, cy + p.CHG_W / 2 + 3,
-                            z0 - 5, z0 + p.CHG_H + 6)
-    uz = z0 + 1.6 + 1.65
-    rec_floor = -5 + 5 + p.USB_OVERMOLD_DEPTH
-    m.fields["plug_overmold_air"] = (cq.Workplane("YZ", origin=(-8, 0, 0)).center(uy, uz)
-                                     .slot2D(p.USB_OVERMOLD_W - 0.2, p.USB_OVERMOLD_H - 0.2)
-                                     .extrude(8 + rec_floor).val())
-    m.fields["plug_metal_air"] = (cq.Workplane("YZ", origin=(rec_floor - 0.01, 0, 0)).center(uy, uz)
-                                  .slot2D(8.4, 2.6).extrude(x0 - 0.6 - rec_floor + 0.02).val())
-    for sy in (-1, 1):
-        for sx in (-1, 1):
-            m.bare[f"c{sx:+d}{sy:+d}"] = (sx, sy)
+    m.fields["wires"] = box(x1 + p.EDGE_GAP + 2.3, x1 + 14, cy - p.CHG_W / 2 - 1, cy + p.CHG_W / 2 + 1,
+                            z0 - 1.5, z0 + p.CHG_H + 4)
+    m.fields["plug_overmold_air"] = box(-40.0, x0 - 0.6, uy - p.USB_PLUG_W / 2, uy + p.USB_PLUG_W / 2,
+                                        uz - p.USB_PLUG_T / 2, uz + p.USB_PLUG_T / 2)
     return m
 
 
+def charger_usb(p):
+    return p.CHG_CY + p.CHG_USB_OFF_Y, p.CHG_Z0 + 1.6 + 1.65
+
+
 def button(p) -> Module:
+    """12 mm latching button through the left side of the head, by the arc."""
     m = Module("button")
-    # lowered behind the panel, then pushed out through the hole; nut from inside
-    m.insert_path = [(p.WALL + 3.0, 80.0, 0.0), (p.WALL + 3.0, 0.0, 0.0), (0.0, 0.0, 0.0)]
-    m.hard["body"] = cq.Solid.makeCylinder(p.BTN_BODY_D / 2, p.BTN_DEPTH,
-                                           V(p.WALL, p.BTN_Y, p.BTN_Z), V(1, 0, 0))
-    m.hard["cap"] = cq.Solid.makeCylinder(p.BTN_HOLE_D / 2 - 0.4, p.WALL + 2.0,
-                                          V(-2.0, p.BTN_Y, p.BTN_Z), V(1, 0, 0))
-    m.fields["leads"] = box(p.WALL + p.BTN_DEPTH, p.WALL + p.BTN_DEPTH + 8, p.BTN_Y - 8,
-                            p.BTN_Y + 8, p.BTN_Z - 8, p.BTN_Z + 8)
+    wy = -p.INNER_SIDE_Y
+    m.hard["body"] = cyl_y(p.BTN_X, p.BTN_Z, p.BTN_BODY_D / 2, wy, wy + p.BTN_DEPTH)
+    m.hard["cap"] = cyl_y(p.BTN_X, p.BTN_Z, p.BTN_HOLE_D / 2 - 0.4, -p.HEAD_W / 2 - 2.0, wy)
+    m.fields["leads"] = box(p.BTN_X - 8, p.BTN_X + 8, wy + p.BTN_DEPTH, wy + p.BTN_DEPTH + 8,
+                            p.BTN_Z - 8, p.BTN_Z + 8)
+    return m
+
+
+def scan_button(p) -> Module:
+    """12 mm MOMENTARY button on the left side of the handle top: the right thumb rests on it (a
+    push-to-talk key, not a trigger). Scanning runs only while it is held. It goes in from OUTSIDE
+    through the hole; the panel nut is run down from inside (its turning space is a reserved field)."""
+    m = Module("scan_button", insert_path=[(0.0, -40.0, 0.0), (0.0, 0.0, 0.0)])
+    wy, x, z = p.SBTN_WALL_Y, p.SBTN_X, p.SBTN_Z
+    seat = -p.GRIP_W / 2 + p.SBTN_SEAT
+    r_thr = p.SBTN_HOLE_D / 2 - 0.4
+    m.hard["cap"] = cyl_y(x, z, r_thr, seat, wy)
+    m.hard["body"] = cyl_y(x, z, r_thr, wy, wy + p.SBTN_DEPTH)
+    m.hard["bezel"] = cyl_y(x, z, p.SBTN_BEZEL_D / 2, seat - 2.0, seat)
+    m.fields["nut_turn"] = cyl_y(x, z, p.SBTN_BODY_D / 2 + 1.0, wy, wy + 3.5)
+    m.fields["leads"] = box(x - 7, x + 7, wy + p.SBTN_DEPTH, wy + p.SBTN_DEPTH + 6, z - 7, z + 7)
+    return m
+
+
+def speaker(p) -> Module:
+    """28 mm speaker face-down on a foam gasket behind the grille in the right head panel."""
+    m = Module("speaker", insert_shell="RIGHT", insert_path=[(0.0, -60.0, 0.0), (0.0, 0.0, 0.0)])
+    y1 = p.SPK_FACE_Y
+    m.hard["cone"] = cyl_y(p.SPK_X, p.SPK_Z, p.SPK_D / 2, y1 - p.SPK_T, y1)
+    m.fields["leads"] = box(p.SPK_X - p.SPK_D / 2 - 6, p.SPK_X - 4, y1 - p.SPK_T - 6, y1 - p.SPK_T,
+                            p.SPK_Z - 10, p.SPK_Z + 2)
+    return m
+
+
+def amp(p) -> Module:
+    """MAX98357A I2S amp board flat on the right head wall (foam pad), header row along its top
+    edge with the jumpers standing toward the seam, speaker terminal along the bottom edge."""
+    m = Module("amp", insert_shell="RIGHT", insert_path=[(0.0, -60.0, 0.0), (0.0, 0.0, 0.0)])
+    x0, x1, z0, z1 = p.AMP_X0, p.AMP_X1, p.AMP_Z0, p.AMP_Z1
+    y0, y1 = p.AMP_PCB_Y0, p.AMP_PCB_Y1
+    m.hard["pcb"] = box(x0, x1, y0, y1, z0, z1)
+    m.hard["parts"] = box(x0 + 2, x1 - 2, y0 - p.AMP_PARTS_T, y0, z0 + p.AMP_TERM_D + 0.5, z1 - 3.5)
+    xc = (x0 + x1) / 2
+    m.hard["terminal"] = box(xc - p.AMP_TERM_W / 2, xc + p.AMP_TERM_W / 2, y0 - p.AMP_TERM_H, y0,
+                             z0, z0 + p.AMP_TERM_D)
+    hz = z1 - 1.5
+    hl = 7 * 2.54
+    m.hard["jumpers"] = box(xc - hl / 2 - 0.3, xc + hl / 2 + 0.3, y0 - p.PLUG_DEPTH, y0, hz - 1.6, hz + 1.6)
+    m.fields["jumper_bend"] = box(xc - hl / 2 - 2, xc + hl / 2 + 2, y0 - p.PLUG_DEPTH - p.WIRE_STRAIGHT_EXIT - p.WIRE_BEND_R,
+                                  y0 - p.PLUG_DEPTH, hz - 4, hz + 4)
+    m.fields["speaker_leads"] = box(xc - 6, xc + 6, y0 - p.AMP_TERM_H - 5, y0 - p.AMP_TERM_H, z0 - 1, z0 + p.AMP_TERM_D)
     return m
 
 
 def modules(p) -> dict[str, Module]:
-    return {m.name: m for m in (display(p), camera(p), esp32(p), battery(p), charger(p), button(p))}
+    return {m.name: m for m in (display(p), camera(p), esp32(p), breadboard(p), battery(p), charger(p), button(p),
+                                scan_button(p), speaker(p), amp(p))}
 
 
 # ---------------------------------------------------------------------------
-# retention features (all gentle: foam-lined slots, pads, lay-in clips, ribs)
+# retention features (gentle: foam-lined slots, pads, lay-in clips, ribs).
+# Every feature reaches into the wall and is clipped to the outer skin later.
 # ---------------------------------------------------------------------------
 def display_slots(p) -> list:
-    """Corner slots: front jaw on bare PCB front, back jaw on bare back corner,
-    side + end stops; each slot is open toward the seam (lay-in along Y)."""
+    """Four corner slots hanging from the top wall: upper jaw on the bare PCB margin outside the
+    glass, lower jaw under the bare back corner, side + end stops; open toward the seam."""
     out = []
     W = p.DISP_PCB_W
-    pf, pb = p.DISP_PCB_FRONT_X, p.DISP_PCB_BACK_X
+    zt, zb = p.DISP_PCB_TOP_Z, p.DISP_PCB_BOT_Z
     g = p.FOAM_T + p.SLOT_EXTRA / 2
     stop = 2.0
+    gx = p.DISP_CX + p.DISP_GLASS_OFF_Z
+    glass = box(gx - p.DISP_GLASS_H / 2 - 0.3, gx + p.DISP_GLASS_H / 2 + 0.3, -p.DISP_GLASS_W / 2 - 0.3,
+                p.DISP_GLASS_W / 2 + 0.3, zt, p.HEAD_IN_TOP + 1)
     for sy in (-1, 1):
         ey = sy * W / 2
-        for sz, edge, blen in ((-1, p.DISP_Z0, p.DISP_BARE_END_HDR), (1, p.DISP_Z1, p.DISP_BARE_END_FAR)):
-            blk = box(p.WALL - 0.3, pb + g + p.JAW_T,
+        for sx, edge, blen in ((-1, p.DISP_X0, p.DISP_BARE_END_HDR), (1, p.DISP_X1, p.DISP_BARE_END_FAR)):
+            blk = box(edge + sx * (p.EDGE_GAP + stop), edge - sx * blen,
                       ey + sy * (p.EDGE_GAP + stop), ey - sy * p.DISP_BARE_SIDE,
-                      edge + sz * (p.EDGE_GAP + stop), edge - sz * blen)
-            slot = box(pf - g, pb + g, ey + sy * p.EDGE_GAP, -sy * BIG,
-                       edge + sz * p.EDGE_GAP, -sz * BIG)
-            out.append(blk.cut(slot))
+                      zb - g - p.JAW_T, p.HEAD_IN_TOP + 1.0)
+            slot = box(edge + sx * p.EDGE_GAP, -sx * BIG, ey + sy * p.EDGE_GAP, -sy * BIG, zb - g, zt + g)
+            out.append(blk.cut(slot).cut(glass))
     return out
 
 
 def camera_slots(p) -> list:
-    """Top corners: full slot (front jaw, back jaw, side + end stop).
-    Bottom corners sit beside the 8-pin header, so: front jaw + side stop only,
-    and the bottom end stop stays outside the header span."""
     out = []
     W, H = p.CAM_PCB_W, p.CAM_PCB_H
     cf, cb = p.CAM_PCB_FRONT_X, p.CAM_PCB_BACK_X
@@ -414,216 +554,345 @@ def camera_slots(p) -> list:
                       ez + sz * (p.EDGE_GAP + stop), ez - sz * bc)
             slot = box(cb - g, cf + g, ey + sy * p.EDGE_GAP, -sy * BIG, ez + sz * p.EDGE_GAP, -sz * BIG)
             blk = blk.cut(slot)
-            if sz < 0:
-                # keep the bottom end stop (and everything behind the front jaw) clear of the header span
+            if sz < 0:  # keep the header and its plugs free
                 blk = blk.cut(box(cb - 20, cf + g, -hl / 2 - 1.0, hl / 2 + 1.0, ez - 20, ez + bc + 1))
                 blk = blk.cut(box(cb - 20, BIG, -hl / 2 - 1.0, hl / 2 + 1.0, ez - 20, ez - p.EDGE_GAP))
             out.append(blk)
     return out
 
 
+def nose_plate(p):
+    """Thickens the nose behind the lens dish so the dish recess still leaves a full wall."""
+    x_in = p.DISH_FACE_X - p.WALL
+    return cyl_x(0, p.CAM_AXIS_Z, p.NOSE_DISH_R + p.WALL, x_in, p.APEX_X + 1)
+
+
 def esp32_supports(p) -> tuple[list, list]:
-    """Antenna end (X0): component-side pads on the bare corners + end stops.
-    USB end (X1): the corners carry USB-C/buttons, so NO pads there; the end
-    stop is a small tab on the clip beam outside the USB/plug span.
-    All four corners: lay-in snap clips beside the long edges (beam deflects
-    along Z, hook laps the bare back-face corner beyond the header ends)."""
+    """Antenna end (top): component-side pads on the bare corners + end stops. USB end (bottom):
+    no pads (connectors + buttons); a small end tab outside the USB/plug span. Lay-in snap
+    clips at all four corners on the long edges, beyond the header ends."""
     out, clips = [], []
-    wall_y = -p.INNER_SIDE_Y - 0.3
+    wall_y = -p.INNER_SIDE_Y - 8.0  # reaches into the (curved) wall; clipped to the skin later
     tf, bk = p.ESP_TOP_FACE_Y, p.ESP_BACK_FACE_Y
     bc = p.ESP_BARE_CORNER
     W = p.ESP_W
-    for sx, ex in ((-1, p.ESP_X0), (1, p.ESP_X1)):
+    for sx, ex in ((-1, 0.0), (1, p.ESP_L)):
         for sz in (-1, 1):
-            ez = p.ESP_CZ + sz * W / 2
-            if sx < 0:
-                out.append(box(ex, ex - sx * bc, wall_y, tf - p.FOAM_T, ez, ez - sz * bc))
-                out.append(box(ex + sx * p.EDGE_GAP, ex + sx * (p.EDGE_GAP + 1.8), wall_y, bk - 0.2,
-                               ez, ez - sz * bc))
+            ez = sz * W / 2
+            if sx > 0:  # antenna end: pads + end stops
+                pc = bc - p.BARE_MARGIN  # pad stays clear of the parts even with the board shifted by its play
+                out.append(box(ex, ex - sx * pc, wall_y, tf - p.FOAM_T, ez, ez - sz * pc))
+                out.append(box(ex + sx * p.EDGE_GAP, ex + sx * (p.EDGE_GAP + 1.8), wall_y, bk - 0.2, ez, ez - sz * bc))
             cz0 = ez + sz * p.EDGE_GAP
-            beam = box(ex - sx * 0.5, ex - sx * (bc - 0.3), wall_y, bk + 1.6,
-                       cz0, cz0 + sz * p.CLIP_T)
+            beam = box(ex - sx * 0.5, ex - sx * (bc - 0.3), wall_y, bk + 1.6, cz0, cz0 + sz * p.CLIP_T)
             xa, xb = sorted((ex - sx * 0.5, ex - sx * (bc - 0.3)))
             z_in = ez - sz * p.CLIP_HOOK
             pts = [(bk + 0.15, cz0), (bk + 0.15, z_in), (bk + 0.9, z_in), (bk + 2.1, cz0)]
-            hook = (cq.Workplane("YZ", origin=(xa, 0, 0)).polyline(pts).close()
-                    .extrude(xb - xa).val())
-            out.append(beam)
-            out.append(hook)
+            hook = cq.Workplane("YZ", origin=(xa, 0, 0)).polyline(pts).close().extrude(xb - xa).val()
+            out += [beam, hook]
             clips.append(hook)
-            if sx > 0:
-                # end tab: a short arm from the beam past the board end, catching the
-                # PCB edge only in the strip outside the USB-C / plug span
+            if sx < 0:  # USB end tab outside the connector / plug span
                 z_tab = max(p.ESP_USB_HALF_SPAN, p.USB_PLUG_W / 2 + max(p.ESP_USB_HALF_SPAN - p.USB_PLUG_W / 2 + 0.5, 0)) + 0.3
                 if z_tab < W / 2 - 0.3:
-                    arm = box(ex - sx * 0.5, ex + sx * (p.EDGE_GAP + 1.6), tf - 0.2, bk + 1.6,
-                              cz0, cz0 + sz * p.CLIP_T)
+                    arm = box(ex - sx * 0.5, ex + sx * (p.EDGE_GAP + 1.6), tf - 0.2, bk + 1.6, cz0, cz0 + sz * p.CLIP_T)
                     tab = box(ex + sx * p.EDGE_GAP, ex + sx * (p.EDGE_GAP + 1.6), tf - 0.2, bk + 1.6,
-                              p.ESP_CZ + sz * z_tab, cz0 + sz * 0.01)
+                              sz * z_tab, cz0 + sz * 0.01)
                     out.append(arm.fuse(tab))
-    return out, clips
+    return [_esp_place(s, p) for s in out], [_esp_place(s, p) for s in clips]
 
 
-def battery_cradle(p, cav) -> list:
+def breadboard_frame(p) -> list:
+    """Flat pad on the wall for the adhesive back + a lay-in ledge, end stops and two top tabs."""
+    wall = -p.INNER_SIDE_Y - 0.3
+    x0, x1, z0, z1 = p.BB_X0, p.BB_X1, p.BB_Z0, p.BB_Z1
+    g = 0.3
+    t = 2.0
+    out = [
+        box(x0 - g - t, x1 + g + t, wall, -p.INNER_SIDE_Y + 0.2, z0 - g - t, z1 + g + t),  # flat pad
+        box(x0 - g - t, x1 + g + t, wall, p.BB_FACE_Y - 1.0, z0 - g - t, z0 - g),  # ledge under it
+        box(x0 - g - t, x0 - g, wall, p.BB_FACE_Y - 1.0, z0 - g, z0 + 10),  # end stops
+        box(x1 + g, x1 + g + t, wall, p.BB_FACE_Y - 1.0, z0 - g, z0 + 10),
+    ]
+    for xc in (x0 + 8, x1 - 8):  # top tabs that lap 1 mm over the board edge
+        out.append(box(xc - 3, xc + 3, wall, p.BB_FACE_Y - 0.2, z1 + g, z1 + g + t))
+    return out
+
+
+def grip_ribs(p, cav) -> list:
+    """Foam-lined ribs that cradle the battery pack in the handle (horizontal slices of the cavity)."""
     out = []
-    x0, z0 = p.BAT_X0, p.BAT_Z0
-    x1, z1 = x0 + p.BAT_W, z0 + p.BAT_L
+    pack = battery(p).hard["pack"]
+    bb = pack.BoundingBox()
     g = p.FOAM_T + 0.1
-    hole = box(x0 - g, x1 + g, -p.BAT_T / 2 - g, p.BAT_T / 2 + g, z0 - g, z1 + g)
-    leg = box(p.LOOP_X1 + p.WALL - 0.2, BIG, -BIG, BIG, -BIG, BIG)
-    levels = [(z0 - g - 2.4, z0 - g)]
-    for f in (0.2, 0.5, 0.8):
-        zc = z0 + f * p.BAT_L
-        levels.append((zc - 1.2, zc + 1.2))
-    levels.append((z1 + g, z1 + g + 2.4))
-    for i, (a, b) in enumerate(levels):
-        sl = cav.intersect(box(-BIG, BIG, -BIG, BIG, a, b)).intersect(leg)
-        rib = sl.cut(hole)
-        if i == len(levels) - 1:  # top: tabs only, leave room for the leads
-            rib = rib.cut(box(x0 + 2.5, x1 - 2.5, -BIG, BIG, a - 1, b + 1))
+    # straight-sided cut-out (no undercut): the RIGHT half of each rib must lift straight off
+    bx_, bz_ = p.BAT_CX, p.BAT_CZ
+    grown = rot_y(box(bx_ - p.BAT_W / 2 - g, bx_ + p.BAT_W / 2 + g, -p.BAT_T / 2 - g, p.BAT_T / 2 + g,
+                      bz_ - p.BAT_L / 2 - g, bz_ + p.BAT_L / 2 + g), p.GRIP_RAKE, bx_, bz_)
+    grip_only = box(p.GRIP_X0 - 4, p.GRIP_X1 + 4, -BIG, BIG, p.BAR_Z1 + 1, p.HEAD_Z0 - 1)
+    for zc in (bb.zmin + 6, (bb.zmin + bb.zmax) / 2, bb.zmax - 6):
+        sl = cav.intersect(box(-BIG, BIG, -BIG, BIG, zc - 1.2, zc + 1.2)).intersect(grip_only)
+        rib = sl.cut(grown)
+        # keep a wire channel open on the +Y side (power trunk)
+        rib = rib.cut(box(-BIG, BIG, p.BAT_T / 2 + g, BIG, -BIG, BIG))
         out.append(rib)
+        # RIGHT-shell stop on the same slice: holds the pack against the left ribs when the halves close.
+        # Front part only (X >= BAT_STOP_X0), so the power trunk behind the pack stays open.
+        stop = sl.cut(grown).intersect(box(p.BAT_STOP_X0, BIG, p.BAT_T / 2 + g, BIG, -BIG, BIG))
+        out.append(stop)
+    # floor stop under the pack (LEFT half only: always tied to the wall)
+    zf = bb.zmin - g
+    sl = cav.intersect(box(-BIG, BIG, -BIG, BIG, zf - 2.4, zf)).intersect(grip_only)
+    floor = sl.cut(box(-BIG, BIG, 0.0, BIG, -BIG, BIG))
+    out.append(floor.cut(battery(p).fields["leads"]))
+    # top stop over the pack (LEFT half only), so it cannot slide up the handle
+    zt = bb.zmax + g
+    sl = cav.intersect(box(-BIG, BIG, -BIG, BIG, zt, zt + 2.4)).intersect(grip_only)
+    out.append(sl.cut(box(-BIG, BIG, 0.0, BIG, -BIG, BIG)))
+    return out
+
+
+def audio_mounts(p) -> list:
+    """RIGHT-wall retention: a ring round the speaker (with a lead notch) and four corner brackets
+    round the amp board. Both sit ON the inner wall; the board and speaker are stuck down with foam."""
+    out = []
+    w = p.INNER_SIDE_Y
+    g, t = p.EDGE_GAP, p.FENCE_T
+    r0 = p.SPK_D / 2 + g
+    ring = cyl_y(p.SPK_X, p.SPK_Z, r0 + t, p.SPK_FACE_Y - p.SPK_T + 1.0, w + 0.6).cut(
+        cyl_y(p.SPK_X, p.SPK_Z, r0, -BIG, BIG))
+    out.append(ring.cut(box(-BIG, p.SPK_X - r0 + 3, -BIG, BIG, p.SPK_Z - 9, p.SPK_Z - 3)))  # lead notch
+    x0, x1, z0, z1 = p.AMP_X0 - g, p.AMP_X1 + g, p.AMP_Z0 - g, p.AMP_Z1 + g
+    ya = p.AMP_PCB_Y0 + 0.5
+    leg = 4.0
+    for cx, sx in ((x0, -1), (x1, 1)):
+        for cz, sz in ((z0, -1), (z1, 1)):
+            a = box(min(cx, cx + sx * t), max(cx, cx + sx * t), ya, w + 0.6,
+                    min(cz + sz * t, cz - sz * leg), max(cz + sz * t, cz - sz * leg))
+            b = box(min(cx + sx * t, cx - sx * leg), max(cx + sx * t, cx - sx * leg), ya, w + 0.6,
+                    min(cz, cz + sz * t), max(cz, cz + sz * t))
+            out.append(a.fuse(b))
     return out
 
 
 def charger_slots(p) -> list:
+    """Two edge slots at the front end of the charger (opposite the USB-C), tethered down to the arc skin."""
     out = []
-    x0, z0, cy = p.CHG_X0, p.CHG_Z0, p.CHG_CY
-    x1 = x0 + p.CHG_L
+    x1, z0, cy = p.CHG_X1, p.CHG_Z0, p.CHG_CY
     g = p.FOAM_T + p.SLOT_EXTRA / 2
-    pcb_t = 1.6
-    for sx, ex in ((-1, x0), (1, x1)):
-        for sy in (-1, 1):
-            ey = cy + sy * p.CHG_W / 2
-            if sx < 0:
-                continue  # rear edge is located by the USB-C against the wall
-            bc = p.CHG_BARE_CORNER
-            blk = box(ex + sx * (p.EDGE_GAP + 2.0), ex - sx * bc, ey + sy * (p.EDGE_GAP + 2.0),
-                      ey - sy * bc, z0 - g - p.JAW_T - 1.6, z0 + pcb_t + g + p.JAW_T)
-            slot = box(ex + sx * p.EDGE_GAP, -sx * BIG, ey + sy * p.EDGE_GAP, -sy * BIG,
-                       z0 - g, z0 + pcb_t + g)
-            blk = blk.cut(slot)
-            # tether down to the leg floor/side so it is attached to the shell
-            teth = box(ex + sx * (p.EDGE_GAP + 2.0), ex + sx * 0.3, ey + sy * (p.EDGE_GAP + 2.0),
-                       ey + sy * 0.3, -BIG, z0 - g)
-            out.append(blk.fuse(teth))
+    bc = p.CHG_BARE_CORNER
+    for sy in (-1, 1):
+        ey = cy + sy * p.CHG_W / 2
+        pc = bc - p.BARE_MARGIN  # jaws stay clear of the parts even with the board shifted by its play
+        blk = box(x1 - pc, x1 + (p.EDGE_GAP + 2.0), ey + sy * (p.EDGE_GAP + 2.0), ey - sy * pc,
+                  z0 - g - p.JAW_T - 1.6, z0 + 1.6 + g + p.JAW_T)
+        slot = box(-BIG, x1 + p.EDGE_GAP, ey + sy * p.EDGE_GAP, -sy * BIG, z0 - g, z0 + 1.6 + g)
+        teth = box(x1 + 0.3, x1 + (p.EDGE_GAP + 2.0), ey + sy * (p.EDGE_GAP + 2.0), ey + sy * 0.3, -BIG, z0 - g)
+        out.append(blk.cut(slot).fuse(teth))
+    # two hold-down fingers from the back skin over the USB-C end: the plug's pull and a lift stop here
+    zt = z0 + p.CHG_H + p.EDGE_GAP
+    for y0, y1 in ((cy - p.CHG_W / 2 + 2, cy - p.CHG_W / 2 + 6), (cy + p.CHG_W / 2 - 6, cy + p.CHG_W / 2 - 2)):
+        out.append(box(-BIG, p.CHG_X0 + 4.0, y0, y1, zt, zt + 2.0))
     return out
 
 
 # ---------------------------------------------------------------------------
-# screws, openings, seam, accents, routes
+# screws, openings, seam, colour regions, routes
 # ---------------------------------------------------------------------------
 def screw_features(p, outer):
-    bosses, cuts, table = [], [], []
+    """Boss columns through the body; RIGHT carries the head well + clearance + a locating stub
+    (LIP_H long) that drops into a socket in the LEFT boss; LEFT carries the blind pilot."""
+    bosses, cuts, table, stubs, sockets = [], [], [], [], []
     for name, x, z in p.screws:
         col = cyl_y(x, z, p.BOSS_D / 2, -BIG / 2, BIG / 2).intersect(outer)
         bosses.append(col)
         seat = p.SCREW_SEAT_TO_SEAM
         cuts.append(cyl_y(x, z, p.M2_WELL_D / 2, seat, BIG / 2))
-        cuts.append(cyl_y(x, z, p.M2_CLEAR_D / 2, -0.01, seat + 0.01))
-        length = 12.0
-        tip = seat - length
-        pilot_depth = -tip + 2.0
+        cuts.append(cyl_y(x, z, p.M2_CLEAR_D / 2, -p.LIP_H - 0.01, seat + 0.01))
+        length = p.SCREW_LEN
+        pilot_depth = length - seat + 2.0
         cuts.append(cyl_y(x, z, p.M2_PILOT_D / 2, -pilot_depth, 0.01))
+        stubs.append(cyl_y(x, z, p.BOSS_D / 2, -p.LIP_H, 0.01))
+        sockets.append(cyl_y(x, z, p.BOSS_D / 2 + p.LIP_CLEAR, -p.LIP_H - p.LIP_CLEAR, 0.01))
         bb = col.BoundingBox()
         table.append(dict(name=name, x=x, z=z, length=length, seat_to_seam=seat,
-                          engagement=length - seat, pilot_depth=pilot_depth,
-                          left_skin=round(-bb.ymin - pilot_depth, 2),
+                          engagement=round(length - seat - p.LIP_H - p.LIP_CLEAR, 2),
+                          pilot_depth=pilot_depth, left_skin=round(-bb.ymin - pilot_depth, 2),
                           well_depth=round(bb.ymax - seat, 2)))
-    return bosses, cuts, table
+    return bosses, cuts, table, stubs, sockets
+
+
+def touch_window(p):
+    wx, wy, wl, ww = window_rect(p)
+    c = p.WINDOW_CHAMFER
+    top = p.HEAD_Z1 + p.DECK_RIM_RAISE
+    win = (cq.Workplane("XY", origin=(0, 0, top + 0.6)).center(wx, wy).rect(wl + 2 * (c + 0.6), ww + 2 * (c + 0.6))
+           .workplane(offset=-(c + 0.6)).rect(wl, ww).loft().val())
+    return win.fuse(box(wx - wl / 2, wx + wl / 2, wy - ww / 2, wy + ww / 2, p.HEAD_IN_TOP - 1.0, top + 1.0))
 
 
 def openings(p) -> dict:
-    o = {}
-    # touch window (active area + margin) with an outer chamfer for fingertips
-    ww = p.DISP_ACTIVE_W + 2 * p.WINDOW_MARGIN
-    wh = p.DISP_ACTIVE_H + 2 * p.WINDOW_MARGIN
-    wy = p.DISP_ACTIVE_OFF_Y
-    wz = p.DISP_CZ + p.DISP_ACTIVE_OFF_Z
-    c = p.WINDOW_CHAMFER
-    win = (cq.Workplane("YZ", origin=(-0.5, 0, 0)).center(wy, wz).rect(ww + 2 * (c + 0.5), wh + 2 * (c + 0.5))
-           .workplane(offset=c + 0.5).rect(ww, wh).loft().val())
-    win = win.fuse(box(-1, p.WALL + 1.0, wy - ww / 2, wy + ww / 2, wz - wh / 2, wz + wh / 2))
-    o["touch_window"] = win
-    # lens aperture: radial clearance so nothing rubs the lens, outward flare for the view cone
+    o = {"touch_window": touch_window(p)}
     lr = p.CAM_LENS_D / 2 + p.LENS_RADIAL_GAP
-    ap = cyl_x(p.CAM_OPT_OFF_Y, p.CAM_AXIS_Z, lr, p.CAM_LENS_FRONT_X - 8, p.FAIR_FRONT_X + 5)
-    flare = cq.Solid.makeCone(lr, lr + 4.0, 4.0, V(p.FAIR_FRONT_X - 2.5, p.CAM_OPT_OFF_Y, p.CAM_AXIS_Z),
-                              V(1, 0, 0))
-    o["lens_aperture"] = ap.fuse(flare)
-    # latching power button
-    o["button_hole"] = cq.Solid.makeCylinder(p.BTN_HOLE_D / 2, 20, V(-10, p.BTN_Y, p.BTN_Z), V(1, 0, 0))
-    # charger USB-C with an overmold recess on the outside
-    uy = p.CHG_CY + p.CHG_USB_OFF_Y
-    uz = p.CHG_Z0 + 1.6 + 1.65
-    slot = (cq.Workplane("YZ", origin=(-5, 0, 0)).center(uy, uz)
-            .slot2D(p.USB_SLOT_W, p.USB_SLOT_H).extrude(p.WALL + 6).val())
-    rec = (cq.Workplane("YZ", origin=(-5, 0, 0)).center(uy, uz)
-           .slot2D(p.USB_OVERMOLD_W, p.USB_OVERMOLD_H).extrude(5 + p.USB_OVERMOLD_DEPTH).val())
-    o["usb_c"] = slot.fuse(rec)
+    o["lens_aperture"] = cyl_x(p.CAM_OPT_OFF_Y, p.CAM_AXIS_Z, lr, p.CAM_LENS_FRONT_X - 10, p.APEX_X + 5)
+    o["button_hole"] = cyl_y(p.BTN_X, p.BTN_Z, p.BTN_HOLE_D / 2, -BIG / 2, -p.INNER_SIDE_Y + 1.0)
+    # hold-to-scan button: hole plus a shallow flat seat for the bezel on the rounded handle side
+    o["scan_button_hole"] = cyl_y(p.SBTN_X, p.SBTN_Z, p.SBTN_HOLE_D / 2, -BIG / 2, p.SBTN_WALL_Y + 1.0).fuse(
+        cyl_y(p.SBTN_X, p.SBTN_Z, p.SBTN_BEZEL_D / 2 + 0.5, -BIG / 2, -p.GRIP_W / 2 + p.SBTN_SEAT))
+    # speaker grille: round holes on a hex grid inside GRILLE_R (sound out; it is not decoration)
+    holes = []
+    pitch, rr = p.GRILLE_PITCH, p.GRILLE_R
+    n = int(rr / pitch) + 2
+    for j in range(-n, n + 1):
+        for i in range(-n, n + 1):
+            dx = (i + (0.5 if j % 2 else 0.0)) * pitch
+            dz = j * pitch * math.sqrt(3) / 2
+            if math.hypot(dx, dz) <= rr:
+                holes.append(cyl_y(p.SPK_X + dx, p.SPK_Z + dz, p.GRILLE_HOLE_D / 2, p.INNER_SIDE_Y - 1.0, BIG / 2))
+    o["speaker_grille"] = fuse(holes)
+    ex, ey, el, ew = esp_usb_span(p)
+    o["prog_usb_c"] = rrect_z(ex, ey, el + 1.2, ew + 1.2, 1.2, p.HEAD_Z0 - 30,
+                              p.ESP_Z0 - p.ESP_USB_PROJ - 0.2)
+    uy, uz = charger_usb(p)
+    o["charge_usb_c"] = (cq.Workplane("YZ", origin=(-40.0, 0, 0)).center(uy, uz)
+                         .rect(p.USB_PLUG_W - 1.2, p.USB_PLUG_T - 1.2).offset2D(1.2)
+                         .extrude(p.CHG_X0 - 0.7 + 40.0).val())
     return o
 
 
-def seam_lip(p):
-    inner = body(p, -p.WALL)
-    mid = body(p, -p.WALL * 0.45)
-    lip = mid.cut(inner).intersect(halfspace_y(-0.01, p.LIP_H))
-    g_out = body(p, -p.WALL * 0.45 + p.LIP_CLEAR)
-    g_in = body(p, -p.WALL - p.LIP_CLEAR)
-    groove = g_out.cut(g_in).intersect(halfspace_y(-0.01, p.LIP_H + p.LIP_CLEAR))
-    # no lip across the camera nose: its doubly-curved wall is too thin to split cleanly
-    nose = cyl_x(0, p.CAM_AXIS_Z, p.FAIR_R + 1.0, p.FAIR_X0 - 5, BIG)
-    return lip.cut(nose), groove.cut(nose)
+def details_cut(p) -> cq.Shape:
+    """Decorative relief (shallow, no openings): the lens dish in the nose."""
+    return cyl_x(0, p.CAM_AXIS_Z, p.NOSE_DISH_R, p.DISH_FACE_X, p.APEX_X + 20)
 
 
-def accent_tool(p) -> cq.Shape:
-    """Solid whose intersection with a shell is the BLUE material region."""
-    parts = []
-    # D-outline stripe along both rounded shoulders
-    a = d_profile(p, -9.0).extrude(BIG / 2, both=True).val()
-    b = d_profile(p, -15.0).extrude(BIG / 2, both=True).val()
-    stripe = a.cut(b)
-    parts.append(stripe.cut(halfspace_y(-44.0, 44.0)))
-    # lens ring on the fairing face
-    lr = p.CAM_LENS_D / 2 + p.LENS_RADIAL_GAP
-    ring = cyl_x(p.CAM_OPT_OFF_Y, p.CAM_AXIS_Z, lr + 5.5, p.FAIR_FRONT_X - 7, p.FAIR_FRONT_X + 3).cut(
-        cyl_x(p.CAM_OPT_OFF_Y, p.CAM_AXIS_Z, lr + 0.01, p.FAIR_FRONT_X - 8, p.FAIR_FRONT_X + 4))
-    parts.append(ring)
-    # frame around the touch window
-    ww = p.DISP_ACTIVE_W + 2 * p.WINDOW_MARGIN + 2 * p.WINDOW_CHAMFER
-    wh = p.DISP_ACTIVE_H + 2 * p.WINDOW_MARGIN + 2 * p.WINDOW_CHAMFER
-    wz = p.DISP_CZ + p.DISP_ACTIVE_OFF_Z
-    frame = (cq.Workplane("YZ", origin=(-1, 0, 0)).center(p.DISP_ACTIVE_OFF_Y, wz)
-             .rect(ww + 7, wh + 7).extrude(p.WALL + 1.01).edges("|X").fillet(3.0).val())
-    parts.append(frame)
-    # liner on the hand-loop ceiling and leg faces
-    grown = loop_cut_profile(p, 1.4).extrude(BIG / 2, both=True).val()
-    core = loop_cut_profile(p, 0.0).extrude(BIG / 2, both=True).val()
-    parts.append(grown.cut(core).intersect(box(-BIG, BIG, -BIG, BIG, p.LOOP_Z0 - 2.0, BIG)))
-    return fuse(parts)
+def _ring_x(cx, cz, r0, r1):
+    a = cq.Workplane(PXZ).center(cx, cz).circle(r1).extrude(BIG / 2, both=True).val()
+    return a.cut(cq.Workplane(PXZ).center(cx, cz).circle(r0).extrude(BIG / 2, both=True).val())
+
+
+def accent_tools(p, outer=None) -> dict:
+    """Solids whose intersection with a shell is a colour region. With COLOURS = 2 (default) the build
+    merges all three into BLUE; with COLOURS = 4 the priority is CYAN > GRAPHITE > BLUE. WHITE is the rest."""
+    CO, RO = (p.CO_X, p.CO_Z), p.RO
+    cyan, graph, blue = [], [], []
+    # a 1 mm skin that follows the outside: surface details live in it (no flat cuts through fillets)
+    skin = outer.cut(body(p, -1.0, relief=False)) if outer is not None else None
+
+    def on_skin(s, fallback):
+        return s.intersect(skin) if skin is not None else s.cut(fallback)
+    # arc back face: segmented glow band (graphite ribs between the segments)
+    ring = (cq.Workplane(PXZ).center(*CO).circle(RO + 2).circle(RO - 1.6).extrude(p.GLOW_RING_W / 2, both=True).val()
+            .intersect(box(-BIG, 64, -BIG, BIG, 14, 222)))
+    ribs = []
+    for a in range(112, 256, 8):
+        r = math.radians(a)
+        c = V(CO[0] + RO * math.cos(r), 0, CO[1] + RO * math.sin(r))
+        ribs.append(box(-1.0, 1.0, -30, 30, -8, 8).rotate(V(0, 0, 0), V(0, 1, 0), -90.0 - a).translate(c))
+    ribs = fuse(ribs)
+    cyan.append(ring.cut(ribs))
+    graph.append(ring.intersect(ribs))
+    # glowing line on both arc sides, just outside the armour plates
+    line = _ring_x(CO[0], CO[1], RO - p.GLOW_LINE_OUT, RO - p.GLOW_LINE_IN).intersect(box(-BIG, 92, -BIG, BIG, 20, 220))
+    cyan.append(on_skin(line, box(-BIG, BIG, -(p.ARC_W / 2 - 0.8), p.ARC_W / 2 - 0.8, -BIG, BIG)))
+    # light line down the front of the handle
+    gx1 = p.GRIP_X1
+    cyan.append(box(gx1 - 1.5, gx1 + 8, -1.0, 1.0, 46, 130))
+    # lens halo on the dish floor, graphite dish around it
+    df = p.DISH_FACE_X
+    cyan.append(cyl_x(0, p.CAM_AXIS_Z, p.HALO_R_OUT, df - 0.6, df + 0.05).cut(
+        cyl_x(0, p.CAM_AXIS_Z, p.HALO_R_IN, df - 5, df + 5)))
+    graph.append(cyl_x(0, p.CAM_AXIS_Z, p.NOSE_DISH_R + 1.0, df - 0.8, p.APEX_X + 2))
+    # screen: thin glowing bezel round the window, graphite rim around that
+    wx, wy, wl, ww = window_rect(p)
+    zt = p.HEAD_Z1 - 1.0
+    bez = rrect_z(wx, wy, wl + 2 * p.BEZEL_W, ww + 2 * p.BEZEL_W, 1.5, zt, zt + 10)
+    cyan.append(bez)
+    m = p.BEZEL_W + p.DECK_RIM_W
+    graph.append(rrect_z(wx, wy, wl + 2 * m + 0.2, ww + 2 * m + 0.2, 6.1, p.HEAD_Z1 - 0.6, p.HEAD_Z1 + 10).cut(bez))
+    # status dots on the rear of the deck
+    for k in range(3):
+        for sy in (1, -1):
+            cyan.append(cyl_z(42 + k * 8, sy * 30, 1.9, p.HEAD_Z1 - 12, p.HEAD_Z1 + 10))
+    # glowing strip along the lower edge of each head side
+    cyan.append(box(100, 172, -BIG, -44.5, 151.0, 153.4))
+    cyan.append(box(100, 172, 44.5, BIG, 151.0, 153.4))
+    # the body is plain: no lettering, logos, emblems or decals anywhere
+    # graphite: seam band (outer skin only), armour seams, panel outline groove
+    if skin is not None:
+        graph.append(skin.intersect(box(-BIG, BIG, -0.5, 0.5, -BIG, BIG)))
+    for a in range(122, 250, 26):
+        r = math.radians(a)
+        c = V(CO[0] + (RO - 20) * math.cos(r), 0, CO[1] + (RO - 20) * math.sin(r))
+        graph.append(box(-1.3, 1.3, -BIG / 2, BIG / 2, -16, 16).rotate(V(0, 0, 0), V(0, 1, 0), -90.0 - a).translate(c)
+                     .cut(box(-BIG, BIG, -30, 30, -BIG, BIG)))
+    keep_rear = ext(rounded(poly([(14, 120), (p.PANEL_X0, 120), (p.PANEL_X0, 250), (14, 250)]), 1), BIG / 2)
+    mid = box(-BIG, BIG, -(p.HEAD_W / 2 - 4), p.HEAD_W / 2 - 4, -BIG, BIG)
+    outline = (ext(head_panel(p, p.PANEL_INSET - 2.5), BIG / 2).cut(ext(head_panel(p, p.PANEL_INSET), BIG / 2))
+               .cut(keep_rear))
+    graph.append(on_skin(outline, mid))
+    # blue: handle sleeve, raised head panels, the arc's inner face
+    blue.append(m_grip(p, 0.0).intersect(box(-BIG, BIG, -BIG, BIG, p.BAR_Z1 - 4, p.HEAD_Z0)))
+    pnl = ext(head_panel(p, p.PANEL_INSET), BIG / 2).cut(keep_rear)
+    yb = p.HEAD_W / 2 + p.PANEL_RAISE + 0.005
+    blue.append(pnl.intersect(box(-BIG, BIG, p.HEAD_W / 2 - 0.4, yb, -BIG, BIG)))
+    blue.append(pnl.intersect(box(-BIG, BIG, -yb, -(p.HEAD_W / 2 - 0.4), -BIG, BIG)))
+    blue.append(_ring_x(p.CI_X, p.CI_Z, p.RI - 1, p.RI + 9).intersect(box(-BIG, 80, -BIG, BIG, 30, 206)))
+    return {"CYAN": fuse(cyan), "GRAPHITE": fuse(graph), "BLUE": fuse(blue)}
 
 
 def routes(p) -> dict:
     r = p.ROUTE_R
-    ex = p.ESP_BACK_FACE_Y + 20
+    bbz = (p.BB_Z0 + p.BB_Z1) / 2
+    face = p.BB_FACE_Y + p.JUMPER_MALE_L + 8
+    ty = p.TRUNK_Y
+    hz = p.CAM_PCB_CZ - p.CAM_PCB_H / 2 + p.CAM_HDR_INSET
     return {
-        "camera_to_esp32": ([(p.CAM_PCB_BACK_X - 24, -4, p.CAM_PCB_CZ - 8),
-                             (p.ESP_X1 + 8, -18, p.ESP_CZ - 4), (p.ESP_X1 - 8, ex, p.ESP_CZ)], r),
-        "esp32_to_display": ([(p.ESP_X0 + 6, ex, p.ESP_CZ - 14), (42, -16, 108),
-                              (p.DISP_PCB_BACK_X + 18, -6, p.DISP_Z0 + 12)], r + 1),
-        "power_trunk_to_charger": ([(p.DISP_PCB_BACK_X + 20, -4, p.DISP_Z0 + 8), (36, -8, 72),
-                                    (34, -6, p.CHG_Z0 + 8)], r),
-        "battery_to_charger": ([(p.BAT_X0 + p.BAT_W / 2, 0, p.BAT_Z0 + p.BAT_L + 12), (146, -4, 121),
-                                (138, -4, 100), (60, -4, 100), (40, -6, 88), (34, -6, p.CHG_Z0 + 8)], r),
-        "button_to_charger": ([(p.WALL + p.BTN_DEPTH + 4, p.BTN_Y, p.BTN_Z), (32, -8, p.CHG_Z0 + 12)], 4.0),
+        "camera_to_breadboard": ([(p.CAM_PCB_BACK_X - p.PLUG_DEPTH - 6, 0, hz + 2), (176, -8, bbz - 2),
+                                  (p.BB_X1 - 6, face, bbz)], r),
+        "display_to_breadboard": ([(p.DISP_X0 + 8, 0, p.DISP_PCB_BOT_Z - p.WIRE_FIELD + 4), (112, -6, 200),
+                                   (p.BB_X0 + 6, face, bbz)], r),
+        "esp32_to_breadboard": ([(p.ESP_XC, p.ESP_BACK_FACE_Y + 30, p.ESP_CZ), (p.BB_X0 + 10, face, bbz - 4)], r),
+        # charger at the back of the arc: 5 V / GND up the arc into the head to the RUN pigtail
+        "power_trunk": ([(p.CHG_X1 + 8, ty, p.CHG_Z0 + 8), (20, ty, 140), (24, ty, 162), (60, ty, 163), (150, 8, 165)],
+                        p.TRUNK_R),
+        # battery: factory lead + JST-PH extension, down the handle, back along the bottom bar, up the arc
+        "battery_lead": ([(196, 0, 30), (186, 0, 12), (170, 0, 12), (150, 0, 24.0), (94, 0, 23.8), (70, 0, 28), (52, 0, 36), (24, 0, 64),
+                          (p.CHG_X1 + 8, -6, p.CHG_Z0 - 4)], 3.0),
+        "button_to_charger": ([(p.BTN_X, -p.INNER_SIDE_Y + p.BTN_DEPTH + 6, p.BTN_Z), (62, -8, 163), (24, -6, 162),
+                               (20, -6, 140), (p.CHG_X1 + 8, -6, p.CHG_Z0 + 10)], 3.0),
+        "scan_button_to_esp32": ([(p.SBTN_X, p.SBTN_WALL_Y + p.SBTN_DEPTH + 4, p.SBTN_Z + 8), (194, -4, 154),
+                                  (150, -8, 166), (p.ESP_XC + 6, p.ESP_BACK_FACE_Y + 30, p.ESP_Z0 + 12)], 3.0),
+        # crosses the seam: the RIGHT shell is wired to the LEFT half, then folded shut like a book
+        "amp_to_esp32": ([((p.AMP_X0 + p.AMP_X1) / 2, p.AMP_PCB_Y0 - p.PLUG_DEPTH - 8, p.AMP_Z1 - 1.5),
+                          (112, 0, p.AMP_Z1 + 2), (p.ESP_XC, p.ESP_BACK_FACE_Y + 30, p.ESP_Z1 - 14)], 3.5),
     }
+
+
+HINGE_ROUTES = {"amp_to_esp32"}  # wires that cross the seam (excluded from the closing sweep)
 
 
 def topology() -> list[tuple[str, str, str]]:
     return [
-        ("camera", "esp32", "SPI (CS, MOSI, MISO, SCLK) + I2C (SDA, SCL) + VCC + GND"),
-        ("esp32", "display", "SPI (CS, DC, RESET, MOSI, SCK) + touch (T_CS, T_DIN, T_CLK, T_DO, T_IRQ) + BL + VCC + GND"),
-        ("battery", "charger", "BATT (JST, factory leads)"),
-        ("charger", "run_pigtail", "5V output"),
-        ("run_pigtail", "esp32", "system 5V + GND"),
+        ("camera", "breadboard", "SPI (CS, MOSI, MISO, SCLK) + I2C (SDA, SCL) + VCC + GND"),
+        ("esp32", "breadboard", "3V3, MOSI, SCK, three chip selects"),
+        ("display", "breadboard", "MOSI/SCK shared with touch, CS + T_CS"),
+        ("esp32", "display", "DC, RESET, T_DO, T_IRQ, BL"),
+        ("esp32", "camera", "MISO, MOSI, SCK, SDA, SCL"),
+        ("battery", "charger", "BATT (JST-PH, factory lead + 300 mm extension)"),
+        ("charger", "esp32", "5 V via RUN pigtail + 5 V/GND splices"),
         ("button", "charger", "EN to GND (closed = output off)"),
+        ("scan_button", "esp32", "GPIO1 to GND while held (internal pull-up)"),
+        ("esp32", "amp", "I2S BCLK, LRC, DIN (3.3 V logic)"),
+        ("charger", "amp", "5 V + GND from the B5V / BGND splices"),
+        ("amp", "speaker", "OUT+ / OUT- (screw terminal)"),
     ]
+
+
+def seam_lip(p):
+    """Lip on the RIGHT shell (it prints lip-down), matching groove in the LEFT wall."""
+    inner = body(p, -p.WALL, relief=False)
+    mid = body(p, -p.WALL * 0.45, relief=False)
+    lip = mid.cut(inner).intersect(halfspace_y(-p.LIP_H, 0.01))
+    g_out = body(p, -p.WALL * 0.45 + p.LIP_CLEAR, relief=False)
+    g_in = body(p, -p.WALL - p.LIP_CLEAR, relief=False)
+    groove = g_out.cut(g_in).intersect(halfspace_y(-p.LIP_H - p.LIP_CLEAR, 0.01))
+    return lip, groove

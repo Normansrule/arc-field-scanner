@@ -1,11 +1,17 @@
-# ARC-22 connectors and splices. Pin order = the order on the physical header.
+# ARC Field Scanner connectors and splices. Pin order = the order on the physical header.
 # VERIFY every header against the silkscreen of YOUR board before crimping or plugging.
 # Read by tools/build_mfg.py together with connections.csv.
+# bridge: true = every pin of this item is the same electrical net (breadboard strip, splice).
 ESP32:
   type: ESP32-S3-N16R8 dev board (DevKitC-1 layout), header J1
   subtype: male 2.54 mm header, pin 22 at the USB end
   pinlabels: [3V3, 3V3, RST, GPIO4, GPIO5, GPIO6, GPIO7, GPIO15, GPIO16, GPIO17, GPIO18, GPIO8, GPIO3, GPIO46, GPIO9, GPIO10, GPIO11, GPIO12, GPIO13, GPIO14, 5V, GND]
-  notes: All GPIO are 3.3 V logic. Only header J1 is used; J3 stays free.
+  notes: All GPIO are 3.3 V logic. Header J1 carries the camera and display; J3 (ESP32J3) carries the scan button and the I2S amp.
+ESP32J3:
+  type: ESP32-S3-N16R8 dev board (DevKitC-1 layout), header J3
+  subtype: male 2.54 mm header, pin 1 = GND at the antenna end (VERIFY the silkscreen of YOUR board)
+  pinlabels: [GND, TX, RX, GPIO1, GPIO2, GPIO42, GPIO41, GPIO40, GPIO39, GPIO38, GPIO37, GPIO36, GPIO35, GPIO0, GPIO45, GPIO48, GPIO47, GPIO21, GPIO20, GPIO19, GND_21, GND_22]
+  notes: Same board as ESP32 (J1); its GND pins are the board ground. Used here - GPIO1 (scan button), GPIO40/41/42 (I2S), pin-1 GND (button return).
 TFT:
   type: Hosyond 4.0" ST7796S + XPT2046 (MSP4021-style)
   subtype: male 2.54 mm header
@@ -15,38 +21,95 @@ CAM:
   type: Arducam Mini / Mini Plus OV2640 2MP (SPI + I2C)
   subtype: male 2.54 mm header
   pinlabels: [CS, MOSI, MISO, SCK, GND, VCC, SDA, SCL]
-PU1:
-  type: pull-up tee, TFT CS
-  subtype: 10 kOhm to 3V3, soldered + heat-shrunk
-  pinlabels: [IN, OUT, 3V3]
-PU2:
-  type: pull-up tee, touch T_CS
-  subtype: 10 kOhm to 3V3, soldered + heat-shrunk
-  pinlabels: [IN, OUT, 3V3]
-PU3:
-  type: pull-up tee, camera CS
-  subtype: 10 kOhm to 3V3, soldered + heat-shrunk
-  pinlabels: [IN, OUT, 3V3]
-YMOSI:
-  type: Y-splice, shared MOSI
-  subtype: soldered + heat-shrunk
-  pinlabels: [IN, A, B]
-YSCK:
-  type: Y-splice, shared SCK
-  subtype: soldered + heat-shrunk
-  pinlabels: [IN, A, B]
-B3V3:
-  type: 3V3 distribution splice
-  subtype: soldered + heat-shrunk, fed ONLY by the ESP32 3V3 pin
-  pinlabels: [ESP32, PU1, PU3, PU2, CAM]
+# --- Breadboard hub (SYB-170 mini breadboard, 17 columns; each column is two 5-hole strips:
+#     top a-e and bottom f-j, split by the centre channel). Only LOW-CURRENT nets live here:
+#     3V3 from the ESP32 regulator, shared SPI lines, chip selects with their pull-ups, I2C.
+#     5 V and module grounds stay on the soldered B5V / BGND splices.
+BB1T:
+  type: breadboard column 1, top (a-e)
+  subtype: 3V3 row, fed ONLY by the ESP32 3V3 pin
+  pinlabels: [a1, b1, c1, d1, e1]
+  bridge: true
+BB1B:
+  type: breadboard column 1, bottom (f-j)
+  subtype: 3V3 row (linked to 1 top across the channel)
+  pinlabels: [f1, g1, h1, i1, j1]
+  bridge: true
+BB3T:
+  type: breadboard column 3, top (a-e)
+  subtype: TFT_CS row
+  pinlabels: [a3, b3, c3, d3, e3]
+  bridge: true
+BB5T:
+  type: breadboard column 5, top (a-e)
+  subtype: TOUCH_CS row
+  pinlabels: [a5, b5, c5, d5, e5]
+  bridge: true
+BB7T:
+  type: breadboard column 7, top (a-e)
+  subtype: CAM_CS row
+  pinlabels: [a7, b7, c7, d7, e7]
+  bridge: true
+BB9T:
+  type: breadboard column 9, top (a-e)
+  subtype: MOSI row (display + touch)
+  pinlabels: [a9, b9, c9, d9, e9]
+  bridge: true
+BB11T:
+  type: breadboard column 11, top (a-e)
+  subtype: SCK row (display + touch)
+  pinlabels: [a11, b11, c11, d11, e11]
+  bridge: true
+BB3B:
+  type: breadboard column 3, bottom (f-j)
+  subtype: CAM_SDA row
+  pinlabels: [f3, g3, h3, i3, j3]
+  bridge: true
+BB5B:
+  type: breadboard column 5, bottom (f-j)
+  subtype: CAM_SCL row
+  pinlabels: [f5, g5, h5, i5, j5]
+  bridge: true
+BB17T:
+  type: breadboard column 17, top (a-e)
+  subtype: GND reference for your own low-current experiments (never a module ground)
+  pinlabels: [a17, b17, c17, d17, e17]
+  bridge: true
+R1:
+  type: resistor 10 kOhm 1/4 W
+  subtype: TFT_CS pull-up, legs bent to length and kept flat on the breadboard
+  pinlabels: ['1', '2']
+  value: 10k
+R2:
+  type: resistor 10 kOhm 1/4 W
+  subtype: TOUCH_CS pull-up, legs flat
+  pinlabels: ['1', '2']
+  value: 10k
+R3:
+  type: resistor 10 kOhm 1/4 W
+  subtype: CAM_CS pull-up, legs flat
+  pinlabels: ['1', '2']
+  value: 10k
+R4:
+  type: resistor 4.7 kOhm 1/4 W (OPTIONAL)
+  subtype: SDA pull-up, only if your camera has none fitted
+  pinlabels: ['1', '2']
+  value: 4k7
+R5:
+  type: resistor 4.7 kOhm 1/4 W (OPTIONAL)
+  subtype: SCL pull-up, only if your camera has none fitted
+  pinlabels: ['1', '2']
+  value: 4k7
 B5V:
   type: 5 V distribution splice
-  subtype: 22 AWG in, soldered + heat-shrunk
-  pinlabels: [RUN, ESP32, TFT, SPARE]
+  subtype: 22 AWG in, soldered + heat-shrunk (never on the breadboard)
+  pinlabels: [RUN, ESP32, TFT, AMP, SPARE]
+  bridge: true
 BGND:
   type: ground distribution splice
-  subtype: 22 AWG in, soldered + heat-shrunk
-  pinlabels: [RUN, ESP32, TFT, CAM]
+  subtype: 22 AWG in, soldered + heat-shrunk (module grounds never go through the breadboard)
+  pinlabels: [RUN, ESP32, TFT, CAM, BB, AMP]
+  bridge: true
 RUN:
   type: RUN pigtail (removable)
   subtype: keyed 2-pin JST-XH pair; unplug before programming
@@ -65,3 +128,17 @@ BTN:
   subtype: solder lugs
   pinlabels: [A, B]
   notes: Closed = charger output OFF; open = ON.
+SBTN:
+  type: 12 mm MOMENTARY push button (SPST, normally open, self-reset) - the hold-to-scan button
+  subtype: solder lugs; left side of the handle top, under the right thumb
+  pinlabels: [A, B]
+  notes: Held = GPIO1 pulled to GND = scanning. Released = no scanning. Never wire it to a supply.
+AMP:
+  type: "Adafruit #3006 MAX98357A I2S class-D mono amp"
+  subtype: 7-pin male header (soldered) + 2-pin screw terminal
+  pinlabels: [LRC, BCLK, DIN, GAIN, SD, GND, Vin, OUT+, OUT-]
+  notes: Vin from the 5 V splice (accepts 3.3 V logic on LRC/BCLK/DIN). GAIN and SD stay unconnected (9 dB, (L+R)/2 mode). VERIFY the header order on YOUR board.
+SPK:
+  type: "Adafruit #1890 mini metal speaker 28 mm, 8 ohm, 0.25 W rated (0.5 W max)"
+  subtype: factory leads into the amp's screw terminal
+  pinlabels: [+, '-']

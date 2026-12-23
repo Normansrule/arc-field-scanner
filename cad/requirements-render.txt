@@ -1,0 +1,7 @@
+# Optional: the Cycles renders (cad/render_arc22.py).
+# python -m pip install -r cad/requirements.txt -r cad/requirements-render.txt
+# bpy 4.2.0 has left PyPI. Blender 5.x needs Python 3.13, so it runs in its own environment:
+#   uv venv --python 3.13 .venv-blender && uv pip install --python .venv-blender/bin/python bpy==5.3.1 pillow==12.2.0
+#   ARC_BLENDER_PYTHON=.venv-blender/bin/python python cad/render_arc22.py
+# The main environment only needs pillow from this file.
+pillow==12.2.0

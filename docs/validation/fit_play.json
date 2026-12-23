@@ -1,0 +1,473 @@
+{
+  "foam_t": 0.8,
+  "edge_band": [
+    0.15,
+    0.5
+  ],
+  "foam_band": [
+    -0.25,
+    0.25
+  ],
+  "modules": {
+    "display": {
+      "held": "four corner slots from the top wall, foam on both jaws",
+      "dirs": {
+        "-X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "-Y": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+Y": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "-Z": {
+          "fit": "foam",
+          "play": 0.89,
+          "graded": 0.09,
+          "verdict": "SNUG"
+        },
+        "+Z": {
+          "fit": "foam",
+          "play": 0.8,
+          "graded": 0.0,
+          "verdict": "SNUG"
+        }
+      },
+      "axis_total": {
+        "X": 0.6,
+        "Y": 0.6,
+        "Z": 1.69
+      }
+    },
+    "camera": {
+      "held": "four corner slots behind the lens dish, foam on the jaws",
+      "dirs": {
+        "-X": {
+          "fit": "foam",
+          "play": 0.89,
+          "graded": 0.09,
+          "verdict": "SNUG"
+        },
+        "+X": {
+          "fit": "foam",
+          "play": 0.89,
+          "graded": 0.09,
+          "verdict": "SNUG"
+        },
+        "-Y": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+Y": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "-Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        }
+      },
+      "axis_total": {
+        "X": 1.78,
+        "Y": 0.6,
+        "Z": 0.6
+      }
+    },
+    "esp32": {
+      "held": "foam pads at the antenna end, four snap clips, end stops",
+      "dirs": {
+        "-X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "-Y": {
+          "fit": "foam",
+          "play": 0.8,
+          "graded": 0.0,
+          "verdict": "SNUG"
+        },
+        "+Y": {
+          "fit": "clip",
+          "play": 0.14,
+          "graded": 0.14,
+          "verdict": "SNUG"
+        },
+        "-Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        }
+      },
+      "axis_total": {
+        "X": 0.6,
+        "Y": 0.94,
+        "Z": 0.6
+      }
+    },
+    "breadboard": {
+      "held": "adhesive back on a flat pad, ledge, end stops and two top tabs",
+      "dirs": {
+        "-X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "-Y": {
+          "fit": "held",
+          "play": 0.0,
+          "graded": 0.0,
+          "verdict": "INFO"
+        },
+        "+Y": {
+          "fit": "held",
+          "play": null,
+          "graded": null,
+          "verdict": "INFO"
+        },
+        "-Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        }
+      },
+      "axis_total": {
+        "X": 0.6,
+        "Y": null,
+        "Z": 0.6
+      }
+    },
+    "battery": {
+      "held": "three foam-lined ribs and a floor ledge in the handle",
+      "dirs": {
+        "-X": {
+          "fit": "foam",
+          "play": 0.89,
+          "graded": 0.09,
+          "verdict": "SNUG"
+        },
+        "+X": {
+          "fit": "foam",
+          "play": 0.89,
+          "graded": 0.09,
+          "verdict": "SNUG"
+        },
+        "-Y": {
+          "fit": "foam",
+          "play": 0.89,
+          "graded": 0.09,
+          "verdict": "SNUG"
+        },
+        "+Y": {
+          "fit": "foam",
+          "play": 0.89,
+          "graded": 0.09,
+          "verdict": "SNUG"
+        },
+        "-Z": {
+          "fit": "foam",
+          "play": 0.89,
+          "graded": 0.09,
+          "verdict": "SNUG"
+        },
+        "+Z": {
+          "fit": "foam",
+          "play": 0.89,
+          "graded": 0.09,
+          "verdict": "SNUG"
+        }
+      },
+      "axis_total": {
+        "X": 1.78,
+        "Y": 1.78,
+        "Z": 1.78
+      }
+    },
+    "charger": {
+      "held": "two foam-lined edge slots at the front end, USB-C through the back of the arc; two fingers from the back skin stop it lifting",
+      "dirs": {
+        "-X": {
+          "fit": "edge",
+          "play": 0.39,
+          "graded": 0.39,
+          "verdict": "SNUG"
+        },
+        "+X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "-Y": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+Y": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "-Z": {
+          "fit": "foam",
+          "play": 0.89,
+          "graded": 0.09,
+          "verdict": "SNUG"
+        },
+        "+Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        }
+      },
+      "axis_total": {
+        "X": 0.69,
+        "Y": 0.6,
+        "Z": 1.19
+      }
+    },
+    "button": {
+      "held": "panel nut clamps it to the head wall; hole sets the radial play",
+      "dirs": {
+        "-X": {
+          "fit": "edge",
+          "play": 0.41,
+          "graded": 0.41,
+          "verdict": "SNUG"
+        },
+        "+X": {
+          "fit": "edge",
+          "play": 0.41,
+          "graded": 0.41,
+          "verdict": "SNUG"
+        },
+        "-Y": {
+          "fit": "held",
+          "play": 0.0,
+          "graded": 0.0,
+          "verdict": "INFO"
+        },
+        "+Y": {
+          "fit": "held",
+          "play": null,
+          "graded": null,
+          "verdict": "INFO"
+        },
+        "-Z": {
+          "fit": "edge",
+          "play": 0.41,
+          "graded": 0.41,
+          "verdict": "SNUG"
+        },
+        "+Z": {
+          "fit": "edge",
+          "play": 0.41,
+          "graded": 0.41,
+          "verdict": "SNUG"
+        }
+      },
+      "axis_total": {
+        "X": 0.82,
+        "Y": null,
+        "Z": 0.82
+      }
+    },
+    "scan_button": {
+      "held": "panel nut clamps it to the handle wall; bezel in a flat seat; hole sets the radial play",
+      "dirs": {
+        "-X": {
+          "fit": "edge",
+          "play": 0.41,
+          "graded": 0.41,
+          "verdict": "SNUG"
+        },
+        "+X": {
+          "fit": "edge",
+          "play": 0.41,
+          "graded": 0.41,
+          "verdict": "SNUG"
+        },
+        "-Y": {
+          "fit": "held",
+          "play": null,
+          "graded": null,
+          "verdict": "INFO"
+        },
+        "+Y": {
+          "fit": "held",
+          "play": 0.0,
+          "graded": 0.0,
+          "verdict": "INFO"
+        },
+        "-Z": {
+          "fit": "edge",
+          "play": 0.41,
+          "graded": 0.41,
+          "verdict": "SNUG"
+        },
+        "+Z": {
+          "fit": "edge",
+          "play": 0.41,
+          "graded": 0.41,
+          "verdict": "SNUG"
+        }
+      },
+      "axis_total": {
+        "X": 0.82,
+        "Y": null,
+        "Z": 0.82
+      }
+    },
+    "speaker": {
+      "held": "ring on the right head wall; adhesive foam gasket against the grille",
+      "dirs": {
+        "-X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "-Y": {
+          "fit": "held",
+          "play": null,
+          "graded": null,
+          "verdict": "INFO"
+        },
+        "+Y": {
+          "fit": "held",
+          "play": 0.8,
+          "graded": 0.8,
+          "verdict": "INFO"
+        },
+        "-Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        }
+      },
+      "axis_total": {
+        "X": 0.6,
+        "Y": null,
+        "Z": 0.6
+      }
+    },
+    "amp": {
+      "held": "four corner brackets; 2 mm double-sided foam pad on the right head wall",
+      "dirs": {
+        "-X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+X": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "-Y": {
+          "fit": "held",
+          "play": null,
+          "graded": null,
+          "verdict": "INFO"
+        },
+        "+Y": {
+          "fit": "held",
+          "play": 2.0,
+          "graded": 2.0,
+          "verdict": "INFO"
+        },
+        "-Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        },
+        "+Z": {
+          "fit": "edge",
+          "play": 0.3,
+          "graded": 0.3,
+          "verdict": "SNUG"
+        }
+      },
+      "axis_total": {
+        "X": 0.6,
+        "Y": null,
+        "Z": 0.6
+      }
+    }
+  }
+}
