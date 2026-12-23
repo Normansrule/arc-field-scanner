@@ -29,11 +29,17 @@ Use digital calipers, measure twice, record the photo file name next to each num
 ## ESP32-S3-N16R8 board
 | Key | Measure | Nominal |
 |---|---|---|
-| `ESP_L`, `ESP_W`, `ESP_T` | length, width, PCB thickness | 69.0, 25.5, 1.6 |
+| `ESP_L`, `ESP_W`, `ESP_T` | length, width, PCB thickness. **Measure the width first**: published figures for these boards range from 25.4 to 28 mm, and the clips leave only 0.3 mm a side | 69.0, 25.5, 1.6 |
 | `ESP_TOP_POP` | tallest top-side part (module shield, USB-C, buttons) | 3.4 |
 | `ESP_HDR_LEN`, `ESP_HDR_OFF_X`, `ESP_HDR_SPACER` | header row length, its centre offset along the board, spacer height | 55.88, 0, 2.5 |
 | `ESP_USB_PROJ`, `ESP_USB_HALF_SPAN` | USB-C overhang past the PCB end; half the span across the connector(s) | 1.5, 11.0 |
 | `ESP_BARE_CORNER` | bare square at the antenna-end corners (top side) and beyond the header ends (back side) | 3.0 |
+
+## Mini breadboard (SYB-170)
+| Key | Measure | Nominal |
+|---|---|---|
+| `BB_L`, `BB_W`, `BB_T` | length (17 columns), width, thickness **including** the adhesive tape | 47.0, 35.0, 8.5 |
+| `JUMPER_MALE_L` | how far a male jumper housing stands out of the breadboard face | 14.0 |
 
 ## Wiring and cables
 | Key | Measure | Nominal |
@@ -46,7 +52,7 @@ Use digital calipers, measure twice, record the photo file name next to each num
 ## Power parts and hardware
 | Key | Measure | Nominal |
 |---|---|---|
-| `BAT_L`, `BAT_W`, `BAT_T` | battery pack | 69, 37, 18 |
+| `BAT_L`, `BAT_W`, `BAT_T` | battery pack | 69, 37, 18.5 (Adafruit lists 18; measure the thickest point over the wrap) |
 | `CHG_L`, `CHG_W`, `CHG_H`, `CHG_USB_OFF_Y`, `CHG_BARE_CORNER` | charger PCB along/across the USB axis, tallest part, USB-C offset, bare front corners | 21, 26, 11, −6, 3 |
 | `BTN_HOLE_D`, `BTN_BODY_D`, `BTN_DEPTH` | panel hole, widest body/nut, depth incl. terminals + solder | 12.5, 15, 22 |
 | `M2_HEAD_D` | screw head diameter (≤ ~4) | 3.8 |

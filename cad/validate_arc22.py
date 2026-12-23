@@ -8,14 +8,14 @@ VERIFY measurement is a guess until you measure your parts (docs/MEASUREMENTS.md
 and print the fit samples (docs/BUILD_GUIDE.md, stages 0-2).
 
 Checks
-  1. envelope, bed fit on a Bambu Lab P1S, one solid per shell
+  1. envelope, bed fit on a Bambu Lab P1S, one solid per shell, skin thickness
   2. hard parts (PCB, glass, lens, parts, headers, PLUGGED Dupont housings) vs shells
   3. reserved fields (wire exit + bend + strain relief, open backs, USB plug) vs shells
   4. INSERTION path: each module's hard parts swept along +Y (lay-in) vs its shell
   5. CLOSING swept volume: everything installed swept along -Y vs the RIGHT shell
   6. cable routes lie inside the cavity and miss every hard part
-  7. hand loop never exposes the cavity; screws never clamp a module
-  8. WHITE + BLUE regions exactly rebuild each shell (aligned, no overlap)
+  7. the finger opening never exposes the cavity; screws never clamp a module
+  8. the colour regions (WHITE + BLUE, or four with COLOURS = 4) exactly rebuild each shell (aligned, no overlap)
 Writes docs/validation/cad_checks.json and docs/validation/cad_checks.md
 """
 from __future__ import annotations
@@ -78,6 +78,25 @@ def sweep_check(moving, target, dy, step=STEP):
     return path_check(moving, target, [(0, dy, 0), (0, 0, 0)], step)
 
 
+def skin_thickness(outer, cav, spacing=0.5):
+    """Sampled minimum distance from the cavity surface to the outer skin (before decorative
+    relief). Dense surface samples + a KD-tree; reads high by at most ~spacing/2."""
+    import numpy as np
+    import trimesh
+    from scipy.spatial import cKDTree
+
+    def tm(s):
+        v, f = s.tessellate(0.05, 0.1)
+        return trimesh.Trimesh(np.array([(q.x, q.y, q.z) for q in v]), np.array(f).reshape(-1, 3))
+    o, c = tm(outer), tm(cav)
+    po, _ = trimesh.sample.sample_surface_even(o, int(o.area / spacing ** 2), seed=1)
+    pc, _ = trimesh.sample.sample_surface_even(c, int(c.area / spacing ** 2), seed=2)
+    pc = np.vstack([pc, c.vertices])
+    d, _ = cKDTree(np.vstack([po, o.vertices])).query(pc)
+    k = int(np.argmin(d))
+    return float(d[k]), tuple(round(float(x), 1) for x in pc[k])
+
+
 def mindist(a, b) -> float:
     d = BRepExtrema_DistShapeShape(a.wrapped, b.wrapped)
     d.Perform()
@@ -102,17 +121,25 @@ def main() -> int:
     size = (bb.xlen, bb.ylen, bb.zlen)
     rec("envelope", "bounds X×Y×Z (front-back × width × height)",
         all(s <= t + 0.6 for s, t in zip(size, (p.BODY_X, p.BODY_Y + p.LIP_H, p.BODY_Z))),
-        f"{size[0]:.1f} × {size[1]:.1f} × {size[2]:.1f} mm", "ARC22 target ~218 × 118 × 218")
+        f"{size[0]:.1f} × {size[1]:.1f} × {size[2]:.1f} mm", "Mk IV target ~238 × 102 × 238")
     for n, s in shells.items():
         b = s.BoundingBox()
         foot = max(b.xlen, b.zlen)
         h = b.ylen
         rec("envelope", f"{n} one solid, valid", len(s.Solids()) == 1 and s.isValid(),
             f"{len(s.Solids())} solid(s)")
-        rec("printer", f"{n} on P1S bed (exterior down)",
+        rec("printer", f"{n} on P1S bed (seam face down)",
             foot <= p.BED - 2 * p.BED_MARGIN and h <= p.BED,
             f"footprint {b.xlen:.1f} × {b.zlen:.1f}, height {h:.1f} mm",
             f"bed {p.BED:.0f}³ minus {p.BED_MARGIN:.0f} mm margin for brim/purge/exclusions")
+
+    logs = man.get("fillet_log", [])
+    rec("envelope", "every side fillet made at full radius (skin and cavity)", not logs,
+        "; ".join(logs) if logs else "all made", "a sharp cavity edge under a rounded skin thins the wall")
+    t, where = skin_thickness(load("_outer"), load("_cavity"))
+    rec("envelope", "minimum skin thickness (sampled every 0.5 mm)", t >= p.WALL - 0.3,
+        f"{t:.2f} mm at {where}", f"design wall {p.WALL} mm; tessellated curved faces read a little low; "
+        "raised relief only adds to the wall")
 
     # 2 / 3 --------------------------------------------------------------
     hard, fields = {}, {}
@@ -146,9 +173,10 @@ def main() -> int:
     for mod, parts in hard.items():
         H = G.fuse(list(parts.values()))
         path = man["modules"][mod]["insert_path"]
-        v, where = path_check(H, L_noclip, path)
+        into = man["modules"][mod].get("insert_shell", "LEFT")
+        v, where = path_check(H, L_noclip if into == "LEFT" else R, path)
         desc = " → ".join(f"({a:+.0f},{b:+.0f},{c:+.0f})" for a, b, c in path)
-        note = f"path {desc} mm into the LEFT shell (plugs fitted), checked every 1 mm"
+        note = f"path {desc} mm into the {into} shell (plugs fitted), checked every 1 mm"
         if mod == "esp32":
             snap, _ = path_check(H, clips, path)
             note += f"; snap clips engage up to {snap:.1f} mm³ (intended, hook {p.CLIP_HOOK} mm)"
@@ -156,19 +184,25 @@ def main() -> int:
         rec("insertion path (swept)", mod, v <= TOL, val, note)
 
     # 5 closing ----------------------------------------------------------
-    installed = []
+    # modules mounted in the RIGHT shell (speaker, amp) close WITH it; wires that cross the seam
+    # (G.HINGE_ROUTES) fold like a book hinge and are left out of the sweep
+    installed, riding = [], []
     for mod in hard:
-        installed += list(hard[mod].values()) + list(fields.get(mod, {}).values())
+        parts = list(hard[mod].values()) + list(fields.get(mod, {}).values())
+        (riding if man["modules"][mod].get("insert_shell", "LEFT") == "RIGHT" else installed).extend(parts)
     for k in man["routes"]:
-        installed.append(load(f"route_{k}"))
+        if k not in G.HINGE_ROUTES:
+            installed.append(load(f"route_{k}"))
     I = G.fuse(installed)
     R_body = R.cut(G.halfspace_y(-1, p.LIP_H + p.LIP_CLEAR + 0.01))  # groove zone meets the lip
+    for s_ in riding:
+        R_body = R_body.fuse(s_)
     v, where = path_check(R_body, I, [(0, SWEEP, 0), (0, 0, 0)])
     rec("closing swept volume", "RIGHT shell descending onto fully wired LEFT half", v <= TOL,
         f"{v:.2f} mm³" + (f" at {where[1]:.0f} mm above seat" if where else ""),
         "includes plugged housings, wire fields and cable routes; checked every 1 mm")
-    v = G.inter_vol(I, R)
-    rec("closing swept volume", "RIGHT shell at final position vs installed stack", v <= TOL,
+    v = G.inter_vol(I, R) + (G.inter_vol(I, G.fuse(riding)) if riding else 0.0)
+    rec("closing swept volume", "RIGHT shell (with its speaker + amp) at final position vs installed stack", v <= TOL,
         f"{v:.2f} mm³", "halves meet with no module pressure → close by hand before screws")
 
     # 6 routes -----------------------------------------------------------
@@ -183,11 +217,12 @@ def main() -> int:
 
     # 7 loop / screws ----------------------------------------------------
     cav = load("_cavity")
-    loop_space = G.loop_cut_profile(p, 0).extrude(G.BIG / 2, both=True).val().intersect(
-        G.box(-G.BIG, G.BIG, -G.BIG, G.BIG, p.LOOP_Z0, G.BIG))
+    loop_space = G.finger_opening_2d(p)
     v = G.inter_vol(loop_space, cav)
-    rec("hand loop", "loop opening never reaches the electronics cavity", v <= TOL, f"{v:.2f} mm³",
-        f"loop wall {p.WALL} mm all round")
+    rec("finger opening", "the opening of the loop never reaches the electronics cavity", v <= TOL,
+        f"{v:.2f} mm³", f"wall {p.WALL} mm all round")
+    v = G.inter_vol(loop_space, shells["LEFT"].fuse(shells["RIGHT"]))
+    rec("finger opening", "the opening is clear for the hand (no plastic)", v <= TOL, f"{v:.2f} mm³")
     for s in man["screws"]:
         col = G.cyl_y(s["x"], s["z"], p.BOSS_D / 2, -G.BIG / 2, G.BIG / 2)
         d = min(mindist(col, h) for h in [H_all])
@@ -198,14 +233,49 @@ def main() -> int:
             f"well {s['well_depth']} mm deep")
 
     # 8 material regions ------------------------------------------------
+    rec("colour regions", f"filaments needed = COLOURS setting ({int(p.COLOURS)}), at most 4 (one AMS)",
+        len(man["regions"]) == int(p.COLOURS) and len(man["regions"]) <= 4,
+        f"{len(man['regions'])}: " + ", ".join(r.lower() for r in man["regions"]),
+        "white body + ocean blue" if len(man["regions"]) == 2 else "white body, ocean-blue panels, cyan glow, graphite details")
     for n in ("LEFT", "RIGHT"):
-        w, b = load(f"{n}_WHITE"), load(f"{n}_BLUE")
-        vs, vw, vb = G.vol(shells[n]), G.vol(w), G.vol(b)
-        ov = G.inter_vol(w, b)
-        err = abs(vw + vb - vs) / vs * 100
-        rec("two-colour regions", f"{n}: WHITE + BLUE = shell, no overlap", err < 0.2 and ov <= TOL,
-            f"white {vw/1000:.1f} cm³, blue {vb/1000:.1f} cm³, Δ {err:.3f} %, overlap {ov:.2f} mm³",
+        regs = {r: load(f"{n}_{r}") for r in man["regions"]}
+        vs = G.vol(shells[n])
+        vols = {r: G.vol(v_) for r, v_ in regs.items()}
+        names = list(regs)
+        ov = sum(G.inter_vol(regs[a_], regs[b_]) for i, a_ in enumerate(names) for b_ in names[i + 1:])
+        err = abs(sum(vols.values()) - vs) / vs * 100
+        rec("colour regions", f"{n}: {' + '.join(names)} = shell, no overlap", err < 0.2 and ov <= TOL,
+            ", ".join(f"{r.lower()} {vols[r]/1000:.1f} cm³" for r in names) + f", Δ {err:.3f} %, overlap {ov:.2f} mm³",
             "same assembly coordinates → identical per-shell print transform")
+
+    # 9 fit play ---------------------------------------------------------
+    import fit_play as FP
+    fp = FP.measure(p)
+    FP.write(fp, p)
+    for mod, r in fp.items():
+        for dn, row in r["dirs"].items():
+            if row["verdict"] == "INFO":
+                continue  # held by tape or a panel nut, not by plastic: listed in fit_play.md only
+            band = {"foam": FP.FOAM_BAND, "clip": FP.CLIP_BAND}.get(row["fit"], FP.EDGE_BAND)
+            pl = "none within %.0f mm" % FP.MAX_PLAY if row["play"] is None else f"{row['play']:.2f} mm to plastic"
+            if row["fit"] == "foam" and row["graded"] is not None:
+                pl += f", {row['graded']:+.2f} mm after {p.FOAM_T} mm foam"
+            rec("module fit play (snug, not tight)", f"{mod} {dn} ({row['fit']})", row["verdict"] == "SNUG", pl,
+                f"band {band[0]:+.2f} to {band[1]:+.2f} mm" + ("" if row["fit"] != "foam" else " after foam"))
+
+    # 10 tolerance simulation ---------------------------------------------
+    sys.path.insert(0, str(HERE.parent / "tools"))
+    import tolerance_mc as TM
+    tm = TM.run()
+    for mod, axes in tm.items():
+        if not axes:
+            continue
+        worst_fail = max(a["wont_fit"] for a in axes.values())
+        worst_snug = min(a["snug"] for a in axes.values())
+        rec("tolerance simulation (print + board spread)", f"{mod}: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+            bool(worst_fail <= 1.0 and worst_snug >= 90.0),
+            f"worst axis: won't fit {worst_fail:.1f} %, snug {worst_snug:.1f} % ({TM.N:,} builds per axis)",
+            "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md")
 
     OUT.mkdir(exist_ok=True)
     fails = [r for r in rows if r["result"] == "FAIL"]

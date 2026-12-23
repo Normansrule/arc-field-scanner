@@ -1,7 +1,7 @@
 # GitHub Pages (Jekyll) — the site is built from this /docs folder on main.
-title: ARC-22 FitFirst
-description: Subnautica-style handheld scanner — two-shell print, local ESP32-S3 object detection, step-by-step build
-theme: jekyll-theme-cayman
+title: ARC Field Scanner
+description: Build guide for the ARC Field Scanner, an open-source 3D-printed handheld scanner: print files, BOM, wiring, ESP32-S3 firmware with on-device object detection.
+# layout: _layouts/default.html + site.css (no theme)
 plugins:
   - jekyll-relative-links
   - jekyll-optional-front-matter
@@ -11,3 +11,9 @@ relative_links:
   collections: false
 exclude:
   - validation/*.json
+  - "*.js.map"
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if page.title %}{{ page.title }} — {% endif %}ARC Field Scanner</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<meta name="theme-color" content="#03182c">
+<link rel="icon" href="{{ '/app/icons/icon-192.png' | relative_url }}" type="image/png">
+<link rel="stylesheet" href="{{ '/site.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="ARC Field Scanner home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2B2F33"/><path d="M16 6.5A9.5 9.5 0 0 0 16 25.5" fill="none" stroke="#F2F4F5" stroke-width="4.6"/><path d="M16 9.6A6.4 6.4 0 0 0 16 22.4" fill="none" stroke="#3FD0FF" stroke-width="1.1" stroke-linecap="round"/><rect x="14" y="3.6" width="15" height="8.4" rx="3.5" fill="#F2F4F5"/><rect x="18" y="5.2" width="9.5" height="5.2" rx="2" fill="#0B3D91"/><rect x="22" y="12" width="4.5" height="11.4" rx="1.2" fill="#0B3D91"/><rect x="14" y="23.2" width="13.5" height="4.6" rx="2.3" fill="#F2F4F5"/></svg>
+    ARC Field Scanner
+  </a>
+  <nav aria-label="Site"><a href="{{ '/demo/' | relative_url }}">Demo</a><a href="{{ '/viewer/' | relative_url }}">3D model</a><a class="opt" href="{{ '/app/' | relative_url }}">Studio app</a></nav>
+</header>
+<div class="doc-head"><div class="t">{{ page.title | default: site.title }}</div></div>
+{% assign nav = "BUILD_GUIDE,MEASUREMENTS,BOM,WIRING,CONNECTIONS,PRINTING,CAD,FIRMWARE,APP,SAFETY,REQUIREMENTS,VALIDATION,DEVELOP,PUBLISH,SECURITY,GLOSSARY,CREDITS" | split: "," %}
+<div class="doc">
+  <nav class="doc-nav" aria-label="Documentation">
+    <ul>
+    {% for n in nav %}{% capture u %}/{{ n }}.html{% endcapture %}
+      <li><a href="{{ u | relative_url }}"{% if page.url == u %} aria-current="page"{% endif %}>{{ n | replace: "_", " " | capitalize }}</a></li>
+    {% endfor %}
+    </ul>
+  </nav>
+  <main id="main" class="prose">
+{{ content }}
+  </main>
+</div>
+<footer class="site-foot"><div class="wrap"><span>ARC Field Scanner is a fan-inspired original design, not affiliated with Subnautica or its makers.</span><span><a href="{{ '/' | relative_url }}">Home</a> · <a href="{{ '/VALIDATION.html' | relative_url }}">What is checked</a></span></div></footer>
+</body>
+</html>

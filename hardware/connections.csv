@@ -1,41 +1,61 @@
 wire,group,from,from_pin,to,to_pin,signal,colour,awg,length_mm,note
-1,camera,ESP32,GPIO15,PU3,IN,CAM_CS,VT,26,60,camera chip select
-2,camera,PU3,OUT,CAM,CS,CAM_CS,VT,26,200,
-3,camera,PU3,3V3,B3V3,PU3,3V3,OG,26,60,10 kOhm pull-up leg
-4,camera,ESP32,GPIO17,CAM,MOSI,CAM_MOSI,BU,26,220,
-5,camera,ESP32,GPIO16,CAM,MISO,CAM_MISO,GN,26,220,
-6,camera,ESP32,GPIO18,CAM,SCK,CAM_SCLK,YE,26,220,
-7,camera,ESP32,GPIO4,CAM,SDA,CAM_SDA,BN,26,220,I2C data; add 4.7 kOhm to 3V3 only if the camera has none
-8,camera,ESP32,GPIO5,CAM,SCL,CAM_SCL,WH,26,220,I2C clock
-9,camera,B3V3,CAM,CAM,VCC,3V3,OG,24,220,or 5 V from B5V.SPARE if your camera has its own regulator (WIRING.md)
-10,camera,BGND,CAM,CAM,GND,GND,BK,24,220,
-11,display,ESP32,GPIO10,PU1,IN,TFT_CS,VT,26,60,display chip select
-12,display,PU1,OUT,TFT,CS,TFT_CS,VT,26,180,
-13,display,PU1,3V3,B3V3,PU1,3V3,OG,26,60,10 kOhm pull-up leg
-14,display,ESP32,GPIO9,PU2,IN,TOUCH_CS,GY,26,60,touch chip select
-15,display,PU2,OUT,TFT,T_CS,TOUCH_CS,GY,26,180,
-16,display,PU2,3V3,B3V3,PU2,3V3,OG,26,60,10 kOhm pull-up leg
-17,display,ESP32,GPIO7,TFT,RESET,TFT_RST,WH,26,200,
-18,display,ESP32,GPIO8,TFT,DC/RS,TFT_DC,PK,26,200,
-19,display,ESP32,GPIO11,YMOSI,IN,MOSI,BU,26,80,shared by display and touch
-20,display,YMOSI,A,TFT,SDI(MOSI),MOSI,BU,26,150,
-21,display,YMOSI,B,TFT,T_DIN,MOSI,BU,26,150,
-22,display,ESP32,GPIO12,YSCK,IN,SCK,YE,26,80,shared by display and touch
-23,display,YSCK,A,TFT,SCK,SCK,YE,26,150,
-24,display,YSCK,B,TFT,T_CLK,SCK,YE,26,150,
-25,display,ESP32,GPIO13,TFT,T_DO,TOUCH_MISO,GN,26,200,the only device driving GPIO13
-26,display,ESP32,GPIO14,TFT,T_IRQ,TOUCH_IRQ,LB,26,200,
-27,display,ESP32,GPIO6,TFT,LED,TFT_BL,TQ,26,200,OPTIONAL: only on a display with a backlight driver
-28,display,B5V,TFT,TFT,VCC,5V,RD,24,200,verify your display accepts 5 V (else use 3V3)
-29,display,BGND,TFT,TFT,GND,GND,BK,24,200,
-30,esp32,ESP32,3V3,B3V3,ESP32,3V3,OG,24,80,ESP32 regulator output; never feed 3V3 from elsewhere
-31,esp32,ESP32,5V,B5V,ESP32,5V,RD,22,80,
-32,esp32,ESP32,GND,BGND,ESP32,GND,BK,22,80,
-33,power,BAT,+,CHG,BAT+,VBAT,RD,factory,0,factory battery lead into the charger JST
-34,power,BAT,-,CHG,BAT-,GND,BK,factory,0,
-35,power,CHG,5V+,RUN,5V,5V,RD,22,120,
-36,power,CHG,5V-,RUN,GND,GND,BK,22,120,
-37,power,RUN,5V,B5V,RUN,5V,RD,22,150,
-38,power,RUN,GND,BGND,RUN,GND,BK,22,150,
-39,power,CHG,EN,BTN,A,EN,WH,24,120,charger enable (not ESP32 EN)
-40,power,BTN,B,CHG,GND,GND,BK,24,120,
+1,camera,ESP32,GPIO15,BB7T,a7,CAM_CS,VT,26,100,female-male jumper into the breadboard
+2,camera,BB7T,b7,CAM,CS,CAM_CS,VT,26,250,male-female jumper
+3,camera,ESP32,GPIO17,CAM,MOSI,CAM_MOSI,BU,26,200,female-female jumper (point to point)
+4,camera,ESP32,GPIO16,CAM,MISO,CAM_MISO,GN,26,200,female-female
+5,camera,ESP32,GPIO18,CAM,SCK,CAM_SCLK,YE,26,200,female-female
+6,camera,ESP32,GPIO4,BB3B,f3,CAM_SDA,BN,26,100,female-male
+7,camera,BB3B,g3,CAM,SDA,CAM_SDA,BN,26,250,male-female
+8,camera,ESP32,GPIO5,BB5B,f5,CAM_SCL,WH,26,100,female-male
+9,camera,BB5B,g5,CAM,SCL,CAM_SCL,WH,26,250,male-female
+10,camera,BB1B,g1,CAM,VCC,3V3,OG,26,250,male-female; or 5 V from B5V.SPARE if your camera has its own regulator (WIRING.md)
+11,camera,BGND,CAM,CAM,GND,GND,BK,24,250,soldered splice lead with a Dupont female end
+12,display,ESP32,GPIO10,BB3T,a3,TFT_CS,VT,26,100,female-male
+13,display,BB3T,b3,TFT,CS,TFT_CS,VT,26,150,male-female
+14,display,ESP32,GPIO9,BB5T,a5,TOUCH_CS,GY,26,100,female-male
+15,display,BB5T,b5,TFT,T_CS,TOUCH_CS,GY,26,150,male-female
+16,display,ESP32,GPIO11,BB9T,a9,MOSI,BU,26,100,female-male; shared by display and touch
+17,display,BB9T,b9,TFT,SDI(MOSI),MOSI,BU,26,150,male-female
+18,display,BB9T,c9,TFT,T_DIN,MOSI,BU,26,150,male-female
+19,display,ESP32,GPIO12,BB11T,a11,SCK,YE,26,100,female-male; shared by display and touch
+20,display,BB11T,b11,TFT,SCK,SCK,YE,26,150,male-female
+21,display,BB11T,c11,TFT,T_CLK,SCK,YE,26,150,male-female
+22,display,ESP32,GPIO7,TFT,RESET,TFT_RST,WH,26,200,female-female
+23,display,ESP32,GPIO8,TFT,DC/RS,TFT_DC,PK,26,200,female-female
+24,display,ESP32,GPIO13,TFT,T_DO,TOUCH_MISO,GN,26,200,female-female; the only device driving GPIO13
+25,display,ESP32,GPIO14,TFT,T_IRQ,TOUCH_IRQ,LB,26,200,female-female
+26,display,ESP32,GPIO6,TFT,LED,TFT_BL,TQ,26,200,default after the Stage 0 backlight test: 100 kOhm pull-down; PNP fallback for a driverless display (WIRING.md)
+27,display,B5V,TFT,TFT,VCC,5V,RD,24,200,verify your display accepts 5 V (else use 3V3)
+28,display,BGND,TFT,TFT,GND,GND,BK,24,200,
+29,breadboard,ESP32,3V3,BB1T,a1,3V3,OG,26,100,female-male; ESP32 regulator output is the ONLY 3V3 source
+30,breadboard,BB1T,e1,BB1B,f1,3V3,OG,26,10,short male-male link across the centre channel
+31,breadboard,R1,1,BB1T,d1,3V3,SN,leg,0,resistor leg (bend to length, keep flat)
+32,breadboard,R1,2,BB3T,e3,TFT_CS,SN,leg,0,resistor leg
+33,breadboard,R2,1,BB1T,c1,3V3,SN,leg,0,resistor leg
+34,breadboard,R2,2,BB5T,e5,TOUCH_CS,SN,leg,0,resistor leg
+35,breadboard,R3,1,BB1T,b1,3V3,SN,leg,0,resistor leg
+36,breadboard,R3,2,BB7T,e7,CAM_CS,SN,leg,0,resistor leg
+37,breadboard,R4,1,BB1B,i1,3V3,SN,leg,0,OPTIONAL resistor leg (only if the camera has no I2C pull-ups)
+38,breadboard,R4,2,BB3B,j3,CAM_SDA,SN,leg,0,OPTIONAL resistor leg
+39,breadboard,R5,1,BB1B,h1,3V3,SN,leg,0,OPTIONAL resistor leg
+40,breadboard,R5,2,BB5B,j5,CAM_SCL,SN,leg,0,OPTIONAL resistor leg
+41,breadboard,BGND,BB,BB17T,a17,GND,BK,24,150,GND reference for your own low-current experiments only
+42,esp32,ESP32,5V,B5V,ESP32,5V,RD,22,80,
+43,esp32,ESP32,GND,BGND,ESP32,GND,BK,22,80,
+44,power,BAT,+,CHG,BAT+,VBAT,RD,factory,0,factory lead + 300 mm JST-PH extension (P6): down the handle along the bottom bar and up the arc to the charger
+45,power,BAT,-,CHG,BAT-,GND,BK,factory,0,same JST-PH plug and extension as wire 44
+46,power,CHG,5V+,RUN,5V,5V,RD,22,200,charger at the back of the arc up the arc to the RUN pigtail at the head floor
+47,power,CHG,5V-,RUN,GND,GND,BK,22,200,runs beside wire 46 along the 5 V / GND trunk
+48,power,RUN,5V,B5V,RUN,5V,RD,22,150,
+49,power,RUN,GND,BGND,RUN,GND,BK,22,150,
+50,power,CHG,EN,BTN,A,EN,WH,24,180,charger enable (not ESP32 EN): button NC contact so pushed in = ON; from the button down the back of the arc to the charger
+51,power,BTN,B,CHG,GND,GND,BK,24,180,runs beside wire 50 down the arc
+52,audio,ESP32J3,GPIO40,AMP,BCLK,I2S_BCLK,YE,26,300,female-female jumper (point to point; crosses the seam: wire before closing)
+53,audio,ESP32J3,GPIO41,AMP,LRC,I2S_LRC,GN,26,300,female-female
+54,audio,ESP32J3,GPIO42,AMP,DIN,I2S_DIN,BU,26,300,female-female
+55,audio,B5V,AMP,AMP,Vin,5V,RD,24,300,soldered splice lead with a Dupont female end (never via the breadboard)
+56,audio,BGND,AMP,AMP,GND,GND,BK,24,300,soldered splice lead with a Dupont female end
+57,audio,AMP,OUT+,SPK,+,SPK+,RD,factory,0,speaker lead into the screw terminal
+58,audio,AMP,OUT-,SPK,-,SPK-,BK,factory,0,speaker lead into the screw terminal
+59,scan,ESP32J3,GPIO1,SBTN,A,SCAN_BTN,WH,26,300,Dupont female onto J3; solder the other end to the button lug
+60,scan,SBTN,B,ESP32J3,GND,GND,BK,26,300,button return to J3 pin 1 GND (a switch return, not a module ground)

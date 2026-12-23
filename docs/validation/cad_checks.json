@@ -1,18 +1,18 @@
 {
   "summary": {
-    "total": 99,
-    "passed": 99,
+    "total": 221,
+    "passed": 221,
     "failed": 0,
-    "unverified_measurements": 57,
-    "seconds": 106.0
+    "unverified_measurements": 74,
+    "seconds": 575.4
   },
   "checks": [
     {
       "group": "envelope",
       "item": "bounds X\u00d7Y\u00d7Z (front-back \u00d7 width \u00d7 height)",
       "result": "PASS",
-      "value": "218.0 \u00d7 118.0 \u00d7 218.0 mm",
-      "note": "ARC22 target ~218 \u00d7 118 \u00d7 218"
+      "value": "238.0 \u00d7 102.0 \u00d7 237.6 mm",
+      "note": "Mk IV target ~238 \u00d7 102 \u00d7 238"
     },
     {
       "group": "envelope",
@@ -23,10 +23,10 @@
     },
     {
       "group": "printer",
-      "item": "LEFT on P1S bed (exterior down)",
+      "item": "LEFT on P1S bed (seam face down)",
       "result": "PASS",
-      "value": "footprint 218.0 \u00d7 218.0, height 60.6 mm",
-      "note": "bed 256\u00b3 minus 10 mm margin for brim/purge/exclusions"
+      "value": "footprint 238.0 \u00d7 237.6, height 51.0 mm",
+      "note": "bed 256\u00b3 minus 8 mm margin for brim/purge/exclusions"
     },
     {
       "group": "envelope",
@@ -37,14 +37,70 @@
     },
     {
       "group": "printer",
-      "item": "RIGHT on P1S bed (exterior down)",
+      "item": "RIGHT on P1S bed (seam face down)",
       "result": "PASS",
-      "value": "footprint 218.0 \u00d7 218.0, height 59.0 mm",
-      "note": "bed 256\u00b3 minus 10 mm margin for brim/purge/exclusions"
+      "value": "footprint 238.0 \u00d7 237.6, height 52.6 mm",
+      "note": "bed 256\u00b3 minus 8 mm margin for brim/purge/exclusions"
+    },
+    {
+      "group": "envelope",
+      "item": "every side fillet made at full radius (skin and cavity)",
+      "result": "PASS",
+      "value": "all made",
+      "note": "a sharp cavity edge under a rounded skin thins the wall"
+    },
+    {
+      "group": "envelope",
+      "item": "minimum skin thickness (sampled every 0.5 mm)",
+      "result": "PASS",
+      "value": "1.92 mm at (71.9, -30.7, 10.8)",
+      "note": "design wall 2.0 mm; tessellated curved faces read a little low; raised relief only adds to the wall"
+    },
+    {
+      "group": "hard parts vs shells",
+      "item": "amp.jumpers",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": ""
+    },
+    {
+      "group": "hard parts vs shells",
+      "item": "amp.parts",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": ""
+    },
+    {
+      "group": "hard parts vs shells",
+      "item": "amp.pcb",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": ""
+    },
+    {
+      "group": "hard parts vs shells",
+      "item": "amp.terminal",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": ""
     },
     {
       "group": "hard parts vs shells",
       "item": "battery.pack",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": ""
+    },
+    {
+      "group": "hard parts vs shells",
+      "item": "breadboard.board",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": ""
+    },
+    {
+      "group": "hard parts vs shells",
+      "item": "breadboard.jumpers",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
       "note": ""
@@ -225,8 +281,57 @@
       "note": ""
     },
     {
+      "group": "hard parts vs shells",
+      "item": "scan_button.bezel",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": ""
+    },
+    {
+      "group": "hard parts vs shells",
+      "item": "scan_button.body",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": ""
+    },
+    {
+      "group": "hard parts vs shells",
+      "item": "scan_button.cap",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": ""
+    },
+    {
+      "group": "hard parts vs shells",
+      "item": "speaker.cone",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": ""
+    },
+    {
+      "group": "reserved fields vs shells",
+      "item": "amp.jumper_bend",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "wire/air space stays free of plastic"
+    },
+    {
+      "group": "reserved fields vs shells",
+      "item": "amp.speaker_leads",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "wire/air space stays free of plastic"
+    },
+    {
       "group": "reserved fields vs shells",
       "item": "battery.leads",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "wire/air space stays free of plastic"
+    },
+    {
+      "group": "reserved fields vs shells",
+      "item": "breadboard.jumper_bend",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
       "note": "wire/air space stays free of plastic"
@@ -268,35 +373,14 @@
     },
     {
       "group": "reserved fields vs shells",
-      "item": "camera.wires_down",
-      "result": "PASS",
-      "value": "0.00 mm\u00b3",
-      "note": "wire/air space stays free of plastic"
-    },
-    {
-      "group": "reserved fields vs shells",
-      "item": "charger.plug_metal_air",
-      "result": "PASS",
-      "value": "0.00 mm\u00b3",
-      "note": "wire/air space stays free of plastic"
-    },
-    {
-      "group": "reserved fields vs shells",
       "item": "charger.plug_overmold_air",
       "result": "PASS",
-      "value": "0.00 mm\u00b3",
+      "value": "0.01 mm\u00b3",
       "note": "wire/air space stays free of plastic"
     },
     {
       "group": "reserved fields vs shells",
       "item": "charger.wires",
-      "result": "PASS",
-      "value": "0.00 mm\u00b3",
-      "note": "wire/air space stays free of plastic"
-    },
-    {
-      "group": "reserved fields vs shells",
-      "item": "display.far_pins",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
       "note": "wire/air space stays free of plastic"
@@ -331,13 +415,6 @@
     },
     {
       "group": "reserved fields vs shells",
-      "item": "esp32.prog_exit",
-      "result": "PASS",
-      "value": "0.00 mm\u00b3",
-      "note": "wire/air space stays free of plastic"
-    },
-    {
-      "group": "reserved fields vs shells",
       "item": "esp32.prog_usb",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
@@ -363,6 +440,97 @@
       "result": "PASS",
       "value": "0.00 mm\u00b3",
       "note": "wire/air space stays free of plastic"
+    },
+    {
+      "group": "reserved fields vs shells",
+      "item": "scan_button.leads",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "wire/air space stays free of plastic"
+    },
+    {
+      "group": "reserved fields vs shells",
+      "item": "scan_button.nut_turn",
+      "result": "PASS",
+      "value": "0.01 mm\u00b3",
+      "note": "wire/air space stays free of plastic"
+    },
+    {
+      "group": "reserved fields vs shells",
+      "item": "speaker.leads",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "wire/air space stays free of plastic"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "amp \u2194 battery",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "amp \u2194 breadboard",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "amp \u2194 button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "amp \u2194 camera",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "amp \u2194 charger",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "amp \u2194 display",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "amp \u2194 esp32",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "amp \u2194 scan_button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "amp \u2194 speaker",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "battery \u2194 breadboard",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
     },
     {
       "group": "module-to-module room",
@@ -401,6 +569,69 @@
     },
     {
       "group": "module-to-module room",
+      "item": "battery \u2194 scan_button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "battery \u2194 speaker",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "breadboard \u2194 button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "breadboard \u2194 camera",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "breadboard \u2194 charger",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "breadboard \u2194 display",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "breadboard \u2194 esp32",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "breadboard \u2194 scan_button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "breadboard \u2194 speaker",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
       "item": "button \u2194 camera",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
@@ -429,6 +660,20 @@
     },
     {
       "group": "module-to-module room",
+      "item": "button \u2194 scan_button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "button \u2194 speaker",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
       "item": "camera \u2194 charger",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
@@ -450,6 +695,20 @@
     },
     {
       "group": "module-to-module room",
+      "item": "camera \u2194 scan_button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "camera \u2194 speaker",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
       "item": "charger \u2194 display",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
@@ -464,10 +723,66 @@
     },
     {
       "group": "module-to-module room",
+      "item": "charger \u2194 scan_button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "charger \u2194 speaker",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
       "item": "display \u2194 esp32",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
       "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "display \u2194 scan_button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "display \u2194 speaker",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "esp32 \u2194 scan_button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "esp32 \u2194 speaker",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "module-to-module room",
+      "item": "scan_button \u2194 speaker",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "hard parts never sit in another module's wire field"
+    },
+    {
+      "group": "insertion path (swept)",
+      "item": "amp",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "path (+0,-60,+0) \u2192 (+0,+0,+0) mm into the RIGHT shell (plugs fitted), checked every 1 mm"
     },
     {
       "group": "insertion path (swept)",
@@ -478,10 +793,17 @@
     },
     {
       "group": "insertion path (swept)",
+      "item": "breadboard",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "path (+0,+80,+0) \u2192 (+0,+0,+0) mm into the LEFT shell (plugs fitted), checked every 1 mm"
+    },
+    {
+      "group": "insertion path (swept)",
       "item": "button",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
-      "note": "path (+6,+80,+0) \u2192 (+6,+0,+0) \u2192 (+0,+0,+0) mm into the LEFT shell (plugs fitted), checked every 1 mm"
+      "note": "path (+0,+80,+0) \u2192 (+0,+0,+0) mm into the LEFT shell (plugs fitted), checked every 1 mm"
     },
     {
       "group": "insertion path (swept)",
@@ -512,71 +834,99 @@
       "note": "path (+0,+80,+0) \u2192 (+0,+0,+0) mm into the LEFT shell (plugs fitted), checked every 1 mm; snap clips engage up to 6.9 mm\u00b3 (intended, hook 0.8 mm)"
     },
     {
+      "group": "insertion path (swept)",
+      "item": "scan_button",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "path (+0,-40,+0) \u2192 (+0,+0,+0) mm into the LEFT shell (plugs fitted), checked every 1 mm"
+    },
+    {
+      "group": "insertion path (swept)",
+      "item": "speaker",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3",
+      "note": "path (+0,-60,+0) \u2192 (+0,+0,+0) mm into the RIGHT shell (plugs fitted), checked every 1 mm"
+    },
+    {
       "group": "closing swept volume",
       "item": "RIGHT shell descending onto fully wired LEFT half",
       "result": "PASS",
-      "value": "0.00 mm\u00b3",
+      "value": "0.07 mm\u00b3 at 1 mm above seat",
       "note": "includes plugged housings, wire fields and cable routes; checked every 1 mm"
     },
     {
       "group": "closing swept volume",
-      "item": "RIGHT shell at final position vs installed stack",
+      "item": "RIGHT shell (with its speaker + amp) at final position vs installed stack",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
       "note": "halves meet with no module pressure \u2192 close by hand before screws"
     },
     {
       "group": "cable routes",
-      "item": "camera_to_esp32 inside cavity",
+      "item": "camera_to_breadboard inside cavity",
       "result": "PASS",
       "value": "0.00 mm\u00b3 plastic",
       "note": ""
     },
     {
       "group": "cable routes",
-      "item": "camera_to_esp32 clear of hard parts",
+      "item": "camera_to_breadboard clear of hard parts",
       "result": "PASS",
       "value": "0.0 mm\u00b3",
       "note": "ends touch the header/plug zone by design (\u2264 50 mm\u00b3 allowed)"
     },
     {
       "group": "cable routes",
-      "item": "esp32_to_display inside cavity",
+      "item": "display_to_breadboard inside cavity",
       "result": "PASS",
       "value": "0.00 mm\u00b3 plastic",
       "note": ""
     },
     {
       "group": "cable routes",
-      "item": "esp32_to_display clear of hard parts",
+      "item": "display_to_breadboard clear of hard parts",
       "result": "PASS",
-      "value": "12.9 mm\u00b3",
+      "value": "0.0 mm\u00b3",
       "note": "ends touch the header/plug zone by design (\u2264 50 mm\u00b3 allowed)"
     },
     {
       "group": "cable routes",
-      "item": "power_trunk_to_charger inside cavity",
+      "item": "esp32_to_breadboard inside cavity",
       "result": "PASS",
       "value": "0.00 mm\u00b3 plastic",
       "note": ""
     },
     {
       "group": "cable routes",
-      "item": "power_trunk_to_charger clear of hard parts",
+      "item": "esp32_to_breadboard clear of hard parts",
       "result": "PASS",
-      "value": "0.5 mm\u00b3",
+      "value": "0.0 mm\u00b3",
       "note": "ends touch the header/plug zone by design (\u2264 50 mm\u00b3 allowed)"
     },
     {
       "group": "cable routes",
-      "item": "battery_to_charger inside cavity",
+      "item": "power_trunk inside cavity",
       "result": "PASS",
       "value": "0.00 mm\u00b3 plastic",
       "note": ""
     },
     {
       "group": "cable routes",
-      "item": "battery_to_charger clear of hard parts",
+      "item": "power_trunk clear of hard parts",
+      "result": "PASS",
+      "value": "0.0 mm\u00b3",
+      "note": "ends touch the header/plug zone by design (\u2264 50 mm\u00b3 allowed)"
+    },
+    {
+      "group": "cable routes",
+      "item": "battery_lead inside cavity",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3 plastic",
+      "note": ""
+    },
+    {
+      "group": "cable routes",
+      "item": "battery_lead clear of hard parts",
       "result": "PASS",
       "value": "0.0 mm\u00b3",
       "note": "ends touch the header/plug zone by design (\u2264 50 mm\u00b3 allowed)"
@@ -596,109 +946,613 @@
       "note": "ends touch the header/plug zone by design (\u2264 50 mm\u00b3 allowed)"
     },
     {
-      "group": "hand loop",
-      "item": "loop opening never reaches the electronics cavity",
+      "group": "cable routes",
+      "item": "scan_button_to_esp32 inside cavity",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3 plastic",
+      "note": ""
+    },
+    {
+      "group": "cable routes",
+      "item": "scan_button_to_esp32 clear of hard parts",
+      "result": "PASS",
+      "value": "0.0 mm\u00b3",
+      "note": "ends touch the header/plug zone by design (\u2264 50 mm\u00b3 allowed)"
+    },
+    {
+      "group": "cable routes",
+      "item": "amp_to_esp32 inside cavity",
+      "result": "PASS",
+      "value": "0.00 mm\u00b3 plastic",
+      "note": ""
+    },
+    {
+      "group": "cable routes",
+      "item": "amp_to_esp32 clear of hard parts",
+      "result": "PASS",
+      "value": "0.0 mm\u00b3",
+      "note": "ends touch the header/plug zone by design (\u2264 50 mm\u00b3 allowed)"
+    },
+    {
+      "group": "finger opening",
+      "item": "the opening of the loop never reaches the electronics cavity",
       "result": "PASS",
       "value": "0.00 mm\u00b3",
-      "note": "loop wall 2.8 mm all round"
+      "note": "wall 2.0 mm all round"
     },
     {
-      "group": "screws",
-      "item": "S1_rear_top boss clear of every module",
+      "group": "finger opening",
+      "item": "the opening is clear for the hand (no plastic)",
       "result": "PASS",
-      "value": "12.2 mm gap",
-      "note": "screws clamp shell to shell only \u2014 never a module"
-    },
-    {
-      "group": "screws",
-      "item": "S1_rear_top pilot stays blind (left skin \u2265 1.0 mm)",
-      "result": "PASS",
-      "value": "skin 45.42 mm, M2\u00d712, engagement 7 mm, well 49.42 mm deep",
+      "value": "0.00 mm\u00b3",
       "note": ""
     },
     {
       "group": "screws",
-      "item": "S2_top_mid boss clear of every module",
+      "item": "S1_arc_top boss clear of every module",
       "result": "PASS",
-      "value": "45.2 mm gap",
+      "value": "11.8 mm gap",
       "note": "screws clamp shell to shell only \u2014 never a module"
     },
     {
       "group": "screws",
-      "item": "S2_top_mid pilot stays blind (left skin \u2265 1.0 mm)",
+      "item": "S1_arc_top pilot stays blind (left skin \u2265 1.0 mm)",
       "result": "PASS",
-      "value": "skin 48.83 mm, M2\u00d712, engagement 7 mm, well 52.83 mm deep",
+      "value": "skin 39.49 mm, M2\u00d712, engagement 6 mm, well 45.49 mm deep",
       "note": ""
     },
     {
       "group": "screws",
-      "item": "S3_bow boss clear of every module",
+      "item": "S2_arc_back boss clear of every module",
       "result": "PASS",
-      "value": "12.6 mm gap",
+      "value": "11.5 mm gap",
       "note": "screws clamp shell to shell only \u2014 never a module"
     },
     {
       "group": "screws",
-      "item": "S3_bow pilot stays blind (left skin \u2265 1.0 mm)",
+      "item": "S2_arc_back pilot stays blind (left skin \u2265 1.0 mm)",
       "result": "PASS",
-      "value": "skin 49.84 mm, M2\u00d712, engagement 7 mm, well 53.84 mm deep",
+      "value": "skin 27.4 mm, M2\u00d712, engagement 6 mm, well 33.4 mm deep",
       "note": ""
     },
     {
       "group": "screws",
-      "item": "S4_front_low boss clear of every module",
+      "item": "S3_arc_low boss clear of every module",
       "result": "PASS",
-      "value": "9.0 mm gap",
+      "value": "55.7 mm gap",
       "note": "screws clamp shell to shell only \u2014 never a module"
     },
     {
       "group": "screws",
-      "item": "S4_front_low pilot stays blind (left skin \u2265 1.0 mm)",
+      "item": "S3_arc_low pilot stays blind (left skin \u2265 1.0 mm)",
       "result": "PASS",
-      "value": "skin 49.5 mm, M2\u00d712, engagement 7 mm, well 53.5 mm deep",
+      "value": "skin 27.4 mm, M2\u00d712, engagement 6 mm, well 33.4 mm deep",
       "note": ""
     },
     {
       "group": "screws",
-      "item": "S5_rear_low boss clear of every module",
+      "item": "S4_nose_top boss clear of every module",
       "result": "PASS",
-      "value": "22.5 mm gap",
+      "value": "15.5 mm gap",
       "note": "screws clamp shell to shell only \u2014 never a module"
     },
     {
       "group": "screws",
-      "item": "S5_rear_low pilot stays blind (left skin \u2265 1.0 mm)",
+      "item": "S4_nose_top pilot stays blind (left skin \u2265 1.0 mm)",
       "result": "PASS",
-      "value": "skin 47.05 mm, M2\u00d712, engagement 7 mm, well 51.05 mm deep",
+      "value": "skin 41.0 mm, M2\u00d712, engagement 6 mm, well 47.0 mm deep",
       "note": ""
     },
     {
       "group": "screws",
-      "item": "S6_grip boss clear of every module",
+      "item": "S5_nose_low boss clear of every module",
       "result": "PASS",
-      "value": "55.1 mm gap",
+      "value": "9.5 mm gap",
       "note": "screws clamp shell to shell only \u2014 never a module"
     },
     {
       "group": "screws",
-      "item": "S6_grip pilot stays blind (left skin \u2265 1.0 mm)",
+      "item": "S5_nose_low pilot stays blind (left skin \u2265 1.0 mm)",
       "result": "PASS",
-      "value": "skin 10.0 mm, M2\u00d712, engagement 7 mm, well 14.0 mm deep",
+      "value": "skin 38.53 mm, M2\u00d712, engagement 6 mm, well 44.53 mm deep",
       "note": ""
     },
     {
-      "group": "two-colour regions",
+      "group": "screws",
+      "item": "S6_floor_rear boss clear of every module",
+      "result": "PASS",
+      "value": "8.9 mm gap",
+      "note": "screws clamp shell to shell only \u2014 never a module"
+    },
+    {
+      "group": "screws",
+      "item": "S6_floor_rear pilot stays blind (left skin \u2265 1.0 mm)",
+      "result": "PASS",
+      "value": "skin 38.26 mm, M2\u00d712, engagement 6 mm, well 44.26 mm deep",
+      "note": ""
+    },
+    {
+      "group": "screws",
+      "item": "S7_loop_foot boss clear of every module",
+      "result": "PASS",
+      "value": "63.4 mm gap",
+      "note": "screws clamp shell to shell only \u2014 never a module"
+    },
+    {
+      "group": "screws",
+      "item": "S7_loop_foot pilot stays blind (left skin \u2265 1.0 mm)",
+      "result": "PASS",
+      "value": "skin 26.3 mm, M2\u00d712, engagement 6 mm, well 32.3 mm deep",
+      "note": ""
+    },
+    {
+      "group": "screws",
+      "item": "S8_floor_front boss clear of every module",
+      "result": "PASS",
+      "value": "17.7 mm gap",
+      "note": "screws clamp shell to shell only \u2014 never a module"
+    },
+    {
+      "group": "screws",
+      "item": "S8_floor_front pilot stays blind (left skin \u2265 1.0 mm)",
+      "result": "PASS",
+      "value": "skin 37.72 mm, M2\u00d712, engagement 6 mm, well 43.72 mm deep",
+      "note": ""
+    },
+    {
+      "group": "screws",
+      "item": "S9_handle_foot boss clear of every module",
+      "result": "PASS",
+      "value": "22.4 mm gap",
+      "note": "screws clamp shell to shell only \u2014 never a module"
+    },
+    {
+      "group": "screws",
+      "item": "S9_handle_foot pilot stays blind (left skin \u2265 1.0 mm)",
+      "result": "PASS",
+      "value": "skin 26.3 mm, M2\u00d712, engagement 6 mm, well 32.3 mm deep",
+      "note": ""
+    },
+    {
+      "group": "colour regions",
+      "item": "filaments needed = COLOURS setting (2), at most 4 (one AMS)",
+      "result": "PASS",
+      "value": "2: white, blue",
+      "note": "white body + ocean blue"
+    },
+    {
+      "group": "colour regions",
       "item": "LEFT: WHITE + BLUE = shell, no overlap",
       "result": "PASS",
-      "value": "white 243.8 cm\u00b3, blue 31.0 cm\u00b3, \u0394 0.082 %, overlap 0.00 mm\u00b3",
+      "value": "white 125.3 cm\u00b3, blue 64.5 cm\u00b3, \u0394 0.000 %, overlap 0.00 mm\u00b3",
       "note": "same assembly coordinates \u2192 identical per-shell print transform"
     },
     {
-      "group": "two-colour regions",
+      "group": "colour regions",
       "item": "RIGHT: WHITE + BLUE = shell, no overlap",
       "result": "PASS",
-      "value": "white 236.9 cm\u00b3, blue 30.5 cm\u00b3, \u0394 0.002 %, overlap 0.00 mm\u00b3",
+      "value": "white 122.3 cm\u00b3, blue 62.5 cm\u00b3, \u0394 0.000 %, overlap 0.00 mm\u00b3",
       "note": "same assembly coordinates \u2192 identical per-shell print transform"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "display -X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "display +X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "display -Y (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "display +Y (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "display -Z (foam)",
+      "result": "PASS",
+      "value": "0.89 mm to plastic, +0.09 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "display +Z (foam)",
+      "result": "PASS",
+      "value": "0.80 mm to plastic, +0.00 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "camera -X (foam)",
+      "result": "PASS",
+      "value": "0.89 mm to plastic, +0.09 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "camera +X (foam)",
+      "result": "PASS",
+      "value": "0.89 mm to plastic, +0.09 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "camera -Y (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "camera +Y (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "camera -Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "camera +Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "esp32 -X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "esp32 +X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "esp32 -Y (foam)",
+      "result": "PASS",
+      "value": "0.80 mm to plastic, +0.00 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "esp32 +Y (clip)",
+      "result": "PASS",
+      "value": "0.14 mm to plastic",
+      "note": "band +0.05 to +0.35 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "esp32 -Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "esp32 +Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "breadboard -X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "breadboard +X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "breadboard -Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "breadboard +Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "battery -X (foam)",
+      "result": "PASS",
+      "value": "0.89 mm to plastic, +0.09 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "battery +X (foam)",
+      "result": "PASS",
+      "value": "0.89 mm to plastic, +0.09 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "battery -Y (foam)",
+      "result": "PASS",
+      "value": "0.89 mm to plastic, +0.09 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "battery +Y (foam)",
+      "result": "PASS",
+      "value": "0.89 mm to plastic, +0.09 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "battery -Z (foam)",
+      "result": "PASS",
+      "value": "0.89 mm to plastic, +0.09 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "battery +Z (foam)",
+      "result": "PASS",
+      "value": "0.89 mm to plastic, +0.09 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "charger -X (edge)",
+      "result": "PASS",
+      "value": "0.39 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "charger +X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "charger -Y (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "charger +Y (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "charger -Z (foam)",
+      "result": "PASS",
+      "value": "0.89 mm to plastic, +0.09 mm after 0.8 mm foam",
+      "note": "band -0.25 to +0.25 mm after foam"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "charger +Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "button -X (edge)",
+      "result": "PASS",
+      "value": "0.41 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "button +X (edge)",
+      "result": "PASS",
+      "value": "0.41 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "button -Z (edge)",
+      "result": "PASS",
+      "value": "0.41 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "button +Z (edge)",
+      "result": "PASS",
+      "value": "0.41 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "scan_button -X (edge)",
+      "result": "PASS",
+      "value": "0.41 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "scan_button +X (edge)",
+      "result": "PASS",
+      "value": "0.41 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "scan_button -Z (edge)",
+      "result": "PASS",
+      "value": "0.41 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "scan_button +Z (edge)",
+      "result": "PASS",
+      "value": "0.41 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "speaker -X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "speaker +X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "speaker -Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "speaker +Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "amp -X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "amp +X (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "amp -Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "module fit play (snug, not tight)",
+      "item": "amp +Z (edge)",
+      "result": "PASS",
+      "value": "0.30 mm to plastic",
+      "note": "band +0.15 to +0.50 mm"
+    },
+    {
+      "group": "tolerance simulation (print + board spread)",
+      "item": "display: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+      "result": "PASS",
+      "value": "worst axis: won't fit 0.0 %, snug 100.0 % (20,000 builds per axis)",
+      "note": "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md"
+    },
+    {
+      "group": "tolerance simulation (print + board spread)",
+      "item": "camera: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+      "result": "PASS",
+      "value": "worst axis: won't fit 0.0 %, snug 100.0 % (20,000 builds per axis)",
+      "note": "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md"
+    },
+    {
+      "group": "tolerance simulation (print + board spread)",
+      "item": "esp32: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+      "result": "PASS",
+      "value": "worst axis: won't fit 0.0 %, snug 100.0 % (20,000 builds per axis)",
+      "note": "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md"
+    },
+    {
+      "group": "tolerance simulation (print + board spread)",
+      "item": "breadboard: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+      "result": "PASS",
+      "value": "worst axis: won't fit 0.0 %, snug 99.7 % (20,000 builds per axis)",
+      "note": "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md"
+    },
+    {
+      "group": "tolerance simulation (print + board spread)",
+      "item": "battery: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+      "result": "PASS",
+      "value": "worst axis: won't fit 0.3 %, snug 95.8 % (20,000 builds per axis)",
+      "note": "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md"
+    },
+    {
+      "group": "tolerance simulation (print + board spread)",
+      "item": "charger: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+      "result": "PASS",
+      "value": "worst axis: won't fit 0.0 %, snug 99.9 % (20,000 builds per axis)",
+      "note": "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md"
+    },
+    {
+      "group": "tolerance simulation (print + board spread)",
+      "item": "button: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+      "result": "PASS",
+      "value": "worst axis: won't fit 0.0 %, snug 100.0 % (20,000 builds per axis)",
+      "note": "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md"
+    },
+    {
+      "group": "tolerance simulation (print + board spread)",
+      "item": "scan_button: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+      "result": "PASS",
+      "value": "worst axis: won't fit 0.0 %, snug 100.0 % (20,000 builds per axis)",
+      "note": "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md"
+    },
+    {
+      "group": "tolerance simulation (print + board spread)",
+      "item": "speaker: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+      "result": "PASS",
+      "value": "worst axis: won't fit 0.0 %, snug 99.8 % (20,000 builds per axis)",
+      "note": "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md"
+    },
+    {
+      "group": "tolerance simulation (print + board spread)",
+      "item": "amp: every axis fits in >= 99 % and is snug in >= 90 % of builds",
+      "result": "PASS",
+      "value": "worst axis: won't fit 0.0 %, snug 100.0 % (20,000 builds per axis)",
+      "note": "walls 0.05-0.15 mm proud, boards sigma 0.07 mm, pack 0.25 mm, foam +/-0.1 mm; see tolerance_mc.md"
     }
   ]
 }

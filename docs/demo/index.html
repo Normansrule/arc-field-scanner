@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARC Field Scanner: interactive 3D scan demo</title>
+<meta name="description" content="Try the ARC Field Scanner in your browser: aim the 3D model at a cup, bottle or plant, press and hold SCAN and watch (and hear) the planned on-device detection and Wikipedia flow.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="theme-color" content="#03182c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARC Field Scanner">
+<meta property="og:title" content="ARC Field Scanner: interactive 3D scan demo">
+<meta property="og:description" content="Aim the 3D model at an object, hold SCAN and watch the planned on-device detection and Wikipedia flow. A simulation in your browser.">
+<meta property="og:url" content="https://normansrule.github.io/arc-field-scanner/demo/">
+<meta property="og:image" content="https://normansrule.github.io/arc-field-scanner/img/web/arc22_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://normansrule.github.io/arc-field-scanner/demo/">
+<link rel="icon" href="../app/icons/icon-192.png" type="image/png">
+<link rel="preload" href="../viewer/arc22.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo-body">
+<a class="skip" href="#panel">Skip to the controls</a>
+<header class="bar">
+  <a class="wordmark" href="../" aria-label="ARC Field Scanner home"><img src="../app/icons/mark.svg" alt="" width="26" height="26"> ARC Field Scanner</a>
+  <nav aria-label="Site"><a href="../viewer/">3D model</a><a class="opt" href="../BUILD_GUIDE.html">Build guide</a><a class="opt" href="../app/">Studio app</a></nav>
+</header>
+
+<main class="demo" id="demo">
+  <div class="stage">
+    <canvas id="scene" aria-label="3D scene: the ARC Field Scanner aimed at an object on a pedestal. Its screen shows the scan. Drag to orbit, scroll or pinch to zoom."></canvas>
+    <p class="loading" data-status>Loading the scanner…</p>
+    <div class="views" role="group" aria-label="Camera">
+      <button type="button" data-view="shoulder" aria-pressed="true">Over the shoulder</button>
+      <button type="button" data-view="side" aria-pressed="false">Side</button>
+      <button type="button" data-view="front" aria-pressed="false">Three-quarter</button>
+      <button type="button" data-view="screen" aria-pressed="false">Screen</button>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-labelledby="demo-title">
+    <p class="kicker">Interactive demo</p>
+    <h1 id="demo-title">Point it at something. <span>Hold SCAN.</span></h1>
+
+    <fieldset class="targets">
+      <legend>What it is pointing at</legend>
+      <label><input type="radio" name="target" value="cup" checked> <span>Cup</span></label>
+      <label><input type="radio" name="target" value="bottle"> <span>Bottle</span></label>
+      <label><input type="radio" name="target" value="potted plant"> <span>Potted plant</span></label>
+    </fieldset>
+
+    <div class="go">
+      <button type="button" class="scan" data-scan aria-pressed="false" aria-describedby="hold-help">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>
+        HOLD TO SCAN</button>
+      <button type="button" class="read" data-read disabled>Read about it</button>
+    </div>
+    <p class="fine" id="hold-help">Like the real scanner's side button: it scans only while held (mouse, touch, or Space). Let go early and the scan stops.</p>
+
+    <ol class="steps" aria-label="What the scanner does">
+      <li data-step="capture"><b>Capture</b><span>One 320 × 240 photo from the OV2640 camera.</span></li>
+      <li data-step="detect"><b>Detect on the device</b><span>A YOLO11n model on the ESP32-S3 looks for the 80 COCO object types. Wi-Fi stays off.</span></li>
+      <li data-step="boxes"><b>Boxes and names</b><span>Each find gets a box, a name and a confidence. Tap one.</span></li>
+      <li data-step="read"><b>Read about it</b><span>Only now does it go online, for the Wikipedia intro (or a QR code).</span></li>
+    </ol>
+    <p class="live" role="status" aria-live="polite" data-live>Ready. Choose an object, then press and hold SCAN.</p>
+
+    <details class="inside">
+      <summary>Look inside and settings</summary>
+      <label class="range">Open the shells <input type="range" min="0" max="1" step="0.01" value="0" data-explode></label>
+      <label><input type="checkbox" data-beam checked> Show the camera's view cone</label>
+      <label><input type="checkbox" data-spin> Turn slowly</label>
+      <label><input type="checkbox" data-sound checked> Sound (beeps and the scan hum)</label>
+      <label><input type="checkbox" data-latch> One press is enough (no need to hold)</label>
+    </details>
+
+    <p class="fine">A simulation in your browser, built from the same CAD model you print. The timing is shortened (Espressif's reference figure for the model alone is about 6 s; the full scan on this build is not measured yet), the confidence numbers are illustrative, and the article text is written for this demo. Nothing has been printed, wired or powered yet.</p>
+  </aside>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

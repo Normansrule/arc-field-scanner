@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARC Field Scanner: a 3D-printed handheld scanner you can build</title>
+<meta name="description" content="ARC Field Scanner: an open-source 3D-printed handheld scanner. An ESP32-S3 identifies objects on-device and shows a Wikipedia intro. Open CAD, BOM, firmware.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="theme-color" content="#03182c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARC Field Scanner">
+<meta property="og:title" content="ARC Field Scanner: a 3D-printed handheld scanner you can build">
+<meta property="og:description" content="ARC Field Scanner: an open-source 3D-printed handheld scanner. An ESP32-S3 identifies objects on-device and shows a Wikipedia intro. Open CAD, BOM, firmware.">
+<meta property="og:url" content="https://normansrule.github.io/arc-field-scanner/">
+<meta property="og:image" content="https://normansrule.github.io/arc-field-scanner/img/web/arc22_underwater.jpg">
+<meta property="og:image:alt" content="A render of the ARC Field Scanner over a sandy sea floor">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://normansrule.github.io/arc-field-scanner/">
+<link rel="icon" href="app/icons/icon-192.png" type="image/png">
+<link rel="preload" href="app/lib/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="wordmark" href="./" aria-label="ARC Field Scanner home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2B2F33"/><path d="M16 6.5A9.5 9.5 0 0 0 16 25.5" fill="none" stroke="#F2F4F5" stroke-width="4.6"/><path d="M16 9.6A6.4 6.4 0 0 0 16 22.4" fill="none" stroke="#3FD0FF" stroke-width="1.1" stroke-linecap="round"/><rect x="14" y="3.6" width="15" height="8.4" rx="3.5" fill="#F2F4F5"/><rect x="18" y="5.2" width="9.5" height="5.2" rx="2" fill="#0B3D91"/><rect x="22" y="12" width="4.5" height="11.4" rx="1.2" fill="#0B3D91"/><rect x="14" y="23.2" width="13.5" height="4.6" rx="2.3" fill="#F2F4F5"/></svg>
+    ARC Field Scanner
+  </a>
+  <nav aria-label="Site">
+    <a href="demo/">Demo</a>
+    <a class="opt" href="#hold">Scan</a>
+    <a class="opt" href="#model">Model</a>
+    <a class="opt" href="#inside">Inside</a>
+    <a class="opt" href="#schematic">Schematic</a>
+    <a class="opt" href="#print">Print</a>
+    <a href="build/">Build guide</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="dive" aria-labelledby="t">
+    <img src="img/web/arc22_underwater.jpg" srcset="img/web/arc22_underwater.jpg 1600w, img/arc22_underwater.jpg 3840w" sizes="100vw"
+         alt="A render of the ARC Field Scanner over a sandy sea floor, its cyan beam painting scan lines across a rock" fetchpriority="high">
+    <div class="sweep" aria-hidden="true"><i></i></div>
+    <svg class="reticle" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="#3fd0ff" stroke-width="1.5"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="56" stroke-dasharray="4 6"/><path d="M100 2v22M100 176v22M2 100h22M176 100h22"/></g></svg>
+    <div class="copy">
+      <p class="kicker hero-k" data-scramble>Survey instrument · hold to scan</p>
+      <h1 id="t">ARC <span class="sub">Field Scanner</span></h1>
+      <p class="lede">A handheld survey scanner you print in two shells, wire on a breadboard and point at things. It names what it sees, on the device.</p>
+      <div class="actions">
+        <a class="btn primary" href="BUILD_GUIDE.html">Build one
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="btn line" href="demo/">Try a scan in 3D</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="hold" id="hold" aria-labelledby="h-hold">
+    <div class="wrap">
+      <div class="text">
+        <p class="kicker">How it scans</p>
+        <h2 id="h-hold">It scans only while you hold it</h2>
+        <p>A momentary button sits on the thumb side of the handle. Press and hold: the scanner takes one photo, hums and pings while the ESP32-S3 looks for objects, then chimes and draws a box. Let go early and the scan stops. Nothing ever runs in the background.</p>
+        <p>Try it here. This panel is a drawing of the flow with shortened timing, not the real device; the <a href="demo/">3D demo</a> adds the model and the sounds.</p>
+      </div>
+      <div class="scope" data-scope>
+        <svg viewBox="0 0 320 320" role="img" aria-labelledby="scope-t">
+          <title id="scope-t">Scanner screen: a cup in the middle of a targeting grid</title>
+          <g class="grid" fill="none" stroke="#3fd0ff">
+            <circle cx="160" cy="160" r="150" opacity=".22"/><circle cx="160" cy="160" r="108" opacity=".16"/><circle cx="160" cy="160" r="66" opacity=".12"/>
+            <path d="M160 6v40M160 274v40M6 160h40M274 160h40" opacity=".35"/>
+          </g>
+          <g class="pings" fill="none" stroke="#3fd0ff" stroke-width="2"><circle cx="160" cy="160" r="60"/><circle cx="160" cy="160" r="60"/><circle cx="160" cy="160" r="60"/></g>
+          <g class="cup" fill="none" stroke="#f2f4f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M126 132h60l-6 56a10 10 0 0 1-10 9h-28a10 10 0 0 1-10-9z"/><path d="M186 144h8a12 12 0 0 1 0 24h-11"/>
+            <path d="M144 120c0-8 8-8 8-16M162 120c0-8 8-8 8-16" opacity=".55"/>
+          </g>
+          <rect class="sweep-bar" x="40" y="98" width="3" height="110" rx="1.5" fill="#3fd0ff" opacity="0"/>
+          <g class="brackets" fill="none" stroke="#3fd0ff" stroke-width="3" stroke-linecap="round">
+            <path data-c="tl" d="M70 92V70h22"/><path data-c="tr" d="M228 70h22v22"/><path data-c="br" d="M250 228v22h-22"/><path data-c="bl" d="M92 250H70v-22"/>
+          </g>
+          <circle class="track" cx="160" cy="160" r="150" fill="none" stroke="#3fd0ff" stroke-opacity=".14" stroke-width="5"/>
+          <circle class="progress" cx="160" cy="160" r="150" fill="none" stroke="#3fd0ff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 160 160)"/>
+        </svg>
+        <p class="chip" data-chip hidden><span data-chip-text>CUP · 0.87</span></p>
+        <button type="button" class="btn primary holdbtn" data-hold aria-pressed="false" aria-describedby="hold-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>
+          Hold to scan</button>
+        <p class="hint" id="hold-hint">Press and hold with the mouse, a finger, or Space.</p>
+        <p class="status" role="status" aria-live="polite" data-hold-status>Ready. Press and hold the button.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Key numbers">
+    <ul class="wrap">
+      <li><b class="num" data-to="238">238</b><span>mm, the whole loop, front to back and top to bottom</span></li>
+      <li><b class="num" data-to="4400">4,400</b><span>mAh from two 18650 cells in the handle, charged over USB-C</span></li>
+      <li><b class="num" data-to="9.9" data-decimals="1" data-suffix=" h">9.9 h</b><span>estimated field use with sound on (a simulation, not measured)</span></li>
+      <li><b class="num" data-to="221">221</b><span>CAD self-checks, all passing in the current model</span></li>
+    </ul>
+  </section>
+
+  <section class="model" id="model" aria-labelledby="h-model">
+    <div class="head">
+      <h2 id="h-model">The same model you print</h2>
+      <p>Drag to orbit, scroll to zoom, and open the shells to see where each board sits. This is the exported computer-aided design (CAD) model, not a sculpt: the colours are the two filaments, the parts inside are placed at their real sizes.</p>
+    </div>
+    <div class="viewer" id="viewer">
+      <canvas aria-label="Interactive 3D model of the ARC Field Scanner. Drag to orbit, scroll or pinch to zoom."></canvas>
+      <p data-status>Loading the 3D model…</p>
+      <div class="controls">
+        <label>Open <input type="range" min="0" max="1" step="0.01" value="0" data-explode aria-label="Open the two shells"></label>
+        <label><input type="checkbox" checked data-parts> Electronics</label>
+        <label><input type="checkbox" checked data-glow> Glow</label>
+        <label><input type="checkbox" checked data-spin> Spin</label>
+        <button type="button" data-reset>Reset view</button>
+      </div>
+    </div>
+    <p class="foot">Full screen: <a href="viewer/">the viewer on its own</a>. Every view also exists as a render below, and the files themselves are in <code>cad/out/</code>.</p>
+  </section>
+
+  <section class="teaser" aria-labelledby="h-demo">
+    <div class="wrap">
+      <div class="text reveal">
+        <p class="kicker">Interactive demo</p>
+        <h2 id="h-demo">Hold SCAN without building one</h2>
+        <p>Aim the 3D scanner at a cup, a bottle or a plant, then press and hold SCAN, the way you hold the real scanner's thumb button: one photo, detection on the ESP32-S3 with Wi-Fi off, a scanning hum and a chime, a box and a name, then the article. Let go early and it stops. It is a simulation built from the same CAD model, with shortened timing.</p>
+        <p><a class="btn primary" href="demo/">Open the demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>
+      </div>
+      <a class="shot reveal" href="demo/" aria-label="Open the interactive demo">
+        <img src="img/web/demo_scan.jpg" alt="The demo: the scanner's screen shows a live camera view of a cup with a cyan box labelled cup 0.87, above a short article about cups" loading="lazy" width="1600" height="1000">
+      </a>
+    </div>
+  </section>
+
+  <section class="claim" aria-labelledby="h-loop">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="h-loop">A loop, not a pistol</h2>
+        <p>A glowing arc at the back, a pebble-shaped head with the screen on top, an upright handle straight under the camera, and a bar that closes the loop. Nothing juts out in front of your hand, so it reads as an instrument from across a room.</p>
+        <ul class="facts">
+          <li><b>Size</b><span class="num">238 × 102 × 238 mm, the whole loop</span></li>
+          <li><b>Walls</b><span>a 2 mm design wall all round, thicker where the panels are raised</span></li>
+          <li><b>Hand opening</b><span class="num">about 110 mm tall, room for a gloved hand</span></li>
+          <li><b>Scan button</b><span>on the thumb side of the handle, held to scan, like a push-to-talk key: never a trigger</span></li>
+        </ul>
+      </div>
+      <figure class="reveal">
+        <img src="img/web/arc22_side.jpg" srcset="img/web/arc22_side.jpg 1600w, img/arc22_side.jpg 3840w" sizes="(max-width: 900px) 100vw, 60vw"
+             alt="Side profile of the ARC Field Scanner: a closed rounded loop with the arc at the back and the handle under the camera nose" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="claim flip" id="inside" aria-labelledby="h-inside">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="h-inside">Everything fits, and the wires can move</h2>
+        <p>Each module is modelled with its plugged-in Dupont housings and the space its wires need to bend. Then the model checks itself: parts inside the walls, clear of every screw post, and the right shell closing straight onto a fully wired left half.</p>
+        <ul class="facts">
+          <li><b>Head</b><span>4-inch touchscreen under the deck; ESP32-S3 standing on end and a breadboard hub on the left wall</span></li>
+          <li><b>Nose</b><span>OV2640 camera behind a recessed lens dish with a blue halo</span></li>
+          <li><b>Handle</b><span>the battery: two 18650 cells, 4400 mAh, in foam-lined ribs</span></li>
+          <li><b>Head, right side</b><span>28 mm speaker behind a grille, with its small I2S amplifier beside it</span></li>
+          <li><b>Back</b><span>charger and 5 V boost in the back of the arc; USB-C charging faces you</span></li>
+          <li><b>Under the head</b><span>USB-C programming port, inside the hand loop</span></li>
+        </ul>
+      </div>
+      <figure class="reveal">
+        <img src="img/web/arc22_cutaway_labeled.jpg" alt="Cutaway of the left shell with every module labelled: touchscreen, ESP32-S3, breadboard, camera, battery, charger, ports and screw posts" loading="lazy">
+        <figcaption>The left shell, opened. Orange tubes are the planned cable routes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="claim" aria-labelledby="h-hub">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="h-hub">Rewire it without a soldering iron</h2>
+        <p>Signals meet on a 170-hole breadboard stuck to the inside wall. Lift the right shell off and you can move a chip select, add a sensor or swap a pull-up. Power and module grounds stay on soldered splices; the battery current never runs through the breadboard.</p>
+        <p><a href="WIRING.html">Wiring, hole by hole</a> · <a href="CONNECTIONS.html">pin-by-pin table</a></p>
+      </div>
+      <figure class="reveal">
+        <img src="img/web/arc22_breadboard.jpg" alt="Close-up inside the head: the breadboard hub with coloured jumpers next to the ESP32-S3 standing on end" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="sheetsec" id="schematic" aria-labelledby="h-sch">
+    <div class="wrap">
+      <p class="kicker">Circuit schematic</p>
+      <h2 id="h-sch">The whole circuit, on one sheet</h2>
+      <p>Battery, charger and 5 V boost, the power button, the ESP32-S3 with its breadboard hub, the display and camera, and on header J3 the hold-to-scan button and the I2S amplifier with its speaker. The sheet is generated from the same wiring tables the build uses, and the script refuses to draw it if a power rule breaks. Select it for the full-size vector drawing.</p>
+      <a class="sheet" href="img/blueprint/blueprint_3_electrical.svg">
+        <img src="img/blueprint/blueprint_3_electrical.png" alt="Electrical schematic of the ARC Field Scanner: battery to charger and 5 V boost, power button on the charger enable, the ESP32-S3 header J1 through the breadboard hub to the display and camera, and header J3 to the scan button and the MAX98357A amplifier and 28 mm speaker" loading="lazy" width="4200" height="2970">
+      </a>
+      <p class="links"><a href="img/blueprint/blueprint_1_general_arrangement.svg">General arrangement</a> · <a href="img/blueprint/blueprint_2_exploded.svg">Exploded sheet and parts list</a> · <a href="CONNECTIONS.html">Every wire</a> · <a href="BLUEPRINT.html">About the drawings</a></p>
+    </div>
+  </section>
+
+  <section class="claim" id="render" aria-labelledby="h-3d">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="h-3d">The whole design, rendered</h2>
+        <p>Every part in place, from the exported CAD model: the two shells in their print colours, and inside them the display, ESP32-S3, breadboard, camera, battery, charger, both buttons, the speaker and the amplifier.</p>
+        <p><a href="build/">Watch it assemble, step by step</a> · <a href="viewer/">Spin it in 3D</a></p>
+      </div>
+      <figure class="duo">
+        <img src="img/web/arc22_hero.jpg" alt="The assembled scanner: white loop, blue head panel and handle, the scan button on the handle" loading="lazy">
+        <img src="img/web/arc22_exploded.jpg" alt="Exploded: the left shell, every module and the right shell" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="claim flip" id="print" aria-labelledby="h-print">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="h-print">Two prints, two colours, one filament changer</h2>
+        <p>Each shell is one object made of two aligned parts, white and blue, so a Bambu Lab P1S with one Automatic Material System (AMS) prints it in a single job. Both shells lie seam-face down; supports stay inside the open shell, where nobody sees them.</p>
+        <div class="spools" role="img" aria-label="Share of the print by filament: white 66 percent, ocean blue 34 percent">
+          <div class="w">White<span>#F2F4F5 · 66 %</span></div>
+          <div class="b">Ocean<span>#0B3D91 · 34 %</span></div>
+        </div>
+        <ul class="facts">
+          <li><b>Bed</b><span class="num">238 × 238 mm footprint on a 256 mm P1S plate</span></li>
+          <li><b>Assembly</b><span>9 × M2 × 12 self-tapping screws, no inserts</span></li>
+          <li><b>Files</b><span>3D Manufacturing Format (3MF) in two colours, aligned stereolithography (STL) meshes, Wavefront OBJ, STEP for editing, and GL Transmission Format (glTF) for the web</span></li>
+        </ul>
+      </div>
+      <figure class="reveal">
+        <img src="img/web/arc22_plates.jpg" alt="Both shells on their print beds, seam face down, with blue panels and lines on top" loading="lazy">
+        <figcaption>The two plates as they sit on the printer: <a href="PRINTING.html">printing guide</a>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="claim" aria-labelledby="h-turn">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="h-turn">Open it, close it, scan</h2>
+        <p>Hold the <b>scan button</b> and the ESP32-S3 takes one photo, finds everyday objects in it (the 80 Common Objects in Context, or COCO, categories) and draws their names on the screen. It takes a few seconds per scan, with a hum and a chime from the speaker; it is not live video. The network is only used if you ask for a Wikipedia summary afterwards.</p>
+        <p><a href="FIRMWARE.html">Firmware</a> · <a href="APP.html">ARC Field Scanner Studio app</a></p>
+      </div>
+      <figure class="reveal">
+        <video src="media/arc22_turntable.mp4" poster="img/web/arc22_hero.jpg" autoplay muted loop playsinline preload="metadata" data-motion
+               aria-label="ARC Field Scanner turning on a studio floor"></video>
+      </figure>
+    </div>
+  </section>
+
+  <section class="claim stack" aria-labelledby="h-stages">
+    <div class="wrap">
+      <h2 id="h-stages">Build it in stages, measure first</h2>
+      <p>Every stage ends with a check you can see: PASS, FIX or STOP. Nothing gets printed in colour before the small fit samples agree with your parts.</p>
+      <ol class="stages">
+        <li><b>Measure your boards</b><p>Calipers on the display, camera, ESP32 and battery; the CAD rebuilds around your numbers.</p></li>
+        <li><b>Print the fit samples</b><p>The screen deck, the camera nose and the wall gauge, in one colour, at full size.</p></li>
+        <li><b>Print the shells</b><p>Two plates, two filaments, seam face down.</p></li>
+        <li><b>Lay in, wire, close</b><p>Modules drop into the left shell, jumpers go into the breadboard hub, the right shell closes by hand, then nine screws.</p></li>
+        <li><b>Commission, then scan</b><p>Power, screen and camera checked one by one on the bench, then on-device detection.</p></li>
+      </ol>
+      <p class="after"><a class="btn primary" href="build/">Watch it build, step by step</a> <a class="btn line dark" href="BUILD_GUIDE.html">Full build guide</a></p>
+    </div>
+  </section>
+
+  <section class="honest" aria-labelledby="h-honest">
+    <div class="wrap">
+      <h2 id="h-honest">What is checked, and what is not yet</h2>
+      <div>
+        <p>The CAD passes its recorded self-checks and the exported meshes are closed solids. No unit has been printed, fitted or run from these files yet, and the part sizes are nominal until you measure your own. <a href="VALIDATION.html">Read the checks</a>.</p>
+        <p>Enclosed is not waterproof: ARC Field Scanner has no Ingress Protection (IP) rating, and it is not for use underwater; the sea-floor picture at the top is a render. The battery is lithium-ion; read <a href="SAFETY.html">Safety</a> before you charge it.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>ARC Field Scanner is a fan-inspired original design, not affiliated with Subnautica or its makers.</span>
+    <span><a href="BOM.html">Parts</a> · <a href="CAD.html">CAD</a> · <a href="PRINTING.html">Printing</a> · <a href="SECURITY.html">Security</a> · <a href="CREDITS.html">Credits</a></span>
+  </div>
+</footer>
+<script type="module" src="index.js"></script>
+</body>
+</html>

@@ -3,43 +3,43 @@
   "meshes": [
     {
       "file": "ARC22_LEFT_WHITE.stl",
-      "triangles": 15948,
+      "triangles": 26026,
       "watertight": true,
       "winding_consistent": true,
       "bodies": 1,
-      "mesh_cm3": 243.55,
-      "brep_cm3": 243.77,
-      "volume_error_pct": 0.09
+      "mesh_cm3": 125.27,
+      "brep_cm3": 125.3,
+      "volume_error_pct": 0.025
     },
     {
       "file": "ARC22_LEFT_BLUE.stl",
-      "triangles": 4204,
+      "triangles": 11394,
       "watertight": true,
       "winding_consistent": true,
-      "bodies": 4,
-      "mesh_cm3": 30.84,
-      "brep_cm3": 30.97,
-      "volume_error_pct": 0.417
+      "bodies": 7,
+      "mesh_cm3": 64.43,
+      "brep_cm3": 64.5,
+      "volume_error_pct": 0.103
     },
     {
       "file": "ARC22_RIGHT_WHITE.stl",
-      "triangles": 14704,
+      "triangles": 40780,
       "watertight": true,
       "winding_consistent": true,
       "bodies": 1,
-      "mesh_cm3": 236.58,
-      "brep_cm3": 236.89,
-      "volume_error_pct": 0.129
+      "mesh_cm3": 122.3,
+      "brep_cm3": 122.27,
+      "volume_error_pct": 0.025
     },
     {
       "file": "ARC22_RIGHT_BLUE.stl",
-      "triangles": 4680,
+      "triangles": 20924,
       "watertight": true,
       "winding_consistent": true,
-      "bodies": 4,
-      "mesh_cm3": 30.4,
-      "brep_cm3": 30.53,
-      "volume_error_pct": 0.413
+      "bodies": 7,
+      "mesh_cm3": 62.4,
+      "brep_cm3": 62.51,
+      "volume_error_pct": 0.166
     }
   ]
 }

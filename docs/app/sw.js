@@ -1,9 +1,10 @@
-// ARC-22 Studio offline cache: stale-while-revalidate for every same-origin file.
+// ARC Field Scanner Studio offline cache: stale-while-revalidate for every same-origin file.
 // The app works offline after the first visit and picks up rebuilt data on the next load.
-const CACHE = "arc22-studio-v1";
+const CACHE = "arc22-studio-v5"; // bump when the app shell changes (v5: Drawings view)
 const CORE = [
   "./", "./index.html", "./studio.css", "./manifest.webmanifest",
-  "./js/app.js", "./js/viewer.js", "./js/measure.js", "./js/wiring.js", "./js/build.js", "./js/checks.js",
+  "./js/app.js", "./js/viewer.js", "./js/measure.js", "./js/wiring.js", "./js/build.js", "./js/checks.js", "./js/motion.js", "./js/drawings.js", "./drawings/index.json",
+  "./lib/anime/anime.esm.min.js",
   "./lib/three/three.module.js", "./lib/three/three.core.js",
   "./lib/three/addons/controls/OrbitControls.js", "./lib/three/addons/loaders/STLLoader.js",
   "./icons/icon-192.png", "./models/index.json",

@@ -1,0 +1,318 @@
+{
+  "n": 20000,
+  "seed": 22,
+  "proud": [
+    0.05,
+    0.15
+  ],
+  "sigma": {
+    "display": 0.07,
+    "camera": 0.07,
+    "esp32": 0.07,
+    "breadboard": 0.1,
+    "battery": 0.25,
+    "charger": 0.07,
+    "button": 0.05,
+    "scan_button": 0.05,
+    "speaker": 0.1,
+    "amp": 0.07
+  },
+  "foam_dt": 0.1,
+  "modules": {
+    "display": {
+      "X": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.133,
+        "p95": 0.266
+      },
+      "Y": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.0,
+        "tight": 0.01,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.133,
+        "p95": 0.267
+      },
+      "Z": {
+        "fit": "foam",
+        "max_oversize": 0.39,
+        "nominal_total": 1.69,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": -0.15,
+        "p95": 0.04
+      }
+    },
+    "camera": {
+      "X": {
+        "fit": "foam",
+        "max_oversize": 0.48,
+        "nominal_total": 1.78,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": -0.104,
+        "p95": 0.085
+      },
+      "Y": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.0,
+        "tight": 0.01,
+        "snug": 99.98,
+        "loose": 0.0,
+        "p05": 0.133,
+        "p95": 0.267
+      },
+      "Z": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.132,
+        "p95": 0.266
+      }
+    },
+    "esp32": {
+      "X": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.133,
+        "p95": 0.267
+      },
+      "Y": {
+        "fit": "foam",
+        "max_oversize": 0.14,
+        "nominal_total": 0.94,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": -0.112,
+        "p95": 0.052
+      },
+      "Z": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.134,
+        "p95": 0.266
+      }
+    },
+    "breadboard": {
+      "X": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.0,
+        "tight": 0.25,
+        "snug": 99.75,
+        "loose": 0.0,
+        "p05": 0.111,
+        "p95": 0.288
+      },
+      "Z": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.01,
+        "tight": 0.27,
+        "snug": 99.72,
+        "loose": 0.0,
+        "p05": 0.11,
+        "p95": 0.288
+      }
+    },
+    "battery": {
+      "X": {
+        "fit": "foam",
+        "max_oversize": 0.48,
+        "nominal_total": 1.78,
+        "wont_fit": 0.16,
+        "tight": 1.18,
+        "snug": 96.0,
+        "loose": 2.66,
+        "p05": -0.229,
+        "p95": 0.212
+      },
+      "Y": {
+        "fit": "foam",
+        "max_oversize": 0.48,
+        "nominal_total": 1.78,
+        "wont_fit": 0.18,
+        "tight": 1.32,
+        "snug": 95.84,
+        "loose": 2.66,
+        "p05": -0.229,
+        "p95": 0.215
+      },
+      "Z": {
+        "fit": "foam",
+        "max_oversize": 0.48,
+        "nominal_total": 1.78,
+        "wont_fit": 0.27,
+        "tight": 1.21,
+        "snug": 95.88,
+        "loose": 2.65,
+        "p05": -0.231,
+        "p95": 0.209
+      }
+    },
+    "charger": {
+      "X": {
+        "fit": "edge",
+        "max_oversize": 0.39,
+        "nominal_total": 0.69,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.178,
+        "p95": 0.311
+      },
+      "Y": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.0,
+        "tight": 0.01,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.132,
+        "p95": 0.266
+      },
+      "Z": {
+        "fit": "foam",
+        "max_oversize": 0.39,
+        "nominal_total": 1.19,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 99.94,
+        "loose": 0.07,
+        "p05": 0.012,
+        "p95": 0.177
+      }
+    },
+    "button": {
+      "X": {
+        "fit": "edge",
+        "max_oversize": 0.52,
+        "nominal_total": 0.82,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.257,
+        "p95": 0.362
+      },
+      "Z": {
+        "fit": "edge",
+        "max_oversize": 0.52,
+        "nominal_total": 0.82,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.258,
+        "p95": 0.364
+      }
+    },
+    "scan_button": {
+      "X": {
+        "fit": "edge",
+        "max_oversize": 0.52,
+        "nominal_total": 0.82,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.257,
+        "p95": 0.364
+      },
+      "Z": {
+        "fit": "edge",
+        "max_oversize": 0.52,
+        "nominal_total": 0.82,
+        "wont_fit": 0.0,
+        "tight": 0.0,
+        "snug": 100.0,
+        "loose": 0.0,
+        "p05": 0.257,
+        "p95": 0.363
+      }
+    },
+    "speaker": {
+      "X": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.01,
+        "tight": 0.2,
+        "snug": 99.79,
+        "loose": 0.0,
+        "p05": 0.112,
+        "p95": 0.288
+      },
+      "Z": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.01,
+        "tight": 0.21,
+        "snug": 99.78,
+        "loose": 0.0,
+        "p05": 0.111,
+        "p95": 0.289
+      }
+    },
+    "amp": {
+      "X": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.0,
+        "tight": 0.03,
+        "snug": 99.98,
+        "loose": 0.0,
+        "p05": 0.134,
+        "p95": 0.267
+      },
+      "Z": {
+        "fit": "edge",
+        "max_oversize": 0.3,
+        "nominal_total": 0.6,
+        "wont_fit": 0.0,
+        "tight": 0.03,
+        "snug": 99.98,
+        "loose": 0.0,
+        "p05": 0.133,
+        "p95": 0.267
+      }
+    }
+  }
+}

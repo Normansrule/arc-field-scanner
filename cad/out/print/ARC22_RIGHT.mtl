@@ -1,6 +1,6 @@
-# ARC-22 materials — keep this file next to its OBJ
+# ARC Field Scanner materials — keep this file next to its OBJ
 newmtl ARC22_WHITE
-Kd 0.950 0.960 0.970
+Kd 0.949 0.957 0.961
 Ka 0 0 0
 Ks 0.1 0.1 0.1
 Ns 20
@@ -8,7 +8,23 @@ d 1
 illum 2
 
 newmtl ARC22_BLUE
-Kd 0.100 0.620 0.860
+Kd 0.043 0.239 0.569
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 20
+d 1
+illum 2
+
+newmtl ARC22_CYAN
+Kd 0.247 0.816 1.000
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 20
+d 1
+illum 2
+
+newmtl ARC22_GRAPHITE
+Kd 0.169 0.184 0.200
 Ka 0 0 0
 Ks 0.1 0.1 0.1
 Ns 20

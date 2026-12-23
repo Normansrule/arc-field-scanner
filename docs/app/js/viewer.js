@@ -1,11 +1,11 @@
-// 3D viewer: shells (white/cyan regions), electronics, reserved space, cable routes.
+// 3D viewer: shells (white and ocean-blue regions; cyan / graphite too if built with COLOURS = 4), electronics, reserved space, cable routes.
 // Assembly coordinates straight from the CAD: X front-back, Y width (seam at 0), Z up, mm.
 import * as THREE from "../lib/three/three.module.js";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
 import { STLLoader } from "../lib/three/addons/loaders/STLLoader.js";
 import { getJSON } from "./app.js";
 
-const CENTER = new THREE.Vector3(109, 0, 109);
+const CENTER = new THREE.Vector3(98, 0, 111);
 // view directions (from the model centre toward the camera)
 const CAMS = {
   front: new THREE.Vector3(0.62, -0.62, 0.42),
@@ -13,7 +13,7 @@ const CAMS = {
   inside: new THREE.Vector3(0.0, 1.0, 0.05),
   top: new THREE.Vector3(0.0, -0.12, 1.0),
 };
-const RADIUS = 172; // bounding sphere of the scanner incl. the lifted right shell, mm
+const RADIUS = 176; // bounding sphere of the scanner incl. the lifted right shell, mm
 
 export async function initViewer() {
   const canvas = document.getElementById("viewport");
@@ -89,7 +89,8 @@ export async function initViewer() {
     } else if (m.layer === "routes") {
       mat = new THREE.MeshStandardMaterial({ color: m.colour, transparent: true, opacity: 0.85, roughness: 0.6 });
     } else if (m.layer === "shells") {
-      mat = new THREE.MeshStandardMaterial({ color: m.colour, roughness: 0.55, metalness: 0.0, side: THREE.DoubleSide });
+      mat = new THREE.MeshStandardMaterial({ color: m.colour, roughness: m.region === "GRAPHITE" ? 0.6 : (m.region === "BLUE" ? 0.75 : 0.5), metalness: 0.0,
+        side: THREE.DoubleSide, emissive: m.emissive ? m.colour : 0x000000, emissiveIntensity: m.emissive ? 0.75 : 0 });
     } else {
       mat = new THREE.MeshStandardMaterial({ color: m.colour, roughness: 0.5, metalness: 0.1 });
     }
@@ -173,9 +174,9 @@ export async function initViewer() {
   // ---- facts ----
   try {
     const b = await getJSON("data/build.json");
-    const bb = b.bounds.LEFT;
+    const bb = b.bounds.LEFT, br = b.bounds.RIGHT;
     document.getElementById("model-facts").textContent =
-      `Envelope ${Math.round(bb[1] - bb[0])} × 118 × ${Math.round(bb[5] - bb[4])} mm. ` +
+      `Envelope ${Math.round(bb[1] - bb[0])} × ${Math.round(br[3] - bb[2])} × ${Math.round(bb[5] - bb[4])} mm. ` +
       `${b.screws.length} M2 × 12 screws clamp shell to shell only. Drag to orbit, scroll or pinch to zoom.`;
   } catch { /* optional */ }
 }

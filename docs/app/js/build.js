@@ -2,8 +2,8 @@
 import { download, el, store } from "./app.js";
 
 const STAGES = [
-  ["Measure your exact parts", "Calipers and photos for the display, camera, ESP32, plugged Dupont leads, button, charger and battery. Enter them in Measure, download my_units.toml, rebuild."],
-  ["Print the three fit samples", "Screen bezel, camera nose and the wired ESP32 gauge at 100 %. Plug in every jumper and check the bundles bend inside the gauge frame."],
+  ["Measure your exact parts", "Calipers and photos for the display, camera, ESP32, breadboard, plugged Dupont leads, button, charger and battery. Enter them in Measure, download my_units.toml, rebuild."],
+  ["Print the three fit samples", "Screen deck, camera apex and the wired ESP32 + breadboard wall gauge at 100 %. Plug in every jumper and check the bundles bend inside the gauge frame."],
   ["Clearance, insertion and closing checks", "Read the recorded CAD checks. Zero failures, without removing any wire field or strain-relief allowance."],
   ["Print the shells and dry-fit", "Empty halves close by hand. Then install and wire everything: the right shell must close with gentle hand pressure before any screw."],
   ["Bench commission", "Case open. Power and charger behaviour, then display and touch, then camera image in commissioning mode."],
@@ -41,12 +41,12 @@ export function initBuild() {
   render();
 
   document.getElementById("b-download").addEventListener("click", () => {
-    const lines = ["# ARC-22 build progress", "", "| Stage | Result | Date | Notes |", "|---|---|---|---|"];
+    const lines = ["# ARC Field Scanner build progress", "", "| Stage | Result | Date | Notes |", "|---|---|---|---|"];
     STAGES.forEach(([title], i) => {
       const s = state[i] ?? {};
       lines.push(`| ${i} ${title} | ${s.v ?? "not done"} | ${s.v ? s.at ?? "" : ""} | ${(s.note ?? "").replace(/\n/g, " ").replace(/\|/g, "/")} |`);
     });
-    download("arc22-build-progress.md", lines.join("\n") + "\n", "text/markdown");
+    download("arc-field-scanner-build-progress.md", lines.join("\n") + "\n", "text/markdown");
   });
   document.getElementById("b-clear").addEventListener("click", () => {
     if (!confirm("Reset every stage result and note?")) return;

@@ -1,4 +1,4 @@
-/* ARC-22 Studio
+/* ARC Field Scanner Studio
    Palette taken from the build itself: white PETG hull, cyan accent filament,
    amber for reserved space (same as the CAD renders), deep-sea slate ink. */
 @font-face { font-family: "Chakra Petch"; font-weight: 500; font-display: swap; src: url(lib/fonts/chakra-petch-latin-500-normal.woff2) format("woff2"); }
@@ -166,3 +166,19 @@ td.gpio { font: 700 1.05rem var(--display); color: var(--cyan-ink); font-variant
   .views { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Drawings view */
+.drawings { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; padding: 8px 32px 40px; max-width: 1400px; }
+.drawings .card { display: grid; gap: 6px; text-align: left; padding: 10px; border: 1px solid var(--line, #c9d6df); border-radius: 12px; background: var(--hull); color: inherit; font: inherit; cursor: zoom-in; }
+.drawings .card:hover { border-color: #3fd0ff; box-shadow: 0 10px 28px -18px rgba(3,24,44,.6); }
+.drawings .card:focus-visible { outline: 2px solid #3fd0ff; outline-offset: 2px; }
+.drawings img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #0b3d91; border-radius: 8px; }
+.drawings strong { font-size: 1.02rem; }
+.drawings span { font-size: .88rem; opacity: .85; line-height: 1.4; }
+.lightbox { width: min(96vw, 1800px); max-height: 94vh; padding: 0; border: 0; border-radius: 14px; background: #03182c; color: #f2f4f5; }
+.lightbox::backdrop { background: rgba(3,24,44,.82); }
+.lb-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 12px 16px; }
+.lb-head h2 { margin: 0; font-size: 1.1rem; }
+.lb-body { overflow: auto; max-height: calc(94vh - 60px); padding: 0 16px 16px; }
+.lb-body img { width: 100%; height: auto; display: block; }
+@media (max-width: 700px) { .drawings { padding-left: 16px; padding-right: 16px; } }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARC Field Scanner — 3D viewer</title>
+<meta name="description" content="Orbit, zoom and open the ARC Field Scanner 3D model in your browser: two printed shells, ESP32-S3, touchscreen and camera, exported as glTF from CadQuery.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="theme-color" content="#03182c">
+<link rel="icon" href="../app/icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body class="fullview">
+<header class="bar">
+  <a class="wordmark" href="../">← ARC Field Scanner</a>
+  <nav aria-label="Site"><a href="../demo/">Demo</a><a href="../BUILD_GUIDE.html">Build guide</a><a class="opt" href="../app/">Studio app</a></nav>
+</header>
+<main class="viewer" id="viewer">
+  <canvas aria-label="Interactive 3D model of the ARC Field Scanner. Drag to orbit, scroll or pinch to zoom."></canvas>
+  <p data-status>Loading the 3D model…</p>
+  <div class="controls">
+    <label>Open <input type="range" min="0" max="1" step="0.01" value="0" data-explode aria-label="Open the two shells"></label>
+    <label><input type="checkbox" checked data-parts> Electronics</label>
+    <label><input type="checkbox" checked data-glow> Glow</label>
+    <label><input type="checkbox" checked data-spin> Spin</label>
+    <button type="button" data-reset>Reset view</button>
+  </div>
+</main>
+<script type="module" src="viewer-page.js"></script>
+</body>
+</html>

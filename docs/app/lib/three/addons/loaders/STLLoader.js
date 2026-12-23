@@ -1,4 +1,4 @@
-// ARC-22: import path rewritten from 'three' to a relative path (no import map needed)
+// ARC Field Scanner: import path rewritten from 'three' to a relative path (no import map needed)
 import {
 	BufferAttribute,
 	BufferGeometry,

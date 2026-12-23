@@ -85,14 +85,14 @@ def prepare_arducam(clone: pathlib.Path, camera: str) -> pathlib.Path:
             shutil.copy2(f, comp / f.name)
     hdr = comp / "ArduCAM.h"
     h = hdr.read_text(errors="replace")
-    h = re.sub(r"^(\s*)#define swap\(type, i, j\).*$", r"\1/* swap macro removed by arc22 (clashes with std::swap) */",
+    h = re.sub(r"^(\s*)#define swap\(type, i, j\).*$", r"\1/* swap macro removed by arc-field-scanner (clashes with std::swap) */",
                h, flags=re.M)
     hdr.write_text(h)
     macro, label = {"plus": ("OV2640_MINI_2MP_PLUS", "Arducam Mini 2MP Plus (OV2640)"),
                     "mini": ("OV2640_MINI_2MP", "Arducam Mini 2MP (OV2640)")}[camera]
     (comp / "memorysaver.h").write_text(MEMSAVER.format(label=label, macro=macro))
     (comp / "CMakeLists.txt").write_text(
-        '# ArduCAM (ArduCAM/Arduino @ ' + PINS["git_components"]["ArduCAM"]["commit"][:7] + ') wrapped by arc22\n'
+        '# ArduCAM (ArduCAM/Arduino @ ' + PINS["git_components"]["ArduCAM"]["commit"][:7] + ') wrapped by arc-field-scanner\n'
         'idf_component_register(SRCS "ArduCAM.cpp" INCLUDE_DIRS "." REQUIRES arduino-esp32)\n'
         'target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-unused-variable -Wno-unused-but-set-variable '
         '-Wno-narrowing -Wno-error)\n')

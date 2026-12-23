@@ -1,0 +1,2 @@
+.fullview { background: var(--abyss); height: 100svh; overflow: hidden; }
+.fullview .viewer { position: fixed; inset: 0; max-width: none; aspect-ratio: auto; border-radius: 0; box-shadow: none; }

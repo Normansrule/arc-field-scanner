@@ -1,5 +1,5 @@
 # Signed release on a version tag (git tag v0.2.0 && git push origin v0.2.0):
-#   1. desktop: ARC-22 Studio installers for Linux (AppImage, .deb), Windows (installer + portable .exe)
+#   1. desktop: ARC Field Scanner Studio installers for Linux (AppImage, .deb), Windows (installer + portable .exe)
 #      and macOS (.dmg, .zip) built from docs/app with Electron
 #   2. release: manufacturing ZIP (print files, STEP, BOM, pin-by-pin wiring, harness, build docs),
 #      source ZIP + CycloneDX SBOM + SHA256SUMS.txt over everything, a Sigstore-backed
@@ -84,8 +84,8 @@ jobs:
         run: |
           python -m pip install PyYAML==6.0.3 matplotlib==3.10.9
           python tools/build_mfg.py --no-render --package --version "${GITHUB_REF_NAME}"
-          git archive --format=zip --prefix=arc22-scanner/ -o dist/arc22-scanner-${GITHUB_REF_NAME}-source.zip HEAD
-          python tools/make_sbom.py > dist/arc22-scanner-${GITHUB_REF_NAME}.sbom.cdx.json
+          git archive --format=zip --prefix=arc-field-scanner/ -o dist/arc-field-scanner-${GITHUB_REF_NAME}-source.zip HEAD
+          python tools/make_sbom.py > dist/arc-field-scanner-${GITHUB_REF_NAME}.sbom.cdx.json
           cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
         with:
@@ -94,5 +94,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES="arc22-manufacturing ZIP (print files, STEP, BOM, wiring, harness, build guide), ARC-22 Studio desktop installers (unsigned), source ZIP, SBOM and checksums. See docs/VALIDATION.md for what is and is not verified. Check downloads with sha256sum -c SHA256SUMS.txt and gh attestation verify FILE -R $GITHUB_REPOSITORY"
+          NOTES="arc-field-scanner-manufacturing ZIP (print files, STEP, BOM, wiring, harness, build guide), ARC Field Scanner Studio desktop installers (unsigned), source ZIP, SBOM and checksums. See docs/VALIDATION.md for what is and is not verified. Check downloads with sha256sum -c SHA256SUMS.txt and gh attestation verify FILE -R $GITHUB_REPOSITORY"
           gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes "$NOTES"

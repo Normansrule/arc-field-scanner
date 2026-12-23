@@ -24,4 +24,9 @@ void article(const WikiResult &w, int coco_index);
 void qr(const std::string &url, const char *caption);
 void header(const char *title);
 bool wait_touch(int *x, int *y, uint32_t timeout_ms);  // true on a new tap (debounced)
+// hold-to-scan visuals: reticle corners over the image (phase animates them) and a progress
+// bar in the list area while the button is held
+void reticle(uint32_t phase, bool active);
+void scan_bar(float p01, uint32_t ms_left, bool rescanning);
+void hold_hint(bool muted);  // aim screen: how to scan, plus the sound state
 }  // namespace ui

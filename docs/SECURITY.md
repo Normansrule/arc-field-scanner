@@ -18,7 +18,7 @@ This repository ships source, CAD and documentation — and helper scripts that 
 
 ## Controls
 - **SBOM** — `python tools/make_sbom.py > sbom.cdx.json` writes a CycloneDX 1.5 Software Bill of Materials; every release attaches one.
-- **Signed releases** — the `release` workflow builds the desktop installers on GitHub-hosted Windows, macOS and Linux runners, the source ZIP, writes `SHA256SUMS.txt`, and creates a Sigstore-backed GitHub build-provenance attestation. Verify a download with `sha256sum -c SHA256SUMS.txt` and `gh attestation verify <file> -R <owner>/arc22-scanner`.
+- **Signed releases** — the `release` workflow builds the desktop installers on GitHub-hosted Windows, macOS and Linux runners, the source ZIP, writes `SHA256SUMS.txt`, and creates a Sigstore-backed GitHub build-provenance attestation. Verify a download with `sha256sum -c SHA256SUMS.txt` and `gh attestation verify <file> -R <owner>/arc-field-scanner`.
 - **Dependabot** — weekly for Actions, monthly for the CAD Python packages and the desktop app's npm packages.
 - **App hardening** — a strict Content Security Policy (only the app's own files), no third-party requests; the desktop app uses context isolation, the Chromium sandbox, no Node.js in the page, a path-checked private `arc22://` scheme, and denies every permission request.
 - **CodeQL** — scans the Python helper scripts, the app's JavaScript and the workflow files.

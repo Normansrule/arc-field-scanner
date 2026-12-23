@@ -45,7 +45,11 @@ class LGFX : public lgfx::LGFX_Device {
             cfg.offset_y = 0;
             cfg.offset_rotation = 0;
             cfg.readable = false;  // TFT MISO/SDO is not wired
-            cfg.invert = false;    // VERIFY: some ST7796S modules need true
+            #if CONFIG_ARC_BACKLIGHT_INVERT
+            cfg.invert = true;  // BC327 PNP fallback: GPIO6 LOW = light on (docs/WIRING.md)
+#else
+            cfg.invert = false;
+#endif    // VERIFY: some ST7796S modules need true
             cfg.rgb_order = false; // VERIFY: swap if red/blue look exchanged
             cfg.dlen_16bit = false;
             cfg.bus_shared = true;

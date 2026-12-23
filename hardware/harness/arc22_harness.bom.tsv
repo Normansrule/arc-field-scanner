@@ -1,29 +1,43 @@
 Id	Description	Qty	Unit	Designators
-1	Connector, 12 mm latching push button (SPST), solder lugs, 2 pins	1		BTN
-2	Connector, 3V3 distribution splice, soldered + heat-shrunk, fed ONLY by the ESP32 3V3 pin, 5 pins	1		B3V3
-3	Connector, 5 V distribution splice, 22 AWG in, soldered + heat-shrunk, 4 pins	1		B5V
-4	Connector, Adafruit #6106 bq25185 charger + 5 V boost, JST-PH battery input, screw terminal 5 V output, EN pad, 6 pins	1		CHG
-5	Connector, Arducam Mini / Mini Plus OV2640 2MP (SPI + I2C), male 2.54 mm header, 8 pins	1		CAM
-6	Connector, ESP32-S3-N16R8 dev board (DevKitC-1 layout), header J1, male 2.54 mm header, pin 22 at the USB end, 22 pins	1		ESP32
-7	Connector, Hosyond 4.0" ST7796S + XPT2046 (MSP4021-style), male 2.54 mm header, 14 pins	1		TFT
-8	Connector, RUN pigtail (removable), keyed 2-pin JST-XH pair; unplug before programming, 2 pins	1		RUN
-9	Connector, Y-splice, shared MOSI, soldered + heat-shrunk, 3 pins	1		YMOSI
-10	Connector, Y-splice, shared SCK, soldered + heat-shrunk, 3 pins	1		YSCK
-11	Connector, ground distribution splice, 22 AWG in, soldered + heat-shrunk, 4 pins	1		BGND
-12	Connector, protected 1S 3.7 V 4400 mAh Li-ion (Adafruit #354), factory JST-PH 2-pin lead, 2 pins	1		BAT
-13	Connector, pull-up tee, TFT CS, 10 kOhm to 3V3, soldered + heat-shrunk, 3 pins	1		PU1
-14	Connector, pull-up tee, camera CS, 10 kOhm to 3V3, soldered + heat-shrunk, 3 pins	1		PU3
-15	Connector, pull-up tee, touch T_CS, 10 kOhm to 3V3, soldered + heat-shrunk, 3 pins	1		PU2
-16	Wire, BK	0	m	W_camera, W_display, W_esp32, W_power
-17	Wire, BN	0	m	W_camera
-18	Wire, BU	0	m	W_camera, W_display
-19	Wire, GN	0	m	W_camera, W_display
-20	Wire, GY	0	m	W_display
-21	Wire, LB	0	m	W_display
-22	Wire, OG	0	m	W_camera, W_display, W_esp32
-23	Wire, PK	0	m	W_display
-24	Wire, RD	0	m	W_display, W_esp32, W_power
-25	Wire, TQ	0	m	W_display
-26	Wire, VT	0	m	W_camera, W_display
-27	Wire, WH	0	m	W_camera, W_display, W_power
-28	Wire, YE	0	m	W_camera, W_display
+1	Connector, 12 mm MOMENTARY push button (SPST, normally open, self-reset) - the hold-to-scan button, solder lugs; left side of the handle top, under the right thumb, 2 pins	1		SBTN
+2	Connector, 12 mm latching push button (SPST), solder lugs, 2 pins	1		BTN
+3	Connector, 5 V distribution splice, 22 AWG in, soldered + heat-shrunk (never on the breadboard), 5 pins	1		B5V
+4	Connector, Adafruit #1890 mini metal speaker 28 mm, 8 ohm, 0.25 W rated (0.5 W max), factory leads into the amp's screw terminal, 2 pins	1		SPK
+5	Connector, Adafruit #3006 MAX98357A I2S class-D mono amp, 7-pin male header (soldered) + 2-pin screw terminal, 9 pins	1		AMP
+6	Connector, Adafruit #6106 bq25185 charger + 5 V boost, JST-PH battery input, screw terminal 5 V output, EN pad, 6 pins	1		CHG
+7	Connector, Arducam Mini / Mini Plus OV2640 2MP (SPI + I2C), male 2.54 mm header, 8 pins	1		CAM
+8	Connector, ESP32-S3-N16R8 dev board (DevKitC-1 layout), header J1, male 2.54 mm header, pin 22 at the USB end, 22 pins	1		ESP32
+9	Connector, ESP32-S3-N16R8 dev board (DevKitC-1 layout), header J3, male 2.54 mm header, pin 1 = GND at the antenna end (VERIFY the silkscreen of YOUR board), 22 pins	1		ESP32J3
+10	Connector, Hosyond 4.0" ST7796S + XPT2046 (MSP4021-style), male 2.54 mm header, 14 pins	1		TFT
+11	Connector, RUN pigtail (removable), keyed 2-pin JST-XH pair; unplug before programming, 2 pins	1		RUN
+12	Connector, breadboard column 1, bottom (f-j), 3V3 row (linked to 1 top across the channel), 5 pins	1		BB1B
+13	Connector, breadboard column 1, top (a-e), 3V3 row, fed ONLY by the ESP32 3V3 pin, 5 pins	1		BB1T
+14	Connector, breadboard column 11, top (a-e), SCK row (display + touch), 5 pins	1		BB11T
+15	Connector, breadboard column 17, top (a-e), GND reference for your own low-current experiments (never a module ground), 5 pins	1		BB17T
+16	Connector, breadboard column 3, bottom (f-j), CAM_SDA row, 5 pins	1		BB3B
+17	Connector, breadboard column 3, top (a-e), TFT_CS row, 5 pins	1		BB3T
+18	Connector, breadboard column 5, bottom (f-j), CAM_SCL row, 5 pins	1		BB5B
+19	Connector, breadboard column 5, top (a-e), TOUCH_CS row, 5 pins	1		BB5T
+20	Connector, breadboard column 7, top (a-e), CAM_CS row, 5 pins	1		BB7T
+21	Connector, breadboard column 9, top (a-e), MOSI row (display + touch), 5 pins	1		BB9T
+22	Connector, ground distribution splice, 22 AWG in, soldered + heat-shrunk (module grounds never go through the breadboard), 6 pins	1		BGND
+23	Connector, protected 1S 3.7 V 4400 mAh Li-ion (Adafruit #354), factory JST-PH 2-pin lead, 2 pins	1		BAT
+24	Connector, resistor 10 kOhm 1/4 W, CAM_CS pull-up, legs flat, 2 pins	1		R3
+25	Connector, resistor 10 kOhm 1/4 W, TFT_CS pull-up, legs bent to length and kept flat on the breadboard, 2 pins	1		R1
+26	Connector, resistor 10 kOhm 1/4 W, TOUCH_CS pull-up, legs flat, 2 pins	1		R2
+27	Connector, resistor 4.7 kOhm 1/4 W (OPTIONAL), SCL pull-up, only if your camera has none fitted, 2 pins	1		R5
+28	Connector, resistor 4.7 kOhm 1/4 W (OPTIONAL), SDA pull-up, only if your camera has none fitted, 2 pins	1		R4
+29	Wire, BK	0	m	W_audio, W_breadboard, W_camera, W_display, W_esp32, W_power, W_scan
+30	Wire, BN	0	m	W_camera
+31	Wire, BU	0	m	W_audio, W_camera, W_display
+32	Wire, GN	0	m	W_audio, W_camera, W_display
+33	Wire, GY	0	m	W_display
+34	Wire, LB	0	m	W_display
+35	Wire, OG	0	m	W_breadboard, W_camera
+36	Wire, PK	0	m	W_display
+37	Wire, RD	0	m	W_audio, W_display, W_esp32, W_power
+38	Wire, SN	0	m	W_breadboard
+39	Wire, TQ	0	m	W_display
+40	Wire, VT	0	m	W_camera, W_display
+41	Wire, WH	0	m	W_camera, W_display, W_power, W_scan
+42	Wire, YE	0	m	W_audio, W_camera, W_display

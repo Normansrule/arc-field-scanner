@@ -1,4 +1,4 @@
-// ARC-22 pin map — the ONLY place pins are defined. Mirrors docs/WIRING.md.
+// ARC Field Scanner pin map — the ONLY place pins are defined. Mirrors docs/WIRING.md.
 // All GPIO logic is 3.3 V. Never connect a 5 V signal to any of these pins.
 // VERIFY every number against the silkscreen of YOUR ESP32-S3 board before wiring.
 #pragma once
@@ -21,6 +21,15 @@
 #define PIN_TFT_SCLK 12   // TFT SCK  + touch T_CLK (shared)
 #define PIN_TOUCH_MISO 13 // touch T_DO -> ESP32 (TFT MISO/SDO stays unconnected)
 #define PIN_TOUCH_IRQ 14  // touch T_IRQ -> ESP32
+
+// ---- Hold-to-scan button + audio (ESP32 header J3; VERIFY its pin order) -------
+#define PIN_SCAN_BTN 1    // momentary button to GND; internal pull-up; LOW = held = scanning
+#define PIN_I2S_BCLK 40   // MAX98357A BCLK
+#define PIN_I2S_LRC 41    // MAX98357A LRC (word select)
+#define PIN_I2S_DOUT 42   // MAX98357A DIN (ESP32 data out)
+// The amp is powered from the 5 V splice; its inputs accept 3.3 V logic. Its SD pin is NOT wired
+// to the ESP32 (the board pulls it to its own 5 V supply): the amp idles in standby when the
+// firmware stops the I2S clock.
 
 // Reserved / avoided (checked by tools/verify_project.py):
 //   GPIO19/20 native USB, GPIO0/3/45/46 strapping, GPIO26-37 flash + octal PSRAM,

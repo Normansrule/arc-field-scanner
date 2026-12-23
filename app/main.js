@@ -1,4 +1,4 @@
-// ARC-22 Studio desktop app: the same web app as GitHub Pages (docs/app), served
+// ARC Field Scanner Studio desktop app: the same web app as GitHub Pages (docs/app), served
 // from inside the package through a private, secure "arc22://" scheme so ES modules,
 // fetch() of the models and the offline data all work without a web server.
 const { app, BrowserWindow, protocol, net, shell, session } = require("electron");
@@ -28,7 +28,7 @@ function createWindow() {
     height: 900,
     minWidth: 380,
     minHeight: 560,
-    title: "ARC-22 Studio",
+    title: "ARC Field Scanner Studio",
     backgroundColor: "#e3eaee",
     icon: path.join(__dirname, "build", "icon.png"),
     autoHideMenuBar: true,

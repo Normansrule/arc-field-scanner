@@ -51,13 +51,14 @@ def main() -> None:
             comps.append(comp(name, meta["version"], f"pkg:npm/{name}@{meta['version']}",
                               note="desktop app build (app/package-lock.json pins every transitive package)"))
     for name, ver, purl in (("three", "0.186.1", "pkg:npm/three@0.186.1"),
+                            ("animejs", "5.1.0", "pkg:npm/animejs@5.1.0"),
                             ("@fontsource/chakra-petch", "5.3.0", "pkg:npm/%40fontsource/chakra-petch@5.3.0"),
                             ("@fontsource/atkinson-hyperlegible", "5.3.0",
                              "pkg:npm/%40fontsource/atkinson-hyperlegible@5.3.0")):
         comps.append(comp(name, ver, purl, note="vendored in docs/app/lib"))
     bom = {"bomFormat": "CycloneDX", "specVersion": "1.5", "serialNumber": f"urn:uuid:{uuid.uuid4()}", "version": 1,
            "metadata": {"timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                        "component": {"type": "device", "name": "arc22-scanner", "version": "0.1.0"}},
+                        "component": {"type": "device", "name": "arc-field-scanner", "version": "0.1.0"}},
            "components": comps}
     print(json.dumps(bom, indent=2))
 

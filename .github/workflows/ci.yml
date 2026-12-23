@@ -76,4 +76,4 @@ jobs:
           name: cad-checks-and-manufacturing
           path: |
             docs/validation/
-            dist/arc22-manufacturing-*.zip
+            dist/arc-field-scanner-manufacturing-*.zip
